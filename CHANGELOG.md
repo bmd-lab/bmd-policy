@@ -1,0 +1,166 @@
+# Changelog
+
+## v0.1.0 — 2026-11-14
+
+### Release candidate 7 (content frozen for release)
+
+- **D-024 (C11):** BMD Guest may return authorized responses to authenticated
+  researchers, including those connecting from outside POWER; no autonomous
+  export, research-data telemetry or unauthorized destinations (L7.16, A7.9).
+- **D-025:** L7.14 adopted as the approved-metadata definition: job identities
+  and states, task coordination metadata, approved non-sensitive status
+  summaries and integrity references only; raw data, structures, numerical
+  results, private prompts and underlying files never go to the off-cluster
+  coordinator; metadata stays permission-controlled.
+- Template, R6.7 and tests updated. P1–P9 unchanged.
+
+### Release candidate 6 (final candidate)
+
+- **D-023**, the PI's finalization decisions:
+  - P7 implementing rules adopted (L3.8, L3.9, A5.7) and P9 provenance rules
+    adopted (L4.8, A6.5); provenance tooling may follow incrementally, but
+    records sufficient for reproduction are required now.
+  - New L7.16 (quoted in A7.9): the ban on unauthorized research-data export
+    binds now; Guest may answer authenticated researchers; no transfers to
+    external AI providers, telemetry services or unauthorized destinations;
+    the BMD VM coordinator handles approved metadata only; raw data and
+    inference stay on POWER; the current deployment is not described as
+    compliant until tested.
+  - Guest's technical enforcement (L7.14, L7.15, A7.10) stays Proposed until
+    verified on POWER.
+  - Claude Code and other non-approved cloud services may not process
+    unpublished lab research data until approved.
+  - D-020 revised again: Codex through a TAU-authorized account, with no
+    claim about the university's contractual IP terms.
+- C9 resolved; C11 added (reading of P8 for answers to off-cluster
+  researchers); Q-38 resolved; Q-20 and Q-39 updated.
+- P1–P9 unchanged.
+
+### Release candidate 5
+
+- New approved principle **P8 University-approved AI and data locality**
+  (D-021), quoted in L7.13, A1.3 and A7.9. Proposed implementation: L7.14
+  (approved metadata versus raw research data), L7.15 and A7.10 (technical
+  enforcement of Guest locality; not yet built; current deployment not
+  treated as compliant).
+- New approved principle **P9 Scientific method and execution provenance**
+  (D-022), quoted in L4.7 and A6.4. Proposed implementation: L4.8 (effective
+  record per operation: pymatgen slabs, VASP, USPEX, ML, data processing) and
+  A6.5; practice R3.3.
+- D-020 revised under P8: Codex only through the researcher's TAU account;
+  Claude Code and other cloud assistants only after separate approval;
+  personal subscriptions not approved by default.
+- DECISIONS: implementation gaps for P8 and P9; C8 resolved; C9 (coordinator
+  location versus locality) and C10 (no approval process for other
+  assistants) added; Q-39 to Q-41 added; Q-20 updated.
+- Templates and README updated; tests for P8 and P9.
+
+### Release candidate 4
+
+- New approved principle **P7 Scientific data integrity and provenance**
+  (D-016), quoted in L3.7 and A1.4 and applied to BMD Guest (A7.3) and the
+  `AGENTS.md` template. New Proposed implementing rules L3.8 (tool-generated
+  results versus invented output), L3.9 (labelling non-measured content) and
+  A5.7 (no invented data), and practices R3.1–R3.2.
+- **D-017 (Q-37):** the reviewed approval table applied rule by rule: 70 rules
+  adopted in full and 5 in part, all labelled "Adopted, D-017". The
+  infrastructure-dependent provisions (BMD Guest coordinator, profile registry,
+  service audit logs, Guest output labelling) and L5.4 remain Proposed.
+- **D-018 (Q-36):** checkpoint continuation is not counted as a retry under
+  stated conditions (A4.9).
+- **D-019 (F1–F7):** interim verification of approved records before the
+  registry exists (A4.5 item 6); shared-resource changes need the PI; the
+  supervisor approves partitions and QOS, the PI other accounts; per-tool
+  credentials; L2.12 becomes a note.
+- **D-020 (F6, Q-14):** cloud AI assistants may be used with Public, Group and
+  Project data; never Restricted material (L7.11). Wording to be confirmed by
+  the PI (C8).
+- Tests for D-017 labelling, infrastructure provisions staying Proposed,
+  self-escalation binding before the registry, and P7 consistency.
+
+### Release candidate 3
+
+- No rule statuses changed. Q-37 approval table prepared separately for PI
+  review.
+- D-001 to D-009: recorded that their approval dates are not in any available
+  source; the verifiable communication date (2026-11-13) is shown instead.
+- `docs/RELEASING.md`: every command is now a separate, executable step using
+  `POLICY_VERSION` and `RELEASE_DATE` variables.
+
+### Release candidate 2 (revision 4)
+
+- Records PI decisions D-010 (authoritative repository), D-011 (public, MIT),
+  D-012 (who authorizes), D-013 (approved project record), D-014 (review of
+  exploratory results before publication) and D-015 (walltime expiration and
+  checkpoint continuation), dated 2026-11-13.
+- Records confirmed interpretations I-1 to I-4. I-2 corrected: work a
+  researcher explicitly requests from an agent stays within the autonomous
+  limits unless an authorized person approves an exception (L6.6, A4.6, R2.4,
+  template).
+- New L2.14 (project record), L8.5–L8.6 (repository, licence), A4.9
+  (walltime and checkpoint continuation). A4.2 gains a Proposed
+  item-by-item authorization table implementing D-012.
+- Resolved Q-01, Q-02, Q-09, Q-30, Q-34, Q-35 (history kept); new Q-36
+  (continuation and retry limit) and Q-37 (whether Proposed rules come into
+  force on release); C3 resolved, C7 added.
+- `templates/AGENTS.md` now carries the project record, the authorization
+  model and an offline verification step; a shared copy on POWER is optional.
+- Added `LICENSE` (MIT), `docs/RELEASING.md`, `tools/set_status.py`; the
+  manifest now also covers `LICENSE` and `docs/RELEASING.md`. Status lines are
+  uniform and tested against the manifest.
+
+### Release candidate 1 (revision 3)
+
+- Records PI decisions D-007 (autonomous-agent resource defaults), D-008
+  (provisional findings) and D-009 (publication of exploratory results)
+  verbatim.
+- L6.5–L6.6: D-007 limits apply to autonomous agent work only, not to
+  researchers. L6.8: BMD Compute's exactly-once submission safeguards stated;
+  no retry or authorization overrides them.
+- A4.8: automatic-retry conditions (confirmed infrastructure failure, one per
+  calculation, evidence preserved, same method, no duplicates, exactly-once
+  respected, never mandatory). A4.3: fallback without a verified profile is
+  now the D-007 defaults with standard methodology only.
+- L2.7, L2.13, L5.1: exploratory results may be reported and published with
+  accurate disclosure and appropriate review (D-009); provisional is not
+  invalid.
+- L7.6–L7.7, L7.12, A7.4: provisional findings may be shared automatically if
+  labelled (D-008); not through the unauthenticated endpoint.
+- Approved-decision text in the policy is now quoted verbatim; paraphrases are
+  labelled as Proposed implementation.
+- DECISIONS: Q-07 and Q-08 resolved by D-007; C1 and C4 resolved, C2 partly
+  resolved; interpretations I-1 to I-4; new Q-34 and Q-35; Q-29 and Q-32
+  updated.
+- Repository tooling: manifest generator, offline verifier, tests, CI
+  workflow, `.gitattributes`.
+
+### Revision 2
+
+- Records approved principles P4–P6 verbatim (D-004 to D-006).
+- L2: three method categories (BMD standard, project-adopted, exploratory);
+  exploratory calculations permitted within approved scope, documented and
+  provisional; provisional status persistent and traceable (L2.6–L2.7).
+- L2.11 (formerly L2.8): mixing BMD Compute releases needs a comparability
+  assessment where methodology differs, not automatic rejection.
+- L7: P5 automatic sharing of approved categories through BMD Guest (L7.6–L7.7);
+  new Private class protecting agent conversations, prompts and personal notes
+  (L7.8).
+- A4: protected files and no self-escalation (A4.4); approved profiles verified
+  from an agent-unwritable registry (A4.5).
+- A5: exploratory conduct of agents (A5.2); failures may be investigated
+  exploratorily (A5.4). A6.3 privacy. A7.4 agent-to-agent coordination
+  through BMD Guest.
+- Relabelled component-specific rules that had been marked Established for the
+  whole lab (L3.2, L4.1–L4.3, L6.1, L7.10, A2.5, A3.1–A3.3, A5.5, A6.2).
+- DECISIONS: contradictions C1–C6; questions Q-29 to Q-33 added; Q-09, Q-13,
+  Q-18, Q-22 updated.
+
+### Revision 1
+
+- First proposed consolidation of BMD Lab policy for PI review.
+- Records approved principles P1–P3 (D-001 to D-003).
+- Consolidates established rules from bmd-compute and bmd-check with sources.
+- Incorporates the two 6 November 2026 protocol drafts as proposals and
+  recommendations; numerical limits, retry rules and blanket prohibitions are
+  not adopted.
+- Adds `AGENTS.md` and `CLAUDE.md` templates.

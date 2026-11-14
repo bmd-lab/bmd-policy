@@ -1,0 +1,19 @@
+{
+  "digest_algorithm": "sha256-lf",
+  "files": {
+    "AI_AGENTS.md": "sha256:d1625183ade101dc5528cb3d4659fe283e7c506860e67745f440e98361f0aead",
+    "CHANGELOG.md": "sha256:1815b838ce908a489c058b462edc25387c47b5c8cf8e474fc9565bc065f8c3c3",
+    "DECISIONS.md": "sha256:42784da98a67d012e9bb9c712c9a461092a8977a1fbad5bedf25bb8bc4d953bd",
+    "LICENSE": "sha256:eaf164d76164e7702e282cdee7323a6c2f4492d1181f0154c9c960309d26a1a0",
+    "POLICY.md": "sha256:fec4bf5c1ee0ec257b188addf042afb1b767892c7c2a8f819e0f678ddf11c5e1",
+    "PRACTICES.md": "sha256:150cb7fbcea720e939791c7b260782f2cb70dd66d346fb0f96ac098b0724074e",
+    "README.md": "sha256:7970ed05f14ac36b7b8d771e1ed7278d41375c315622cbc89e5dc0ddfff03c3f",
+    "docs/RELEASING.md": "sha256:9325d684f068031d56b4898ee7639f1f37897968373732e415c2c386e832cfe6",
+    "templates/AGENTS.md": "sha256:d541ed4d77a6791e259c7a7a44b0e1394dac70913edacea547e61f735a94b2ba",
+    "templates/CLAUDE.md": "sha256:bcc6d173190309cd7cd7e79475b637623b3d2783ef289c47cd7ffedb34c38f06"
+  },
+  "policy_version": "0.1.0",
+  "schema": "bmd_policy.manifest",
+  "schema_version": 1,
+  "status": "released"
+}

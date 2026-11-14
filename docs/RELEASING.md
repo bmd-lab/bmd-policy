@@ -1,0 +1,136 @@
+# Releasing bmd-policy
+
+Maintainer checklist. A release needs only this repository, Python 3.9 or
+newer, Git and (for publishing) the GitHub CLI `gh`. It does not need BMD
+Guest, a profile registry, POWER access or any installation on lab systems.
+
+Run every command from the repository root, one at a time, in a POSIX shell
+(Linux, macOS, WSL or Git Bash). Stop at the first command that fails.
+
+## 1. Before the release (no commands)
+
+- Every decision the release relies on is recorded in `DECISIONS.md`, with its
+  date where known.
+- Rules approved for this release are relabelled from *Proposed* to the
+  decision that approves them; all other Proposed rules keep their label.
+- Public content check (D-011): no credentials, personal records, approved
+  agent profiles, unpublished research data or deployment configuration.
+
+## 2. Set the release version and date
+
+Set the date the release comes into force. The default is today; replace it
+with another ISO date if the PI chose one.
+
+```bash
+export POLICY_VERSION=0.1.0
+```
+
+```bash
+export RELEASE_DATE="$(date +%F)"
+```
+
+```bash
+echo "Releasing ${POLICY_VERSION}, in force from ${RELEASE_DATE}"
+```
+
+## 3. Build
+
+```bash
+python3 tools/set_status.py --version "${POLICY_VERSION}" --released --date "${RELEASE_DATE}"
+```
+
+```bash
+sed -i.bak "s/^## v${POLICY_VERSION} — unreleased.*$/## v${POLICY_VERSION} — ${RELEASE_DATE}/" CHANGELOG.md
+```
+
+```bash
+rm CHANGELOG.md.bak
+```
+
+```bash
+grep -n "^## v${POLICY_VERSION} — ${RELEASE_DATE}$" CHANGELOG.md
+```
+
+```bash
+python3 tools/generate_manifest.py --version "${POLICY_VERSION}" --status released
+```
+
+## 4. Check
+
+```bash
+python3 -m unittest discover -s tests -v
+```
+
+```bash
+python3 tools/verify_policy.py --expect-version "${POLICY_VERSION}" --require-released
+```
+
+Record the manifest digest printed by the last command. Projects pin it in
+their `AGENTS.md`.
+
+## 5. Commit
+
+```bash
+git init -b main
+```
+
+```bash
+git add -A
+```
+
+```bash
+git status --short
+```
+
+```bash
+git commit -m "BMD Lab policy v${POLICY_VERSION}"
+```
+
+## 6. Publish (only after explicit PI approval)
+
+```bash
+gh repo create bmd-lab/bmd-policy --public --description "Group policy of the Burton Materials Discovery Lab" --source . --remote origin --push
+```
+
+```bash
+git tag -s "v${POLICY_VERSION}" -m "BMD Lab policy v${POLICY_VERSION}"
+```
+
+```bash
+git push origin "v${POLICY_VERSION}"
+```
+
+```bash
+gh release create "v${POLICY_VERSION}" --title "BMD Lab policy v${POLICY_VERSION}" --notes "See CHANGELOG.md. Verify a local copy with: python3 tools/verify_policy.py --expect-version ${POLICY_VERSION}"
+```
+
+`git tag -s` needs a configured GPG or SSH signing key. If none is set up,
+configure one first rather than creating an unsigned tag.
+
+## 7. Protect the main branch (GitHub web interface)
+
+Settings → Branches → add a rule for `main`: require a pull request before
+merging, require approval, require the `tests` status check, and do not allow
+bypass. Make the PI a required reviewer for policy files (for example with a
+`CODEOWNERS` file in a later release).
+
+## After the release (optional, separate steps)
+
+- Shared read-only copies on lab systems (Q-26).
+- `AGENTS.md` / `CLAUDE.md` from `templates/` added to other BMD repositories,
+  each through its own reviewed pull request.
+- Project records and agent profiles, once the profile registry exists (Q-31).
+- Automatic sharing, once the authenticated BMD Guest coordinator exists
+  (D-008).
+
+## Next candidate
+
+```bash
+python3 tools/set_status.py --version 0.1.1-rc.1 --candidate
+```
+
+```bash
+python3 tools/generate_manifest.py --version 0.1.1-rc.1 --status candidate
+```
+
+Use the next version number that matches the change (L8.2).
