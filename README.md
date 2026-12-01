@@ -11,7 +11,7 @@ Lab (decision D-010). It is public and MIT licensed (D-011).
 
 | File | Part | What it covers |
 | --- | --- | --- |
-| [POLICY.md](POLICY.md) | 1 | Laboratory research policy: methodology, integrity, data, publication, resources, coordination, confidentiality, how this policy is governed |
+| [POLICY.md](POLICY.md) | 1 | Laboratory research policy: methodology, integrity, data, publication, resources, coordination, confidentiality, how this policy is governed, research onboarding |
 | [AI_AGENTS.md](AI_AGENTS.md) | 2 | AI-agent operating policy: accountability, identity, permissions, authorization, retries, service agents (BMD Guest) |
 | [PRACTICES.md](PRACTICES.md) | 3 | Recommended research and computational practices (not mandatory) |
 | [DECISIONS.md](DECISIONS.md) | 4 | PI decisions, confirmed interpretations, resolution history and open questions |
