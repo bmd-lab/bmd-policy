@@ -17,6 +17,8 @@
   L3.7–L3.9 and L4.4.
 - No existing rule changes, including the P7 prohibition on fabricated or
   model-generated scientific data (L3.7–L3.9, A1.4, A5.7, A7.3).
+- `DECISIONS.md`: open question **Q-42** records the pending decision on
+  these rules.
 - Not in force until the PI approves, the decisions are recorded in
   `DECISIONS.md`, and v0.2.0 is released (L8.1).
 

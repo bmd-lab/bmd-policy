@@ -255,6 +255,10 @@ IDs are stable across revisions. None of these blocks publication; C8
 - **Q-26** Whether to provide shared read-only policy copies on POWER and the
   VM, where, and who updates them. Optional; not needed for release.
 - **Q-27** Amendment process (L8.1).
+- **Q-42** *(New, 2026-12-01; pending PI decision.)* Adopt the Proposed
+  rules L3.10 (uncertainty and critical examination), L7.17 (scientific
+  communication) and L9 (research onboarding) for v0.2.0? Until a decision
+  is recorded under "Approved decisions", they are not in force.
 
 ### Methodology and publication
 
