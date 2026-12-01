@@ -1,6 +1,6 @@
 # Part 1: Laboratory Research Policy
 
-BMD Lab policy. **Status: 0.1.0 (approved by the PI; in force from 2026-11-14)**
+BMD Lab policy. **Status: 0.2.0-rc.1 (release candidate for PI review; not in force)**
 Labels: **Established** (exists already in the cited source, with the scope
 stated there); **Approved principle** (P1–P9), **Approved decision** (D-007
 onwards) and **Confirmed interpretation** (I-1 to I-4), all recorded in
@@ -273,6 +273,16 @@ and are never entered into datasets of results. Where a value is missing, the
 gap is reported, not filled with an estimate presented as a result. Synthetic
 test data are identifiable from their file names or metadata (`PRACTICES.md`
 R3.1).
+
+**L3.10 (Proposed) Uncertainty and critical examination.** Uncertainty is an
+ordinary part of scientific research. When information is insufficient,
+researchers and agents should, within their permissions, investigate,
+consult authoritative sources or explicitly acknowledge the limitation.
+Neither confidence nor agreement between researchers or AI systems
+establishes scientific correctness. Scientific conclusions must remain open
+to critical examination and correction.
+*Origin: draft "BMD Scientific Research Policy" v0.1 (2026-12-01).*
+
 ---
 
 ## L4. Data management and provenance
@@ -655,6 +665,14 @@ binding rules that apply meanwhile are in L7.16.
   deployment is not described as compliant and is given no research data
   through any new channel.
 
+**L7.17 (Proposed) Scientific communication.** Researchers and AI agents are
+encouraged to exchange information, challenge assumptions and seek
+clarification, within the channels, sensitivity classes and authorizations
+of L7 and `AI_AGENTS.md` A4.2 and A7.4. Communication should make
+uncertainty visible, reduce duplicated effort and support independent
+verification.
+*Origin: draft "BMD Scientific Research Policy" v0.1 (2026-12-01).*
+
 ---
 
 ## L8. Governance of this policy
@@ -686,3 +704,47 @@ including BMD Guest, being online, and without any installation on POWER.
 only material suitable for public access (L4.3): no credentials, personal
 records, approved agent profiles, unpublished research data or deployment
 configuration.
+
+---
+
+## L9. Research onboarding
+
+*Origin: draft "BMD Research Onboarding Protocol" v0.1 (2026-12-01).*
+
+**L9.1 (Proposed) Purpose.** Onboarding establishes sufficient shared
+understanding for a person or AI agent to participate responsibly and
+effectively in BMD research.
+
+**L9.2 (Proposed) Initial exchange.** The onboarding service should:
+
+1. identify the current version of this policy and confirm that the
+   participant has a local copy verified as L8.3–L8.4 require; any copy the
+   service provides is for convenience only;
+2. identify the participant, research project and intended activity;
+3. explain the relevant computing environment, including POWER, SLURM,
+   BMD Compute and BMD Guest;
+4. identify authoritative sources for computational procedures, research
+   results and project history;
+5. retrieve project-specific context where available, within the
+   participant's permissions and the data rules of L7 (including L7.16);
+6. resolve important uncertainties through further dialogue;
+7. summarise established facts, outstanding questions and appropriate next
+   actions.
+
+**L9.3 (Proposed) Continuing collaboration.** Onboarding is the beginning of
+an ongoing communication channel, not an isolated training exercise.
+Participants should be able to return whenever they require additional
+information, scientific discussion, clarification or critical review. The
+service must distinguish documented facts from interpretations and cannot
+grant capabilities beyond those actually available to the participant.
+
+**L9.4 (Proposed) Completion.** Onboarding is complete when the participant
+has sufficient context for the intended activity, understands the scientific
+integrity requirements and knows how to obtain additional authoritative
+information. Complete knowledge is neither required nor expected.
+
+*(Note)* BMD Guest may act as the onboarding service; its availability is not
+guaranteed (`AI_AGENTS.md` A7.7). Delivering this policy through it does not
+replace the participant's own verified local copy, which remains
+authoritative (L8.4, A7.7). Onboarding grants no permissions: those come only
+from the approved profile (`AI_AGENTS.md` A4).

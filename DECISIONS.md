@@ -1,6 +1,6 @@
 # Part 4: PI Decisions
 
-BMD Lab policy. **Status: 0.1.0 (approved by the PI; in force from 2026-11-14)**
+BMD Lab policy. **Status: 0.2.0-rc.1 (release candidate for PI review; not in force)**
 
 This file records decisions the PI has made, interpretations the PI has
 confirmed, the history of resolved questions, and questions still open. A rule
@@ -255,6 +255,10 @@ IDs are stable across revisions. None of these blocks publication; C8
 - **Q-26** Whether to provide shared read-only policy copies on POWER and the
   VM, where, and who updates them. Optional; not needed for release.
 - **Q-27** Amendment process (L8.1).
+- **Q-42** *(New, 2026-12-01; pending PI decision.)* Adopt the Proposed
+  rules L3.10 (uncertainty and critical examination), L7.17 (scientific
+  communication) and L9 (research onboarding) for v0.2.0? Until a decision
+  is recorded under "Approved decisions", they are not in force.
 
 ### Methodology and publication
 

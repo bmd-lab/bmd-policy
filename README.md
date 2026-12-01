@@ -2,7 +2,7 @@
 
 The group policy of the Burton Materials Discovery Lab, Tel Aviv University.
 
-> **Status: 0.1.0 (approved by the PI; in force from 2026-11-14)**
+> **Status: 0.2.0-rc.1 (release candidate for PI review; not in force)**
 
 This repository is the authoritative laboratory policy repository of the BMD
 Lab (decision D-010). It is public and MIT licensed (D-011).
@@ -11,7 +11,7 @@ Lab (decision D-010). It is public and MIT licensed (D-011).
 
 | File | Part | What it covers |
 | --- | --- | --- |
-| [POLICY.md](POLICY.md) | 1 | Laboratory research policy: methodology, integrity, data, publication, resources, coordination, confidentiality, how this policy is governed |
+| [POLICY.md](POLICY.md) | 1 | Laboratory research policy: methodology, integrity, data, publication, resources, coordination, confidentiality, how this policy is governed, research onboarding |
 | [AI_AGENTS.md](AI_AGENTS.md) | 2 | AI-agent operating policy: accountability, identity, permissions, authorization, retries, service agents (BMD Guest) |
 | [PRACTICES.md](PRACTICES.md) | 3 | Recommended research and computational practices (not mandatory) |
 | [DECISIONS.md](DECISIONS.md) | 4 | PI decisions, confirmed interpretations, resolution history and open questions |
