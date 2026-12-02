@@ -1,6 +1,6 @@
 # Changelog
 
-## v0.2.0 — unreleased
+## v0.2.0 — 2026-12-02
 
 - **D-026 (2026-12-02):** the PI adopted L3.10, L7.17 and L9; Q-42 resolved.
 - **L9 (Adopted, D-026):** research onboarding: purpose, initial exchange,
