@@ -2,7 +2,7 @@
 
 The group policy of the Burton Materials Discovery Lab, Tel Aviv University.
 
-> **Status: 0.2.0 (approved by the PI; in force from 2026-12-02)**
+> **Status: 0.2.1 (approved by the PI; in force from 2026-12-02)**
 
 This repository is the authoritative laboratory policy repository of the BMD
 Lab (decision D-010). It is public and MIT licensed (D-011).
@@ -19,6 +19,7 @@ Lab (decision D-010). It is public and MIT licensed (D-011).
 | [templates/AGENTS.md](templates/AGENTS.md) | | Template for project and repository `AGENTS.md` (Codex and other agents) |
 | [templates/CLAUDE.md](templates/CLAUDE.md) | | Template for `CLAUDE.md` (Claude Code); imports `AGENTS.md` |
 | [docs/RELEASING.md](docs/RELEASING.md) | | Release checklist for maintainers |
+| [ONBOARDING.md](ONBOARDING.md) | | Starting procedure for new agents: verify this policy, find the execution environment, connect to BMD Guest where provisioned (no rules) |
 | [LICENSE](LICENSE) | | MIT licence |
 
 ## Status labels
@@ -65,6 +66,7 @@ recommendations only.
 ```
 bmd-policy/
 ├── README.md                 entry point, labels, authority
+├── ONBOARDING.md             starting procedure for new agents (no rules)
 ├── POLICY.md                 Part 1  Laboratory research policy
 ├── AI_AGENTS.md              Part 2  AI-agent operating policy
 ├── PRACTICES.md              Part 3  Recommended practices

@@ -1,6 +1,6 @@
 # Part 2: AI-Agent Operating Policy
 
-BMD Lab policy. **Status: 0.2.0 (approved by the PI; in force from 2026-12-02)**
+BMD Lab policy. **Status: 0.2.1 (approved by the PI; in force from 2026-12-02)**
 Labels: **Established**, **Approved principle** (P1–P9), **Approved decision**
 (D-007 onwards), **Confirmed interpretation** (I-1 to I-4), **Adopted, D-017**,
 **Proposed**. Extensions of

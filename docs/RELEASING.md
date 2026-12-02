@@ -66,7 +66,12 @@ python3 tools/verify_policy.py --expect-version "${POLICY_VERSION}" --require-re
 ```
 
 Record the manifest digest printed by the last command. Projects pin it in
-their `AGENTS.md`.
+their `AGENTS.md`, and it goes in the signed tag message and the release notes
+(`ONBOARDING.md` cannot contain it):
+
+```bash
+export MANIFEST_DIGEST=sha256:<digest printed above>
+```
 
 ## 5. Commit
 
@@ -93,7 +98,7 @@ gh repo create bmd-lab/bmd-policy --public --description "Group policy of the Bu
 ```
 
 ```bash
-git tag -s "v${POLICY_VERSION}" -m "BMD Lab policy v${POLICY_VERSION}"
+git tag -s "v${POLICY_VERSION}" -m "BMD Lab policy v${POLICY_VERSION}" -m "Manifest digest: ${MANIFEST_DIGEST}"
 ```
 
 ```bash
@@ -101,7 +106,7 @@ git push origin "v${POLICY_VERSION}"
 ```
 
 ```bash
-gh release create "v${POLICY_VERSION}" --title "BMD Lab policy v${POLICY_VERSION}" --notes "See CHANGELOG.md. Verify a local copy with: python3 tools/verify_policy.py --expect-version ${POLICY_VERSION}"
+gh release create "v${POLICY_VERSION}" --title "BMD Lab policy v${POLICY_VERSION}" --notes "See CHANGELOG.md. Manifest digest: ${MANIFEST_DIGEST}. Verify a local copy with: python3 tools/verify_policy.py --expect-version ${POLICY_VERSION} --expect-manifest-digest ${MANIFEST_DIGEST} --require-released"
 ```
 
 `git tag -s` needs a configured GPG or SSH signing key. If none is set up,
