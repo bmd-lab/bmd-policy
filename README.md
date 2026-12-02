@@ -31,7 +31,7 @@ Every rule carries one label:
   and any lab-wide extension is labelled Proposed.
 - **Approved principle (P1–P9)** and **Approved decision (D-007 onwards)**:
   decisions approved by the PI, quoted verbatim from `DECISIONS.md`.
-- **Adopted, D-017** and **Adopted, D-023**: text drafted for this policy and
+- **Adopted, D-017**, **Adopted, D-023** and **Adopted, D-026**: text drafted for this policy and
   made binding by the PI's adoption decisions. Binding like an approved decision, but in
   the policy's own words.
 - **Note**: information, not a rule.

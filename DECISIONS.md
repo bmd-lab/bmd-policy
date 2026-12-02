@@ -39,6 +39,7 @@ the Proposed rules that implement it.
 | D-023 | **Finalization of v0.1.0.** (1) Adopt the detailed P7 scientific-data integrity rules. (2) Adopt P9's scientific provenance requirements now. Automated provenance tooling may be developed incrementally, but scientific operations must already be documented sufficiently for reproduction. (3) Keep Guest's unimplemented technical enforcement mechanisms Proposed until verified on POWER. The prohibition on unauthorized research-data export is binding. (4) Guest may return authorized responses to authenticated researchers, while outbound research-data transfers to external AI providers, telemetry services and unauthorized destinations are prohibited. (5) The BMD VM coordinator may exchange approved metadata only. Raw research data and Gemma inference remain on POWER. (6) Claude Code and other non-approved cloud services remain prohibited from processing unpublished lab research data until separately approved. (7) TAU-authorized Codex accounts are required, without asserting unverified contractual IP protections. (8) The distinction between tool-generated scientific results, predictions and fabricated LLM output is preserved. (9) The current Guest deployment is not described as compliant until its access controls and data-locality protections have been tested. | Approved by the PI | 2026-11-13 |
 | D-024 | **Guest responses to researchers (C11).** BMD Guest may return authorized responses to authenticated researchers, including researchers connecting from outside POWER. This does not permit autonomous data export, telemetry containing research data or communication with unauthorized destinations. | Approved by the PI | 2026-11-14 |
 | D-025 | **Approved metadata (L7.14).** Approved metadata is limited to job identities and states, task coordination metadata, approved non-sensitive status summaries and integrity references. Raw research data, structures, numerical results, private prompts and underlying files must not be transferred to the off-cluster coordinator. Metadata remains permission-controlled. | Approved by the PI | 2026-11-14 |
+| D-026 | **Adoption of L3.10, L7.17 and L9 (v0.2.0).** I now authorise formal adoption of the previously agreed L3.10, L7.17 and L9 provisions. | Approved by the PI | 2026-12-02 |
 
 Wording: D-019 and D-020 were drafted from the Q-37 review findings, whose
 resolutions the PI approved. D-020 was first recorded as the interim F6 rule
@@ -113,6 +114,7 @@ above; L6.6, A4.6, R2.4 and the `AGENTS.md` template were changed to match.
 | D-023 | L4.8 (2), L7.11 (6, 7), L7.16 (3–5, 9), A7.9 (3–5, 9) | L3.8, L3.9, A5.7, L4.8, A6.5 adopted; D-020 revised |
 | D-024 | L7.16, A7.9 | C11 resolved |
 | D-025 | L7.14 | L7.15 item 4; L7.16 note; `templates/AGENTS.md` |
+| D-026 | (adoption decision) | L3.10, L7.17, L9.1–L9.4 adopted; Q-42 resolved |
 
 ---
 
@@ -132,6 +134,8 @@ Adopted by D-023: L3.8, L3.9, A5.7, L4.8, A6.5
 
 Adopted by D-025: L7.14
 
+Adopted by D-026: L3.10, L7.17, L9.1, L9.2, L9.3, L9.4
+
 Still Proposed in full: L5.4, L7.6, A6.2, A7.6, L7.15, A7.10
 
 Decided by a separate decision: L7.11 (D-020). Note, not a rule: L2.12 (D-019 F7).
@@ -148,7 +152,8 @@ Parts that remain Proposed in the partly adopted rules:
 
 The rules implementing P7 (L3.8, L3.9, A5.7) and P9 (L4.8, A6.5) were
 adopted by D-023 (1) and (2) and are labelled "Adopted, D-023". The
-approved-metadata definition (L7.14) was adopted by D-025. The P8 enforcement
+approved-metadata definition (L7.14) was adopted by D-025. The rules on uncertainty (L3.10), scientific
+communication (L7.17) and research onboarding (L9) were adopted by D-026 and are labelled "Adopted, D-026". The P8 enforcement
 mechanisms (L7.15, A7.10) remain Proposed until verified on POWER (D-023 (3));
 the binding Guest data rules of D-023 (3)–(5) and (9) and D-024 are quoted in
 L7.16 and A7.9. The principles themselves (P7: L3.7, A1.4; P8:
@@ -237,6 +242,7 @@ Kept for history; these are no longer open.
 | Q-36 Checkpoint continuation and the retry limit | D-018 |
 | Q-37 Whether Proposed rules come into force | D-017 (selective adoption) |
 | Q-38 Adopt the rules implementing P7 | D-023 (1) |
+| Q-42 Adopt L3.10, L7.17 and L9 | D-026 (2026-12-02) |
 | Q-35 Walltime exhaustion and retries | D-015 (2026-11-13): not automatically an infrastructure failure; continuation only where the approved workflow supports it |
 
 ---
@@ -255,10 +261,6 @@ IDs are stable across revisions. None of these blocks publication; C8
 - **Q-26** Whether to provide shared read-only policy copies on POWER and the
   VM, where, and who updates them. Optional; not needed for release.
 - **Q-27** Amendment process (L8.1).
-- **Q-42** *(New, 2026-12-01; pending PI decision.)* Adopt the Proposed
-  rules L3.10 (uncertainty and critical examination), L7.17 (scientific
-  communication) and L9 (research onboarding) for v0.2.0? Until a decision
-  is recorded under "Approved decisions", they are not in force.
 
 ### Methodology and publication
 

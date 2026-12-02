@@ -1,26 +1,24 @@
 # Changelog
 
-## v0.2.0 — unreleased (proposal, not in force)
+## v0.2.0 — unreleased
 
-- **L9 (Proposed):** research onboarding: purpose, initial exchange,
+- **D-026 (2026-12-02):** the PI adopted L3.10, L7.17 and L9; Q-42 resolved.
+- **L9 (Adopted, D-026):** research onboarding: purpose, initial exchange,
   continuing collaboration and completion, from the draft "BMD Research
   Onboarding Protocol" v0.1. The onboarding service confirms the
   participant's own verified local copy (L8.3–L8.4) and provides policy text
   for convenience only; project context is retrieved only within the
   participant's permissions and L7 (including L7.16); onboarding grants no
   permissions.
-- **L3.10 (Proposed):** uncertainty and critical examination, within the
-  investigator's permissions; **L7.17 (Proposed):** scientific communication,
+- **L3.10 (Adopted, D-026):** uncertainty and critical examination, within the
+  investigator's permissions; **L7.17 (Adopted, D-026):** scientific communication,
   within the channels, sensitivity classes and authorizations of L7, A4.2 and
   A7.4. Both from the draft "BMD Scientific Research Policy" v0.1. The rest
   of that draft is already covered by L2.1, L2.4, L3.1, L3.4, L3.5,
   L3.7–L3.9 and L4.4.
 - No existing rule changes, including the P7 prohibition on fabricated or
   model-generated scientific data (L3.7–L3.9, A1.4, A5.7, A7.3).
-- `DECISIONS.md`: open question **Q-42** records the pending decision on
-  these rules.
-- Not in force until the PI approves, the decisions are recorded in
-  `DECISIONS.md`, and v0.2.0 is released (L8.1).
+- AI permissions (`AI_AGENTS.md` A4) and all other decisions are unchanged.
 
 ## v0.1.0 — 2026-11-14
 
