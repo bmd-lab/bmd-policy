@@ -155,9 +155,9 @@ class TestLabels(unittest.TestCase):
         for rule, block in ALL_BLOCKS.items():
             self.assertTrue(any(label in block for label in LABELS), f"{rule} has no status label")
 
-    def test_twenty_five_decisions_recorded(self):
+    def test_twenty_six_decisions_recorded(self):
         self.assertEqual(sorted(k for k in decisions() if k.startswith("D-")),
-                         [f"D-{i:03d}" for i in range(1, 26)])
+                         [f"D-{i:03d}" for i in range(1, 27)])
 
     def test_four_interpretations_recorded(self):
         self.assertEqual(sorted(interpretations()), ["I-1", "I-2", "I-3", "I-4"])
@@ -237,7 +237,7 @@ def adoption_lists() -> dict[str, list[str]]:
     section = TEXT["DECISIONS.md"].split("## Adopted rules (D-017)")[1].split("\n## ")[0]
     out = {}
     for key in ("Adopted in full", "Adopted in part", "Adopted by D-023", "Adopted by D-025",
-                "Still Proposed in full"):
+                "Adopted by D-026", "Still Proposed in full"):
         m = re.search(rf"^{key}: (.+)$", section, re.M)
         out[key] = [x.strip() for x in m.group(1).split(",")]
     return out
@@ -276,7 +276,8 @@ class TestAdoption(unittest.TestCase):
 
     def test_no_unlisted_rule_claims_adoption(self):
         lists = adoption_lists()
-        listed = set(lists["Adopted in full"]) | set(lists["Adopted in part"]) | set(lists["Adopted by D-023"])
+        listed = (set(lists["Adopted in full"]) | set(lists["Adopted in part"]) | set(lists["Adopted by D-023"])
+                  | set(lists["Adopted by D-026"]))
         for rid, block in ALL_BLOCKS.items():
             if "(Adopted" in block:
                 self.assertIn(rid, listed, f"{rid} labelled Adopted but not in D-017 lists")
@@ -300,6 +301,12 @@ class TestAdoption(unittest.TestCase):
         # no rule makes a shared POWER installation or new service accounts binding
         for name in RULE_FILES:
             self.assertNotIn("must be installed on POWER", TEXT[name])
+
+    def test_d026_rules_are_adopted_and_carry_no_proposed_text(self):
+        self.assertEqual(adoption_lists()["Adopted by D-026"], ["L3.10", "L7.17", "L9.1", "L9.2", "L9.3", "L9.4"])
+        for rid in adoption_lists()["Adopted by D-026"]:
+            self.assertIn("(Adopted, D-026)", ALL_BLOCKS[rid], rid)
+            self.assertNotIn("(Proposed", ALL_BLOCKS[rid], rid)
 
     def test_self_escalation_binding_before_registry(self):
         self.assertIn("(Adopted", ALL_BLOCKS["A4.4"])

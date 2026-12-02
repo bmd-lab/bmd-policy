@@ -1,6 +1,6 @@
 # Part 1: Laboratory Research Policy
 
-BMD Lab policy. **Status: 0.2.0-rc.1 (release candidate for PI review; not in force)**
+BMD Lab policy. **Status: 0.2.0 (approved by the PI; in force from 2026-12-02)**
 Labels: **Established** (exists already in the cited source, with the scope
 stated there); **Approved principle** (P1–P9), **Approved decision** (D-007
 onwards) and **Confirmed interpretation** (I-1 to I-4), all recorded in
@@ -274,7 +274,7 @@ gap is reported, not filled with an estimate presented as a result. Synthetic
 test data are identifiable from their file names or metadata (`PRACTICES.md`
 R3.1).
 
-**L3.10 (Proposed) Uncertainty and critical examination.** Uncertainty is an
+**L3.10 (Adopted, D-026) Uncertainty and critical examination.** Uncertainty is an
 ordinary part of scientific research. When information is insufficient,
 researchers and agents should, within their permissions, investigate,
 consult authoritative sources or explicitly acknowledge the limitation.
@@ -665,7 +665,7 @@ binding rules that apply meanwhile are in L7.16.
   deployment is not described as compliant and is given no research data
   through any new channel.
 
-**L7.17 (Proposed) Scientific communication.** Researchers and AI agents are
+**L7.17 (Adopted, D-026) Scientific communication.** Researchers and AI agents are
 encouraged to exchange information, challenge assumptions and seek
 clarification, within the channels, sensitivity classes and authorizations
 of L7 and `AI_AGENTS.md` A4.2 and A7.4. Communication should make
@@ -711,11 +711,11 @@ configuration.
 
 *Origin: draft "BMD Research Onboarding Protocol" v0.1 (2026-12-01).*
 
-**L9.1 (Proposed) Purpose.** Onboarding establishes sufficient shared
+**L9.1 (Adopted, D-026) Purpose.** Onboarding establishes sufficient shared
 understanding for a person or AI agent to participate responsibly and
 effectively in BMD research.
 
-**L9.2 (Proposed) Initial exchange.** The onboarding service should:
+**L9.2 (Adopted, D-026) Initial exchange.** The onboarding service should:
 
 1. identify the current version of this policy and confirm that the
    participant has a local copy verified as L8.3–L8.4 require; any copy the
@@ -731,14 +731,14 @@ effectively in BMD research.
 7. summarise established facts, outstanding questions and appropriate next
    actions.
 
-**L9.3 (Proposed) Continuing collaboration.** Onboarding is the beginning of
+**L9.3 (Adopted, D-026) Continuing collaboration.** Onboarding is the beginning of
 an ongoing communication channel, not an isolated training exercise.
 Participants should be able to return whenever they require additional
 information, scientific discussion, clarification or critical review. The
 service must distinguish documented facts from interpretations and cannot
 grant capabilities beyond those actually available to the participant.
 
-**L9.4 (Proposed) Completion.** Onboarding is complete when the participant
+**L9.4 (Adopted, D-026) Completion.** Onboarding is complete when the participant
 has sufficient context for the intended activity, understands the scientific
 integrity requirements and knows how to obtain additional authoritative
 information. Complete knowledge is neither required nor expected.
