@@ -1,5 +1,24 @@
 # Changelog
 
+## v0.2.1 — 2026-12-02
+
+- **`ONBOARDING.md` (new; no rules):** the starting procedure for new agents,
+  from the Codex app on Windows or macOS or any other agent, with a one-line
+  prompt. The agent finds out where it runs and what it can reach, verifies
+  this policy, connects to BMD Guest where access is already provisioned, and
+  reports missing prerequisites rather than working around them. It explains
+  that onboarding is the first connection to BMD Guest, the lab's continuing
+  scientific agent for Codex, Claude and future agents (L9.3), and that BMD
+  Compute remains the authority for calculations (A7.1). The file is listed in
+  the manifest and verified with the rest of the policy.
+- `docs/RELEASING.md`: the manifest digest goes in the signed tag message and
+  the release notes, because `ONBOARDING.md` cannot state its own release's
+  digest. Section 7 no longer recommends mandatory reviews, required
+  reviewers or branch-protection rules: the PI approves and merges into
+  `main`; tests, verification and signed tags are unchanged.
+- No rule, decision, label or AI permission changes. v0.2.0 remains a signed
+  release.
+
 ## v0.2.0 — 2026-12-02
 
 - **D-026 (2026-12-02):** the PI adopted L3.10, L7.17 and L9; Q-42 resolved.

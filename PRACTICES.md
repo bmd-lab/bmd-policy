@@ -1,6 +1,6 @@
 # Part 3: Recommended Research and Computational Practices
 
-BMD Lab policy. **Status: 0.2.0 (approved by the PI; in force from 2026-12-02)**
+BMD Lab policy. **Status: 0.2.1 (approved by the PI; in force from 2026-12-02)**
 
 Everything in this part is a **recommendation**, not a mandatory rule. A
 project may adopt a different practice that meets the requirements of Parts 1

@@ -41,6 +41,7 @@ POLICY_FILES = (
     "templates/CLAUDE.md",
     "LICENSE",
     "docs/RELEASING.md",
+    "ONBOARDING.md",
 )
 
 # Locations scanned for policy-like files that are missing from POLICY_FILES.

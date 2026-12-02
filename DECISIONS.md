@@ -1,6 +1,6 @@
 # Part 4: PI Decisions
 
-BMD Lab policy. **Status: 0.2.0 (approved by the PI; in force from 2026-12-02)**
+BMD Lab policy. **Status: 0.2.1 (approved by the PI; in force from 2026-12-02)**
 
 This file records decisions the PI has made, interpretations the PI has
 confirmed, the history of resolved questions, and questions still open. A rule
