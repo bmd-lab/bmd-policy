@@ -13,7 +13,9 @@
   the manifest and verified with the rest of the policy.
 - `docs/RELEASING.md`: the manifest digest goes in the signed tag message and
   the release notes, because `ONBOARDING.md` cannot state its own release's
-  digest.
+  digest. Section 7 no longer recommends mandatory reviews, required
+  reviewers or branch-protection rules: the PI approves and merges into
+  `main`; tests, verification and signed tags are unchanged.
 - No rule, decision, label or AI permission changes. v0.2.0 remains a signed
   release.
 

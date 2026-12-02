@@ -112,18 +112,17 @@ gh release create "v${POLICY_VERSION}" --title "BMD Lab policy v${POLICY_VERSION
 `git tag -s` needs a configured GPG or SSH signing key. If none is set up,
 configure one first rather than creating an unsigned tag.
 
-## 7. Protect the main branch (GitHub web interface)
+## 7. Merging
 
-Settings → Branches → add a rule for `main`: require a pull request before
-merging, require approval, require the `tests` status check, and do not allow
-bypass. Make the PI a required reviewer for policy files (for example with a
-`CODEOWNERS` file in a later release).
+The PI approves and merges changes into `main`. Before merging a release, check
+that the `tests` workflow passed on the pull request and that section 4
+succeeded. Tag the merged commit with a signed tag (section 6).
 
 ## After the release (optional, separate steps)
 
 - Shared read-only copies on lab systems (Q-26).
 - `AGENTS.md` / `CLAUDE.md` from `templates/` added to other BMD repositories,
-  each through its own reviewed pull request.
+  each through its own pull request.
 - Project records and agent profiles, once the profile registry exists (Q-31).
 - Automatic sharing, once the authenticated BMD Guest coordinator exists
   (D-008).

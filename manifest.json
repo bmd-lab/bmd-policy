@@ -2,14 +2,14 @@
   "digest_algorithm": "sha256-lf",
   "files": {
     "AI_AGENTS.md": "sha256:a07d531fe1859a829b876a4c681e0edd45927469811000fc939367e983df1a32",
-    "CHANGELOG.md": "sha256:3ded3c8d0d9f9c8cd7635f8e18921b0d2de368f0946b2428d348902f2a0422e1",
+    "CHANGELOG.md": "sha256:d4220065230b5acfb9a5fde99821670018fda424d0bc073c2e9570d8943912a7",
     "DECISIONS.md": "sha256:c12c1f5b2eb38f791690b4e1911ee815c6f8f5434ef6ca15b0ead8add54d2731",
     "LICENSE": "sha256:eaf164d76164e7702e282cdee7323a6c2f4492d1181f0154c9c960309d26a1a0",
-    "ONBOARDING.md": "sha256:9580c540975ad14fa1292d5607a5c23ae018db1bf63ec95faf31dba6ca654e6e",
+    "ONBOARDING.md": "sha256:a3854386fbd0dfe6a8bcc1be69ea8745fbbb6cc4e283086e92d3a1e8edfef690",
     "POLICY.md": "sha256:4ff71bbed8cabc9eaa851426e681b78ad0f4f956caab3af261c66de5267078a0",
     "PRACTICES.md": "sha256:69e15bee99a0fa6c5df1ab583f8fb0e24abc3daa38cbb4364231c7a3d8302539",
     "README.md": "sha256:a8dd7f79a41f327ef7a954f5cdafe366bba1fff0a6c35faca344a933dc3302a5",
-    "docs/RELEASING.md": "sha256:cfae279ed185f4ee7bdf7490432005f08578541f5f9eb6d86e493e5fbb45b350",
+    "docs/RELEASING.md": "sha256:fc9ba8d229b6a9171fbd9b493e9c0e617030c96ebd1139a3c0d07c0ee68e67b8",
     "templates/AGENTS.md": "sha256:326ba73bc6caca225490774c7335cba4d0cc80fb6cb38c8e0395d8599502e20f",
     "templates/CLAUDE.md": "sha256:405cb0a3a7cf4d617442c2102f29cee60bed6f5e0b5de1ce16ca843b8ff7a0a7"
   },

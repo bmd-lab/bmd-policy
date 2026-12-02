@@ -150,8 +150,9 @@ calculations, no automatic sharing).
 ## Step 4. Connect to BMD Guest (only where access is already provisioned)
 
 **The current connection is a first implementation, not universal access.**
-It is a restricted SSH channel to POWER. It works only from a computer that
-can reach POWER, with a key the PI has registered for that participant. It
+It is a restricted SSH channel to POWER, in use for participants whose access
+the PI has set up. It works only from a computer that can reach POWER, with a
+key the PI has registered for that participant. It
 does not work from a Codex Cloud thread, and there is no other approved route
 to Guest yet. Nothing depends on Guest being available (A7.7). Use the
 channel only if **every** prerequisite below is already in place; otherwise
@@ -175,8 +176,9 @@ their SSH agent beforehand.
 ssh -T -o BatchMode=yes -o IdentitiesOnly=yes -o ClearAllForwardings=yes -i <KEY_FILE> <ACCOUNT>@<HOST> onboard
 ```
 
-Below, `GUEST` means that same command without the final word. Where Guest's
-own output writes `ssh bmd-guest`, use `GUEST` instead. The channel accepts
+Below, `GUEST` means that same command without the final word. Guest's own
+output writes `ssh bmd-guest`, an optional alias; use `GUEST` unless the person
+has set up that alias. The channel accepts
 exactly three words:
 
 - `onboard`: prints Step 0 (verify your own copy, which Step 2 has done), the

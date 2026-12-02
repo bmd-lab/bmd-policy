@@ -87,6 +87,23 @@ class TestCurrentRelease(unittest.TestCase):
         self.assertIn("${MANIFEST_DIGEST}", tag[0])
 
 
+class TestReleasingChecklist(unittest.TestCase):
+    TEXT = (REPO / "docs" / "RELEASING.md").read_text(encoding="utf-8")
+
+    def test_no_mandatory_review_or_merge_restrictions(self):
+        text = flatten(self.TEXT).lower()
+        for phrase in ("require approval", "required reviewer", "codeowners", "do not allow bypass",
+                       "protect the main branch", "reviewed pull request", "branch protection"):
+            self.assertNotIn(phrase, text, phrase)
+
+    def test_pi_merges_and_technical_checks_remain(self):
+        text = flatten(self.TEXT)
+        self.assertIn("The PI approves and merges changes into `main`.", text)
+        for kept in ("python3 -m unittest discover -s tests -v", "tools/verify_policy.py",
+                     "git tag -s", "--require-released", "only after explicit PI approval"):
+            self.assertIn(kept, text, kept)
+
+
 class TestPurpose(unittest.TestCase):
     def test_guest_is_the_continuing_scientific_agent(self):
         text = flatten(ONBOARDING)
