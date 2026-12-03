@@ -6,8 +6,9 @@
   BMD Guest on POWER through the restricted SSH channel or a transport relay
   on the BMD VM, each agent with its own credential from the PI. A relay may
   carry a principal's conversation only while it cannot retain, interpret or
-  redistribute it. A component without these properties is a coordinator,
-  whatever its name. The off-cluster coordinator stays metadata-only, and
+  redistribute it. A component that does not satisfy these conditions is not
+  an authorised transport-only relay under D-027 and must not operate under
+  this authorisation. The off-cluster coordinator stays metadata-only, and
   relaying items between agents is not authorised. Relay conversations stay
   Private and, until L7.15 is tested, carry policy, onboarding and
   non-sensitive scientific discussion only. References to Gemma in P8 and

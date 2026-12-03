@@ -489,7 +489,8 @@ class TestTransportRelay(unittest.TestCase):
         for phrase in ("cannot retain, interpret or redistribute", "stores, queues, caches and logs no content",
                        "delivers nothing to any other principal", "encrypted on every network leg",
                        "no POWER shell, scientific credential or model endpoint",
-                       "A component lacking any of them is a coordinator, whatever its name",
+                       "A component that does not satisfy these conditions is not an authorised transport-only "
+                       "relay under D-027 and must not operate under this authorisation",
                        "each agent with its own credential issued by the PI",
                        "does not authorise relaying items between agents", "Relay conversations remain Private",
                        "no unpublished research data, structures, numerical results, underlying files or private project prompts",
@@ -505,6 +506,10 @@ class TestTransportRelay(unittest.TestCase):
         self.assertIn("(Proposed; implements P8; infrastructure not yet built)", ALL_BLOCKS["L7.15"])
         self.assertIn("except a transport relay that meets D-027 (2)", flatten(ALL_BLOCKS["L7.15"]))
         self.assertIn("given no research data through any new channel", flatten(ALL_BLOCKS["L7.16"]))
+
+    def test_no_automatic_reclassification_as_coordinator(self):
+        for name in ("DECISIONS.md", "POLICY.md", "AI_AGENTS.md", "CHANGELOG.md"):
+            self.assertNotIn("whatever its name", flatten(TEXT[name]), name)
 
     def test_q20_resolved(self):
         self.assertIn("Q-20", resolved_questions())

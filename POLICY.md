@@ -672,7 +672,9 @@ binding rules that apply meanwhile are in L7.16.
 
 *(Approved decision D-027)*
 > Tests and a deployment check must show these properties before a relay is
-> used. A component lacking any of them is a coordinator, whatever its name.
+> used. A component that does not satisfy these conditions is not an
+> authorised transport-only relay under D-027 and must not operate under
+> this authorisation.
 
 *(Approved decision D-027)*
 > (3) The off-cluster coordinator still exchanges approved metadata only
