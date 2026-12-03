@@ -114,11 +114,24 @@ class TestPurpose(unittest.TestCase):
                        "Calculations go through BMD Compute"):
             self.assertIn(phrase, text, phrase)
 
-    def test_ssh_channel_not_presented_as_universal(self):
+    def test_access_not_presented_as_universal(self):
         text = flatten(ONBOARDING)
-        self.assertIn("first implementation, not universal access", text)
-        self.assertIn("does not work from a Codex Cloud thread", text)
-        self.assertIn("there is no other approved route to Guest yet", text)
+        self.assertIn("Access is not universal.", text)
+        self.assertIn("each works only where the PI has set up access for this agent", text)
+        self.assertIn("Neither works from a Codex Cloud thread.", text)
+        for route in ("### Route A: HTTPS relay", "### Route B: restricted SSH channel", "### Both routes"):
+            self.assertIn(route, ONBOARDING)
+
+    def test_relay_commands_keep_the_token_out_of_commands_and_never_skip_tls(self):
+        lines = [l for l in ONBOARDING.splitlines() if l.startswith("curl ")]
+        self.assertEqual(len(lines), 4)
+        for line in lines:
+            self.assertIn("-H '@<TOKEN_HEADER_FILE>'", line)
+            self.assertIn("https://<RELAY>/guest/v1/", line)
+            self.assertNotIn("Bearer", line)
+            self.assertNotRegex(line, r"\s(-k|--insecure)\b")
+        self.assertIn("Never add `-k` or `--insecure`", ONBOARDING)
+        self.assertIn("D-027", ONBOARDING)
 
     def test_unbuilt_parts_not_presented_as_available(self):
         text = flatten(ONBOARDING)

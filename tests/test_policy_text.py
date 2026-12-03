@@ -155,9 +155,9 @@ class TestLabels(unittest.TestCase):
         for rule, block in ALL_BLOCKS.items():
             self.assertTrue(any(label in block for label in LABELS), f"{rule} has no status label")
 
-    def test_twenty_six_decisions_recorded(self):
+    def test_twenty_seven_decisions_recorded(self):
         self.assertEqual(sorted(k for k in decisions() if k.startswith("D-")),
-                         [f"D-{i:03d}" for i in range(1, 27)])
+                         [f"D-{i:03d}" for i in range(1, 28)])
 
     def test_four_interpretations_recorded(self):
         self.assertEqual(sorted(interpretations()), ["I-1", "I-2", "I-3", "I-4"])
@@ -471,6 +471,44 @@ class TestMetadataAndResponses(unittest.TestCase):
     def test_p1_to_p9_unchanged_wording_present(self):
         for p in ("P1", "P2", "P3", "P4", "P5", "P6", "P7", "P8", "P9"):
             self.assertIn(p, decisions())
+
+
+
+class TestTransportRelay(unittest.TestCase):
+    """D-027: transport relay to BMD Guest (Q-20); the coordinator stays metadata-only."""
+
+    def test_l716_quotes_the_whole_decision(self):
+        lines = TEXT["POLICY.md"].splitlines()
+        parts = [" ".join(quote_after(lines, i)) for i, line in enumerate(lines)
+                 if line.strip() == "*(Approved decision D-027)*"]
+        self.assertEqual(flatten(" ".join(parts)), flatten(decisions()["D-027"]))
+        self.assertIn("(Approved decision D-027)", ALL_BLOCKS["L7.16"])
+
+    def test_relay_properties_and_limits_are_in_the_decision(self):
+        text = flatten(decisions()["D-027"])
+        for phrase in ("cannot retain, interpret or redistribute", "stores, queues, caches and logs no content",
+                       "delivers nothing to any other principal", "encrypted on every network leg",
+                       "no POWER shell, scientific credential or model endpoint",
+                       "A component lacking any of them is a coordinator, whatever its name",
+                       "each agent with its own credential issued by the PI",
+                       "does not authorise relaying items between agents", "Relay conversations remain Private",
+                       "no unpublished research data, structures, numerical results, underlying files or private project prompts",
+                       "apply to whichever model BMD Guest uses"):
+            self.assertIn(phrase, text)
+
+    def test_coordinator_and_data_rules_unchanged(self):
+        self.assertIn("must not be transferred to the off-cluster coordinator",
+                      flatten(ALL_BLOCKS["L7.14"].replace("> ", "")))
+        for rid in ("L7.16", "A7.9"):
+            self.assertIn("The BMD VM coordinator may exchange approved metadata only",
+                          flatten(ALL_BLOCKS[rid].replace("> ", "")))
+        self.assertIn("(Proposed; implements P8; infrastructure not yet built)", ALL_BLOCKS["L7.15"])
+        self.assertIn("except a transport relay that meets D-027 (2)", flatten(ALL_BLOCKS["L7.15"]))
+        self.assertIn("given no research data through any new channel", flatten(ALL_BLOCKS["L7.16"]))
+
+    def test_q20_resolved(self):
+        self.assertIn("Q-20", resolved_questions())
+        self.assertNotIn("Q-20", open_questions())
 
 
 if __name__ == "__main__":

@@ -1,5 +1,24 @@
 # Changelog
 
+## v0.2.2 — 2026-12-03
+
+- **D-027 (2026-12-03), Q-20 resolved:** researchers and their agents reach
+  BMD Guest on POWER through the restricted SSH channel or a transport relay
+  on the BMD VM, each agent with its own credential from the PI. A relay may
+  carry a principal's conversation only while it cannot retain, interpret or
+  redistribute it. A component without these properties is a coordinator,
+  whatever its name. The off-cluster coordinator stays metadata-only, and
+  relaying items between agents is not authorised. Relay conversations stay
+  Private and, until L7.15 is tested, carry policy, onboarding and
+  non-sensitive scientific discussion only. References to Gemma in P8 and
+  D-023 apply to whichever model BMD Guest uses.
+- L7.16 quotes D-027. Notes in L7.14, L7.16 and A7.9, the Proposed L7.15
+  item 4 and `templates/AGENTS.md` refer to it.
+- `ONBOARDING.md`: Step 4 describes both routes (HTTPS relay; restricted
+  SSH), neither universal.
+- No other rule, label, approval process or AI permission changes. Signed
+  releases v0.2.0 and v0.2.1 are unchanged.
+
 ## v0.2.1 — 2026-12-02
 
 - **`ONBOARDING.md` (new; no rules):** the starting procedure for new agents,

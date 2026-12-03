@@ -1,6 +1,6 @@
 # Part 1: Laboratory Research Policy
 
-BMD Lab policy. **Status: 0.2.1 (approved by the PI; in force from 2026-12-02)**
+BMD Lab policy. **Status: 0.2.2 (approved by the PI; in force from 2026-12-03)**
 Labels: **Established** (exists already in the cited source, with the scope
 stated there); **Approved principle** (P1–P9), **Approved decision** (D-007
 onwards) and **Confirmed interpretation** (I-1 to I-4), all recorded in
@@ -615,7 +615,9 @@ are the items allowed under L7.6 and L7.12; integrity references are
 checksums and version identifiers. Anything Project, Restricted or Private
 beyond these, and any model response containing such content, is raw research
 data. Transfers of raw research data other than to the off-cluster
-coordinator follow the project's data-access rules (L4.5) and D-020.
+coordinator follow the project's data-access rules (L4.5) and D-020. A
+transport relay that meets D-027 (2) is not the off-cluster coordinator; the
+conversations it carries remain Private and are limited by D-027 (4).
 
 **L7.15 (Proposed; implements P8; infrastructure not yet built) Technical
 enforcement of Guest locality.** BMD Guest's locality is enforced by systems
@@ -627,7 +629,8 @@ the model cannot change, not by its prompt:
 3. model files are loaded locally, with model-hub access and usage telemetry
    disabled;
 4. any tool or coordinator component that can move data is restricted to
-   approved internal metadata when it talks to off-cluster systems (L7.14);
+   approved internal metadata when it talks to off-cluster systems (L7.14),
+   except a transport relay that meets D-027 (2);
 5. the configuration is tested: a deployment check shows that outbound
    connections to external hosts fail.
 
@@ -651,13 +654,45 @@ binding rules that apply meanwhile are in L7.16.
 > autonomous data export, telemetry containing research data or
 > communication with unauthorized destinations.
 
+*(Approved decision D-027)*
+> (1) Authenticated researchers and their agents may reach BMD Guest on
+> POWER through the restricted SSH channel or through a transport relay on
+> the BMD VM, each agent with its own credential issued by the PI.
+
+*(Approved decision D-027)*
+> (2) A transport relay carries one authenticated principal's conversation
+> with BMD Guest, and Guest's reply only back to that principal. It is not
+> the off-cluster coordinator only while it cannot retain, interpret or
+> redistribute the contents: it stores, queues, caches and logs no content;
+> it reads no content beyond authentication and size limits; it delivers
+> nothing to any other principal and shares no state with any coordinator;
+> it is encrypted on every network leg; and it offers nothing beyond BMD
+> Guest's session operations, with no POWER shell, scientific credential or
+> model endpoint.
+
+*(Approved decision D-027)*
+> Tests and a deployment check must show these properties before a relay is
+> used. A component lacking any of them is a coordinator, whatever its name.
+
+*(Approved decision D-027)*
+> (3) The off-cluster coordinator still exchanges approved metadata only
+> (D-023 (5), D-025), and this decision does not authorise relaying items
+> between agents. (4) Relay conversations remain Private. Until the
+> protections of L7.15 have been tested on POWER, they carry policy,
+> onboarding and non-sensitive scientific discussion only, with no
+> unpublished research data, structures, numerical results, underlying files
+> or private project prompts. (5) References to Gemma in P8 and D-023 apply
+> to whichever model BMD Guest uses.
+
 *(Note: how these rules apply in practice)*
 
 - BMD Guest's answers that contain research content go from Guest on POWER
   to the authenticated researcher who asked, under that researcher's
-  permissions, wherever that researcher connects from, and nowhere else;
+  permissions, wherever that researcher connects from, directly or through a
+  transport relay that meets D-027 (2), and nowhere else;
 - the BMD VM coordinator, when built, receives and sends only approved
-  metadata (L7.14);
+  metadata (L7.14); a transport relay that meets D-027 (2) is not the
+  coordinator and stores, interprets and redistributes nothing;
 - no Guest component sends research content to an external AI provider, a
   telemetry or usage-statistics service, or any destination not approved for
   it;

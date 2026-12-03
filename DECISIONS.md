@@ -1,6 +1,6 @@
 # Part 4: PI Decisions
 
-BMD Lab policy. **Status: 0.2.1 (approved by the PI; in force from 2026-12-02)**
+BMD Lab policy. **Status: 0.2.2 (approved by the PI; in force from 2026-12-03)**
 
 This file records decisions the PI has made, interpretations the PI has
 confirmed, the history of resolved questions, and questions still open. A rule
@@ -40,6 +40,7 @@ the Proposed rules that implement it.
 | D-024 | **Guest responses to researchers (C11).** BMD Guest may return authorized responses to authenticated researchers, including researchers connecting from outside POWER. This does not permit autonomous data export, telemetry containing research data or communication with unauthorized destinations. | Approved by the PI | 2026-11-14 |
 | D-025 | **Approved metadata (L7.14).** Approved metadata is limited to job identities and states, task coordination metadata, approved non-sensitive status summaries and integrity references. Raw research data, structures, numerical results, private prompts and underlying files must not be transferred to the off-cluster coordinator. Metadata remains permission-controlled. | Approved by the PI | 2026-11-14 |
 | D-026 | **Adoption of L3.10, L7.17 and L9 (v0.2.0).** I now authorise formal adoption of the previously agreed L3.10, L7.17 and L9 provisions. | Approved by the PI | 2026-12-02 |
+| D-027 | **Transport relay to BMD Guest (Q-20).** (1) Authenticated researchers and their agents may reach BMD Guest on POWER through the restricted SSH channel or through a transport relay on the BMD VM, each agent with its own credential issued by the PI. (2) A transport relay carries one authenticated principal's conversation with BMD Guest, and Guest's reply only back to that principal. It is not the off-cluster coordinator only while it cannot retain, interpret or redistribute the contents: it stores, queues, caches and logs no content; it reads no content beyond authentication and size limits; it delivers nothing to any other principal and shares no state with any coordinator; it is encrypted on every network leg; and it offers nothing beyond BMD Guest's session operations, with no POWER shell, scientific credential or model endpoint. Tests and a deployment check must show these properties before a relay is used. A component lacking any of them is a coordinator, whatever its name. (3) The off-cluster coordinator still exchanges approved metadata only (D-023 (5), D-025), and this decision does not authorise relaying items between agents. (4) Relay conversations remain Private. Until the protections of L7.15 have been tested on POWER, they carry policy, onboarding and non-sensitive scientific discussion only, with no unpublished research data, structures, numerical results, underlying files or private project prompts. (5) References to Gemma in P8 and D-023 apply to whichever model BMD Guest uses. | Approved by the PI | 2026-12-03 |
 
 Wording: D-019 and D-020 were drafted from the Q-37 review findings, whose
 resolutions the PI approved. D-020 was first recorded as the interim F6 rule
@@ -115,6 +116,7 @@ above; L6.6, A4.6, R2.4 and the `AGENTS.md` template were changed to match.
 | D-024 | L7.16, A7.9 | C11 resolved |
 | D-025 | L7.14 | L7.15 item 4; L7.16 note; `templates/AGENTS.md` |
 | D-026 | (adoption decision) | L3.10, L7.17, L9.1–L9.4 adopted; Q-42 resolved |
+| D-027 | L7.16 | Q-20 resolved; L7.14 note; L7.15 item 4; L7.16 note; A7.9 note; `templates/AGENTS.md`; `ONBOARDING.md` |
 
 ---
 
@@ -147,8 +149,8 @@ Parts that remain Proposed in the partly adopted rules:
 | L8.1 | Agents may not approve, merge or tag policy changes | Who may propose; PI approval and tagging procedure | Q-27 |
 | A4.5 | Item 3 "never falls back to the copy"; item 4 effective permission | Items 1, 2, 5 and the rest of item 3 (profile registry). Item 6 is approved by D-019 | Q-31 |
 | A6.3 | Private material is not forwarded or shared | Access to audit records containing prompts | Q-18 |
-| A7.3 | All prohibitions on BMD Guest, including P7 | Coordinator capabilities (relaying items) | Q-20, Q-22 |
-| A7.4 | Item 3: messages never authorize | Items 1, 2, 4 (coordinator). Item 5 is D-008 | Q-20, Q-22, Q-29 |
+| A7.3 | All prohibitions on BMD Guest, including P7 | Coordinator capabilities (relaying items) | Q-22 |
+| A7.4 | Item 3: messages never authorize | Items 1, 2, 4 (coordinator). Item 5 is D-008 | Q-22, Q-29 |
 
 The rules implementing P7 (L3.8, L3.9, A5.7) and P9 (L4.8, A6.5) were
 adopted by D-023 (1) and (2) and are labelled "Adopted, D-023". The
@@ -243,6 +245,7 @@ Kept for history; these are no longer open.
 | Q-37 Whether Proposed rules come into force | D-017 (selective adoption) |
 | Q-38 Adopt the rules implementing P7 | D-023 (1) |
 | Q-42 Adopt L3.10, L7.17 and L9 | D-026 (2026-12-02) |
+| Q-20 How researchers reach the authenticated Guest service | D-027 (2026-12-03): the restricted SSH channel or a transport relay on the BMD VM; Guest and its inference stay on POWER (D-023 (5)); its service account remains Q-05 |
 | Q-35 Walltime exhaustion and retries | D-015 (2026-11-13): not automatically an infrastructure failure; continuation only where the approved workflow supports it |
 
 ---
@@ -305,9 +308,6 @@ IDs are stable across revisions. None of these blocks publication; C8
 
 - **Q-05** Dedicated service accounts for BMD Guest rather than `bmdguest`?
 - **Q-06** Continuously held H100 for Guest?
-- **Q-20** *(Changed by D-023 (5).)* Where on POWER the authenticated Guest
-  service runs, and how researchers reach it; the BMD VM coordinator, if
-  built, handles approved metadata only.
 - **Q-21** BMD Compute cross-principal read-only observer scope?
 - **Q-22** Coordination state in bmd-guest or bmd-check?
 - **Q-24** Confirm POWER facts quoted in the drafts (QOS, node exclusions).

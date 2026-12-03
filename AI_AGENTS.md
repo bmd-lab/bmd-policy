@@ -1,6 +1,6 @@
 # Part 2: AI-Agent Operating Policy
 
-BMD Lab policy. **Status: 0.2.1 (approved by the PI; in force from 2026-12-02)**
+BMD Lab policy. **Status: 0.2.2 (approved by the PI; in force from 2026-12-03)**
 Labels: **Established**, **Approved principle** (P1–P9), **Approved decision**
 (D-007 onwards), **Confirmed interpretation** (I-1 to I-4), **Adopted, D-017**,
 **Proposed**. Extensions of
@@ -499,7 +499,7 @@ researcher files; scheduler observation is scoped to `leeburton-pool`.
 **A7.3 (Adopted in part, D-017) BMD Guest's role.**
 *(Proposed)* BMD Guest is the lab's coordinator and advisor. It may observe
 authorized project and cluster metadata, summarise, answer questions, relay
-approved-category items between agents (coordinator; Q-20, Q-22), and draft
+approved-category items between agents (coordinator; Q-22), and draft
 proposals.
 *(Adopted, D-017)* Whatever its capabilities, BMD Guest must not:
 
@@ -581,6 +581,10 @@ an audit record, and clear reporting of the action.
 > including researchers connecting from outside POWER. This does not permit
 > autonomous data export, telemetry containing research data or
 > communication with unauthorized destinations.
+
+*(Note)* Researchers and their agents may also reach BMD Guest through a
+transport relay on the BMD VM that stores, interprets and redistributes
+nothing; it is not the coordinator (D-027, quoted in `POLICY.md` L7.16).
 
 **A7.10 (Proposed; implements P8; infrastructure not yet built)** BMD Guest
 is operated under `POLICY.md` L7.14–L7.16. The technical enforcement
