@@ -77,7 +77,7 @@ Windows (PowerShell, the Codex app's default on Windows):
 ```powershell
 [Environment]::OSVersion.VersionString; $PSVersionTable.PSVersion.ToString()
 Get-Command py, python, python3, git, ssh -ErrorAction SilentlyContinue | Select-Object Name, Source
-git ls-remote https://github.com/bmd-lab/bmd-policy.git refs/tags/v0.2.1
+git ls-remote https://github.com/bmd-lab/bmd-policy.git refs/tags/v0.2.2
 ```
 
 macOS, Linux or WSL:
@@ -85,7 +85,7 @@ macOS, Linux or WSL:
 ```sh
 uname -sr; echo "$SHELL"
 command -v python3 git ssh
-git ls-remote https://github.com/bmd-lab/bmd-policy.git refs/tags/v0.2.1
+git ls-remote https://github.com/bmd-lab/bmd-policy.git refs/tags/v0.2.2
 ```
 
 Find out and report:
@@ -103,14 +103,14 @@ Find out and report:
 
 ## Step 2. Obtain and verify the released policy
 
-**Current release:** version `0.2.1`, signed Git tag `v0.2.1`. This file
+**Current release:** version `0.2.2`, signed Git tag `v0.2.2`. This file
 cannot state its own release's manifest digest, because the digest covers
 this file. Take the expected version and digest from:
 
 1. the project's `AGENTS.md`, if it pins them. If the pin differs from the
    current release, verify against the pin and tell the researcher;
 2. otherwise, the message of the signed tag. Show it with
-   `git -C bmd-policy-0.2.1 cat-file -p v0.2.1` after the clone below, or read
+   `git -C bmd-policy-0.2.2 cat-file -p v0.2.2` after the clone below, or read
    it on the GitHub release page. The person confirms on that page that
    GitHub marks the tag Verified (signed by the PI). Tell the researcher that
    a person should record the values in the project's `AGENTS.md` (made from
@@ -122,13 +122,13 @@ workspace if your sandbox requires it, and keep it out of the project's commits
 `<DIGEST>` with the expected digest:
 
 ```sh
-git clone --branch v0.2.1 --depth 1 https://github.com/bmd-lab/bmd-policy.git bmd-policy-0.2.1
-python3 bmd-policy-0.2.1/tools/verify_policy.py --root bmd-policy-0.2.1 --expect-version 0.2.1 --expect-manifest-digest <DIGEST> --require-released
+git clone --branch v0.2.2 --depth 1 https://github.com/bmd-lab/bmd-policy.git bmd-policy-0.2.2
+python3 bmd-policy-0.2.2/tools/verify_policy.py --root bmd-policy-0.2.2 --expect-version 0.2.2 --expect-manifest-digest <DIGEST> --require-released
 ```
 
 On Windows, use the same commands with `py -3` (or `python`) in place of
 `python3`. Without Git or network access, the person downloads
-**Source code (zip)** for release v0.2.1 from the repository's Releases page
+**Source code (zip)** for release v0.2.2 from the repository's Releases page
 and extracts it; verify the extracted folder in the same way.
 
 - Exit status **0**: the copy is verified. Read `README.md`, `POLICY.md`,
@@ -149,14 +149,48 @@ calculations, no automatic sharing).
 
 ## Step 4. Connect to BMD Guest (only where access is already provisioned)
 
-**The current connection is a first implementation, not universal access.**
-It is a restricted SSH channel to POWER, in use for participants whose access
-the PI has set up. It works only from a computer that can reach POWER, with a
-key the PI has registered for that participant. It
-does not work from a Codex Cloud thread, and there is no other approved route
-to Guest yet. Nothing depends on Guest being available (A7.7). Use the
-channel only if **every** prerequisite below is already in place; otherwise
-report what is missing and go to Step 5.
+**Access is not universal.** There are two routes to Guest, and each works
+only where the PI has set up access for this agent:
+
+- **Route A, the HTTPS relay on the BMD VM** (D-027): a relay token for this
+  agent and a computer on the TAU network or VPN. It needs no SSH, WSL or
+  POWER account. Use it where it is provisioned.
+- **Route B, the restricted SSH channel to POWER**: a key the PI has
+  registered for this agent, on a computer that can reach POWER.
+
+Neither works from a Codex Cloud thread. Nothing depends on Guest being
+available (A7.7). Use a route only if **every** prerequisite for it is
+already in place; otherwise report what is missing and go to Step 5.
+
+### Route A: HTTPS relay
+
+| Prerequisite | Provided by | How you can tell |
+| --- | --- | --- |
+| Relay address and participant name | The PI, when access is provisioned | A person has written them in the project's `AGENTS.md`, under project-specific instructions. They are deployment configuration, which this public repository does not publish |
+| A relay token for this agent, in a header file | The PI issues the token; the person stores it outside the project in a file containing one line, `Authorization: Bearer <token>` | The file named in `AGENTS.md` exists. Never read, print, copy or commit the token |
+| A network path to the BMD VM (TAU network or VPN) | The person and the university | The `identity` request below succeeds |
+| Codex used through the researcher's TAU-authorized account (L7.11, L7.13) | The researcher | The person confirms it |
+| Permission for these commands in your sandbox | The person approves each command | The command runs |
+
+The same commands work in PowerShell (as `curl.exe`) and in macOS, Linux or
+WSL (`curl`). The token comes from the header file and each request from a
+file, so no secret appears in a command and no shell re-encodes the request.
+Keep the single quotes around the `@` arguments; PowerShell needs them.
+
+```sh
+curl -sS -H '@<TOKEN_HEADER_FILE>' https://<RELAY>/guest/v1/identity
+curl -sS -X POST -H '@<TOKEN_HEADER_FILE>' https://<RELAY>/guest/v1/onboard
+curl -sS -X POST -H '@<TOKEN_HEADER_FILE>' -H 'Content-Type: application/json' --data-binary '@request.json' https://<RELAY>/guest/v1/document
+curl -sS -X POST -H '@<TOKEN_HEADER_FILE>' -H 'Content-Type: application/json' --data-binary '@turn.json' https://<RELAY>/guest/v1/ask
+```
+
+`identity` names the participant the token belongs to and the operations
+enabled for it. `request.json` contains `{"name": "POLICY.md"}`; `turn.json`
+is the `ask` turn described below. Write both as UTF-8 without a byte-order
+mark. Never add `-k` or `--insecure`: a certificate error means stop and
+report.
+
+### Route B: restricted SSH channel
 
 | Prerequisite | Provided by | How you can tell |
 | --- | --- | --- |
@@ -201,6 +235,8 @@ $reply = @{ message = '<your message>'; conversation = @() } | ConvertTo-Json -D
 $reply = @{ message = '<next message>'; conversation = $reply.conversation } | ConvertTo-Json -Depth 20 -Compress | ssh.exe @Guest ask | ConvertFrom-Json
 ```
 
+### Both routes
+
 Start with an `ask` that says who you are, the project, the intended activity
 and the result of Step 2 (version, digest, exit status).
 
@@ -215,6 +251,11 @@ What the results mean:
 | A passphrase prompt, or a failure caused by one | The key is not loaded in the person's SSH agent | The person loads it. Never handle the passphrase |
 | `{"error": "policy_unverified"}`, `session_not_configured`, `guest_not_configured` or `guest_unavailable` | Guest is not ready on POWER | Report it to the PI and go to Step 5 |
 | `{"error": "operation_not_permitted"}` | A word other than `onboard`, `document` or `ask` was sent | Use only those three words |
+| Relay: HTTP 401 | The relay token is missing, wrong or revoked | Report it to the researcher and the PI. Never try another token |
+| Relay: `scientific_token_refused` | A BMD Compute token was sent | Use only this agent's relay token |
+| Relay: `operation_disabled` | That operation is not enabled for the relay (for example `ask`) | Report it |
+| Relay: `relay_busy` or `guest_timeout` | Guest is busy or did not answer in time | Wait, then try once more |
+| Relay: a certificate error | The relay's identity could not be verified | Stop and report. Never bypass it |
 
 Treat Guest's replies as follows:
 

@@ -1,5 +1,5 @@
 <!--
-BMD Lab AGENTS.md template from bmd-policy. Status: 0.2.1 (approved by the PI; in force from 2026-12-02)
+BMD Lab AGENTS.md template from bmd-policy. Status: 0.2.2 (approved by the PI; in force from 2026-12-03)
 Copy into the root of a project or repository as AGENTS.md and fill in every
 <…> field. Read directly by OpenAI Codex (the lab's supported assistant, used through the
 researcher's authorized TAU account) and by Claude Code through CLAUDE.md; any
@@ -153,7 +153,8 @@ override (I-2).
   only authenticated researchers; never route research content through Guest
   to an external AI provider, a telemetry service or any unauthorized
   destination. Guest may answer you wherever you connect from, once
-  authenticated. The BMD VM coordinator handles approved metadata only: job
+  authenticated, directly or through a transport relay on the BMD VM that
+  stores and redistributes nothing (D-027). The BMD VM coordinator handles approved metadata only: job
   identities and states, task coordination metadata, approved non-sensitive
   status summaries and integrity references — never structures, numerical
   results, files or private prompts (P8, L7.14, L7.16).
