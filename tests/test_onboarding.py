@@ -132,11 +132,12 @@ class TestPurpose(unittest.TestCase):
         for phrase in ("You need no token, certificate or file from anyone", "the person approves once on GitHub",
                        "Keep `enrolment_secret` to yourself", "never inside a project or repository",
                        "never print or log the token", "Never disable certificate checks",
-                       "bmd-lab/bmd-guest", "D-028"):
+                       "GitHub organisation `bmd-lab`", "D-028"):
             self.assertIn(phrase, route)
         for manual in ("TOKEN_HEADER", "<RELAY>", "header file", "--insecure`"):
             self.assertNotIn(manual, ONBOARDING)
         self.assertNotRegex(ONBOARDING, r"\s(-k|--insecure)\s")
+        self.assertNotIn("bmd-lab/bmd-guest", ONBOARDING)                  # no separate team is needed
 
     def test_relay_address_is_the_deployed_one_and_not_claimed_vpn_only(self):
         addresses = set(re.findall(r"https://host-bmd\.tau\.ac\.il[^\s`]*", ONBOARDING))

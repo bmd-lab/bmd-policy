@@ -522,10 +522,11 @@ class TestRelayEnrolment(unittest.TestCase):
 
     def test_decision_provisions(self):
         text = flatten(decisions()["D-028"])
-        for phrase in ("GitHub's device authorisation", "active member of the PI-controlled team bmd-lab/bmd-guest",
+        for phrase in ("GitHub's device authorisation", "active member of the PI-controlled GitHub organisation bmd-lab",
                        "counts as issued by the PI (D-027 (1), A4.2 item 6)",
                        "one person and one agent, carries no other permission and expires within 90 days",
                        "The PI can revoke all relay credentials of a person immediately",
+                       "Removing a person from the organisation stops new enrolment",
                        "does not by itself revoke credentials already issued",
                        "outside any repository and readable only by the user",
                        "must never print, log, share or commit it",

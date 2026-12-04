@@ -153,7 +153,8 @@ calculations, no automatic sharing).
 only where the PI has set up access for this agent:
 
 - **Route A, the HTTPS relay on the BMD VM** (D-027, D-028): a computer that
-  can reach the relay, and a GitHub account in the PI-controlled team. It
+  can reach the relay, and a GitHub account that is a member of the
+  PI-controlled GitHub organisation `bmd-lab`. It
   needs no SSH, WSL, POWER account or manual setup. Use it where it is
   offered.
 - **Route B, the restricted SSH channel to POWER**: a key the PI has
@@ -168,8 +169,8 @@ already in place; otherwise report what is missing and go to Step 5.
 Relay: `https://host-bmd.tau.ac.il:8443/guest/v1/`. If you cannot reach it, report what
 happened; the person may need to be on the TAU network or VPN. You need no
 token, certificate or file from anyone: you enrol yourself once, and the
-person approves once on GitHub (D-028). Their GitHub account must be in the
-team `bmd-lab/bmd-guest`, which the PI controls.
+person approves once on GitHub (D-028). Their GitHub account must be an
+active member of the GitHub organisation `bmd-lab`, which the PI controls.
 
 Use any HTTPS client you have: on Windows `curl.exe` or PowerShell
 `Invoke-RestMethod`; elsewhere `curl` or `python3`. Requests and replies are
@@ -193,8 +194,9 @@ error means stop and report.
      Create the folder if needed, keep the file readable only by the user,
      never inside a project or repository, and never print or log the token
      (D-028 (3));
-   - 403 `not_authorised`: the person's GitHub account is not in
-     `bmd-lab/bmd-guest`. Tell them to ask the PI, then stop;
+   - 403 `not_authorised`: the person's GitHub account is not an active
+     member of `bmd-lab` (an invitation must be accepted first). Tell them
+     to ask the PI, then stop;
    - 404 or 410: the enrolment ended; start again at step 2;
    - 429: wait for the `Retry-After` seconds.
 4. **Talk to BMD Guest.** Send `Authorization: Bearer <token>`, reading the
@@ -344,7 +346,7 @@ interpretation (L3.10, L7.17).
 | Network access to GitHub, Git or Python | The person (or they download the release zip, Step 2) |
 | A project `AGENTS.md` with the policy pin and profile reference | A person, from `templates/AGENTS.md` (A4.4) |
 | An approved project record and agent profile | The project supervisor (D-012, A4.3) |
-| GitHub account in `bmd-lab/bmd-guest` (Route A) | The PI |
+| GitHub account that is a member of the `bmd-lab` organisation (Route A) | The PI |
 | BMD Guest participant ID, account, host and key registration (Route B) | The PI |
 | A network path to the relay or to POWER (for example the TAU network or VPN, where required) | The university, through the researcher |
 | Sandbox approval for a command | The person, one command at a time |
