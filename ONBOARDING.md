@@ -77,7 +77,7 @@ Windows (PowerShell, the Codex app's default on Windows):
 ```powershell
 [Environment]::OSVersion.VersionString; $PSVersionTable.PSVersion.ToString()
 Get-Command py, python, python3, git, ssh -ErrorAction SilentlyContinue | Select-Object Name, Source
-git ls-remote https://github.com/bmd-lab/bmd-policy.git refs/tags/v0.2.2
+git ls-remote https://github.com/bmd-lab/bmd-policy.git refs/tags/v0.2.3
 ```
 
 macOS, Linux or WSL:
@@ -85,7 +85,7 @@ macOS, Linux or WSL:
 ```sh
 uname -sr; echo "$SHELL"
 command -v python3 git ssh
-git ls-remote https://github.com/bmd-lab/bmd-policy.git refs/tags/v0.2.2
+git ls-remote https://github.com/bmd-lab/bmd-policy.git refs/tags/v0.2.3
 ```
 
 Find out and report:
@@ -103,14 +103,14 @@ Find out and report:
 
 ## Step 2. Obtain and verify the released policy
 
-**Current release:** version `0.2.2`, signed Git tag `v0.2.2`. This file
+**Current release:** version `0.2.3`, signed Git tag `v0.2.3`. This file
 cannot state its own release's manifest digest, because the digest covers
 this file. Take the expected version and digest from:
 
 1. the project's `AGENTS.md`, if it pins them. If the pin differs from the
    current release, verify against the pin and tell the researcher;
 2. otherwise, the message of the signed tag. Show it with
-   `git -C bmd-policy-0.2.2 cat-file -p v0.2.2` after the clone below, or read
+   `git -C bmd-policy-0.2.3 cat-file -p v0.2.3` after the clone below, or read
    it on the GitHub release page. The person confirms on that page that
    GitHub marks the tag Verified (signed by the PI). Tell the researcher that
    a person should record the values in the project's `AGENTS.md` (made from
@@ -122,13 +122,13 @@ workspace if your sandbox requires it, and keep it out of the project's commits
 `<DIGEST>` with the expected digest:
 
 ```sh
-git clone --branch v0.2.2 --depth 1 https://github.com/bmd-lab/bmd-policy.git bmd-policy-0.2.2
-python3 bmd-policy-0.2.2/tools/verify_policy.py --root bmd-policy-0.2.2 --expect-version 0.2.2 --expect-manifest-digest <DIGEST> --require-released
+git clone --branch v0.2.3 --depth 1 https://github.com/bmd-lab/bmd-policy.git bmd-policy-0.2.3
+python3 bmd-policy-0.2.3/tools/verify_policy.py --root bmd-policy-0.2.3 --expect-version 0.2.3 --expect-manifest-digest <DIGEST> --require-released
 ```
 
 On Windows, use the same commands with `py -3` (or `python`) in place of
 `python3`. Without Git or network access, the person downloads
-**Source code (zip)** for release v0.2.2 from the repository's Releases page
+**Source code (zip)** for release v0.2.3 from the repository's Releases page
 and extracts it; verify the extracted folder in the same way.
 
 - Exit status **0**: the copy is verified. Read `README.md`, `POLICY.md`,
@@ -152,9 +152,10 @@ calculations, no automatic sharing).
 **Access is not universal.** There are two routes to Guest, and each works
 only where the PI has set up access for this agent:
 
-- **Route A, the HTTPS relay on the BMD VM** (D-027): a relay token for this
-  agent and a computer on the TAU network or VPN. It needs no SSH, WSL or
-  POWER account. Use it where it is provisioned.
+- **Route A, the HTTPS relay on the BMD VM** (D-027, D-028): a computer that
+  can reach the relay, and a GitHub account in the PI-controlled team. It
+  needs no SSH, WSL, POWER account or manual setup. Use it where it is
+  offered.
 - **Route B, the restricted SSH channel to POWER**: a key the PI has
   registered for this agent, on a computer that can reach POWER.
 
@@ -164,31 +165,52 @@ already in place; otherwise report what is missing and go to Step 5.
 
 ### Route A: HTTPS relay
 
-| Prerequisite | Provided by | How you can tell |
-| --- | --- | --- |
-| Relay address and participant name | The PI, when access is provisioned | A person has written them in the project's `AGENTS.md`, under project-specific instructions. They are deployment configuration, which this public repository does not publish |
-| A relay token for this agent, in a header file | The PI issues the token; the person stores it outside the project in a file containing one line, `Authorization: Bearer <token>` | The file named in `AGENTS.md` exists. Never read, print, copy or commit the token |
-| A network path to the BMD VM (TAU network or VPN) | The person and the university | The `identity` request below succeeds |
-| Codex used through the researcher's TAU-authorized account (L7.11, L7.13) | The researcher | The person confirms it |
-| Permission for these commands in your sandbox | The person approves each command | The command runs |
+Relay: `https://host-bmd.tau.ac.il:8443/guest/v1/`. If you cannot reach it, report what
+happened; the person may need to be on the TAU network or VPN. You need no
+token, certificate or file from anyone: you enrol yourself once, and the
+person approves once on GitHub (D-028). Their GitHub account must be in the
+team `bmd-lab/bmd-guest`, which the PI controls.
 
-The same commands work in PowerShell (as `curl.exe`) and in macOS, Linux or
-WSL (`curl`). The token comes from the header file and each request from a
-file, so no secret appears in a command and no shell re-encodes the request.
-Keep the single quotes around the `@` arguments; PowerShell needs them.
+Use any HTTPS client you have: on Windows `curl.exe` or PowerShell
+`Invoke-RestMethod`; elsewhere `curl` or `python3`. Requests and replies are
+JSON (UTF-8) unless noted. Never disable certificate checks: a certificate
+error means stop and report.
 
-```sh
-curl -sS -H '@<TOKEN_HEADER_FILE>' https://<RELAY>/guest/v1/identity
-curl -sS -X POST -H '@<TOKEN_HEADER_FILE>' https://<RELAY>/guest/v1/onboard
-curl -sS -X POST -H '@<TOKEN_HEADER_FILE>' -H 'Content-Type: application/json' --data-binary '@request.json' https://<RELAY>/guest/v1/document
-curl -sS -X POST -H '@<TOKEN_HEADER_FILE>' -H 'Content-Type: application/json' --data-binary '@turn.json' https://<RELAY>/guest/v1/ask
-```
+1. **Credential.** Your relay credential file is
+   `~/.bmd-guest/<agent>.json` (on Windows `%USERPROFILE%\.bmd-guest\<agent>.json`),
+   where `<agent>` is `codex`, `claude`, `cursor` or `agent`. If it exists and
+   its `expires_at` (Unix time) is in the future, go to step 4.
+2. **Enrol.** `POST https://host-bmd.tau.ac.il:8443/guest/v1/enrol` with `{"agent": "<agent>"}`. The reply has
+   `enrolment_id`, `enrolment_secret`, `user_code`, `verification_uri`,
+   `interval` and `expires_in`. Keep `enrolment_secret` to yourself; never
+   show it. Tell the person: *open `verification_uri`, sign in to GitHub,
+   enter `user_code`, and approve "BMD Guest"*. They should enter only a code
+   you have just shown them.
+3. **Collect.** Every `interval` seconds, `POST https://host-bmd.tau.ac.il:8443/guest/v1/enrol/poll` with
+   `{"enrolment_id": ..., "enrolment_secret": ...}`:
+   - 202: not yet approved; keep waiting until `expires_in` runs out;
+   - 200: save `principal`, `token` and `expires_at` to your credential file.
+     Create the folder if needed, keep the file readable only by the user,
+     never inside a project or repository, and never print or log the token
+     (D-028 (3));
+   - 403 `not_authorised`: the person's GitHub account is not in
+     `bmd-lab/bmd-guest`. Tell them to ask the PI, then stop;
+   - 404 or 410: the enrolment ended; start again at step 2;
+   - 429: wait for the `Retry-After` seconds.
+4. **Talk to BMD Guest.** Send `Authorization: Bearer <token>`, reading the
+   token from the credential file inside the command so that it never
+   appears in your output:
+   - `GET https://host-bmd.tau.ac.il:8443/guest/v1/identity`: your principal and enabled operations;
+   - `POST https://host-bmd.tau.ac.il:8443/guest/v1/onboard` (no body): plain text;
+   - `POST https://host-bmd.tau.ac.il:8443/guest/v1/document` with `{"name": "POLICY.md"}`;
+   - `POST https://host-bmd.tau.ac.il:8443/guest/v1/ask` with `{"message": ..., "conversation": [...]}` (see Both routes).
 
-`identity` names the participant the token belongs to and the operations
-enabled for it. `request.json` contains `{"name": "POLICY.md"}`; `turn.json`
-is the `ask` turn described below. Write both as UTF-8 without a byte-order
-mark. Never add `-k` or `--insecure`: a certificate error means stop and
-report.
+   A 401 reply means the credential expired or was revoked. Delete the file
+   and enrol again, once.
+
+To continue a conversation in a later session, keep the last `conversation`
+in `~/.bmd-guest/<agent>-conversation.json`. It is Private (L7.8). Never
+commit it.
 
 ### Route B: restricted SSH channel
 
@@ -251,9 +273,11 @@ What the results mean:
 | A passphrase prompt, or a failure caused by one | The key is not loaded in the person's SSH agent | The person loads it. Never handle the passphrase |
 | `{"error": "policy_unverified"}`, `session_not_configured`, `guest_not_configured` or `guest_unavailable` | Guest is not ready on POWER | Report it to the PI and go to Step 5 |
 | `{"error": "operation_not_permitted"}` | A word other than `onboard`, `document` or `ask` was sent | Use only those three words |
-| Relay: HTTP 401 | The relay token is missing, wrong or revoked | Report it to the researcher and the PI. Never try another token |
+| Relay: HTTP 401 | The credential expired, was revoked or is wrong | Delete your credential file and enrol again, once. Never use another credential |
 | Relay: `scientific_token_refused` | A BMD Compute token was sent | Use only this agent's relay token |
 | Relay: `operation_disabled` | That operation is not enabled for the relay (for example `ask`) | Report it |
+| Relay: `enrolment_disabled` | This relay does not offer enrolment yet | Report it to the PI; use Route B if it is set up |
+| Relay: `enrolment_rate_limited` or `enrolment_busy` | Too many enrolments at once | Wait a minute, then start again |
 | Relay: `relay_busy` or `guest_timeout` | Guest is busy or did not answer in time | Wait, then try once more |
 | Relay: a certificate error | The relay's identity could not be verified | Stop and report. Never bypass it |
 
@@ -320,8 +344,9 @@ interpretation (L3.10, L7.17).
 | Network access to GitHub, Git or Python | The person (or they download the release zip, Step 2) |
 | A project `AGENTS.md` with the policy pin and profile reference | A person, from `templates/AGENTS.md` (A4.4) |
 | An approved project record and agent profile | The project supervisor (D-012, A4.3) |
-| BMD Guest participant ID, account, host and key registration | The PI |
-| TAU network or VPN access | The university, through the researcher |
+| GitHub account in `bmd-lab/bmd-guest` (Route A) | The PI |
+| BMD Guest participant ID, account, host and key registration (Route B) | The PI |
+| A network path to the relay or to POWER (for example the TAU network or VPN, where required) | The university, through the researcher |
 | Sandbox approval for a command | The person, one command at a time |
 
 ## For maintainers

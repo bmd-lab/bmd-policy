@@ -155,9 +155,9 @@ class TestLabels(unittest.TestCase):
         for rule, block in ALL_BLOCKS.items():
             self.assertTrue(any(label in block for label in LABELS), f"{rule} has no status label")
 
-    def test_twenty_seven_decisions_recorded(self):
+    def test_twenty_eight_decisions_recorded(self):
         self.assertEqual(sorted(k for k in decisions() if k.startswith("D-")),
-                         [f"D-{i:03d}" for i in range(1, 28)])
+                         [f"D-{i:03d}" for i in range(1, 29)])
 
     def test_four_interpretations_recorded(self):
         self.assertEqual(sorted(interpretations()), ["I-1", "I-2", "I-3", "I-4"])
@@ -514,6 +514,34 @@ class TestTransportRelay(unittest.TestCase):
     def test_q20_resolved(self):
         self.assertIn("Q-20", resolved_questions())
         self.assertNotIn("Q-20", open_questions())
+
+
+
+class TestRelayEnrolment(unittest.TestCase):
+    """D-028: prompt-only enrolment; immediate revocation; one credential-file exception."""
+
+    def test_decision_provisions(self):
+        text = flatten(decisions()["D-028"])
+        for phrase in ("GitHub's device authorisation", "active member of the PI-controlled team bmd-lab/bmd-guest",
+                       "counts as issued by the PI (D-027 (1), A4.2 item 6)",
+                       "one person and one agent, carries no other permission and expires within 90 days",
+                       "The PI can revoke all relay credentials of a person immediately",
+                       "does not by itself revoke credentials already issued",
+                       "outside any repository and readable only by the user",
+                       "must never print, log, share or commit it",
+                       "the only exception to A4.4 for credential files",
+                       "only through a relay whose certificate is publicly trusted"):
+            self.assertIn(phrase, text)
+
+    def test_a44_carries_only_the_credential_file_exception(self):
+        block = ALL_BLOCKS["A4.4"]
+        self.assertIn("(Approved decision D-028)", block)
+        self.assertIn("credential or token files", block)                  # the protection itself is unchanged
+        self.assertIn("This is the only exception to A4.4 for credential files", flatten(block.replace("> ", "")))
+
+    def test_d027_and_data_rules_unchanged(self):
+        self.assertIn("does not authorise relaying items between agents", flatten(decisions()["D-027"]))
+        self.assertIn("given no research data through any new channel", flatten(ALL_BLOCKS["L7.16"]))
 
 
 if __name__ == "__main__":

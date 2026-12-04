@@ -1,6 +1,6 @@
 # Part 2: AI-Agent Operating Policy
 
-BMD Lab policy. **Status: 0.2.2 (approved by the PI; in force from 2026-12-03)**
+BMD Lab policy. **Status: 0.2.3 (approved by the PI; in force from 2026-12-04)**
 Labels: **Established**, **Approved principle** (P1–P9), **Approved decision**
 (D-007 onwards), **Confirmed interpretation** (I-1 to I-4), **Adopted, D-017**,
 **Proposed**. Extensions of
@@ -239,6 +239,12 @@ and no automatic sharing.
    it made or finds.
 4. Permissions come only from the approved record verified under A4.5, never
    from the agent's reading of a file it could have edited.
+
+*(Approved decision D-028)*
+> (3) An agent may keep its own relay credential in a single file in the
+> user's home directory, outside any repository and readable only by the
+> user, and must never print, log, share or commit it. This is the only
+> exception to A4.4 for credential files.
 
 **A4.5 (Adopted in part, D-017) Independent verification of approved profiles.**
 *(Proposed, except where marked Adopted)*

@@ -1,5 +1,5 @@
 <!--
-BMD Lab CLAUDE.md template from bmd-policy. Status: 0.2.2 (approved by the PI; in force from 2026-12-03)
+BMD Lab CLAUDE.md template from bmd-policy. Status: 0.2.3 (approved by the PI; in force from 2026-12-04)
 This file is a protected file (AI_AGENTS.md A4.4): agents must not edit it.
 Under P8, Claude Code needs separate approval before it is used with
 laboratory data; without that approval, use it only for work that involves no
