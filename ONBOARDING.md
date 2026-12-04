@@ -152,8 +152,8 @@ calculations, no automatic sharing).
 **Access is not universal.** There are two routes to Guest, and each works
 only where the PI has set up access for this agent:
 
-- **Route A, the HTTPS relay on the BMD VM** (D-027, D-028): a computer on
-  the TAU network or VPN, and a GitHub account in the PI-controlled team. It
+- **Route A, the HTTPS relay on the BMD VM** (D-027, D-028): a computer that
+  can reach the relay, and a GitHub account in the PI-controlled team. It
   needs no SSH, WSL, POWER account or manual setup. Use it where it is
   offered.
 - **Route B, the restricted SSH channel to POWER**: a key the PI has
@@ -165,7 +165,8 @@ already in place; otherwise report what is missing and go to Step 5.
 
 ### Route A: HTTPS relay
 
-Relay: `https://host-bmd.tau.ac.il/guest/v1/`, reachable from the TAU network or VPN. You need no
+Relay: `https://host-bmd.tau.ac.il:8443/guest/v1/`. If you cannot reach it, report what
+happened; the person may need to be on the TAU network or VPN. You need no
 token, certificate or file from anyone: you enrol yourself once, and the
 person approves once on GitHub (D-028). Their GitHub account must be in the
 team `bmd-lab/bmd-guest`, which the PI controls.
@@ -179,13 +180,13 @@ error means stop and report.
    `~/.bmd-guest/<agent>.json` (on Windows `%USERPROFILE%\.bmd-guest\<agent>.json`),
    where `<agent>` is `codex`, `claude`, `cursor` or `agent`. If it exists and
    its `expires_at` (Unix time) is in the future, go to step 4.
-2. **Enrol.** `POST https://host-bmd.tau.ac.il/guest/v1/enrol` with `{"agent": "<agent>"}`. The reply has
+2. **Enrol.** `POST https://host-bmd.tau.ac.il:8443/guest/v1/enrol` with `{"agent": "<agent>"}`. The reply has
    `enrolment_id`, `enrolment_secret`, `user_code`, `verification_uri`,
    `interval` and `expires_in`. Keep `enrolment_secret` to yourself; never
    show it. Tell the person: *open `verification_uri`, sign in to GitHub,
    enter `user_code`, and approve "BMD Guest"*. They should enter only a code
    you have just shown them.
-3. **Collect.** Every `interval` seconds, `POST https://host-bmd.tau.ac.il/guest/v1/enrol/poll` with
+3. **Collect.** Every `interval` seconds, `POST https://host-bmd.tau.ac.il:8443/guest/v1/enrol/poll` with
    `{"enrolment_id": ..., "enrolment_secret": ...}`:
    - 202: not yet approved; keep waiting until `expires_in` runs out;
    - 200: save `principal`, `token` and `expires_at` to your credential file.
@@ -199,10 +200,10 @@ error means stop and report.
 4. **Talk to BMD Guest.** Send `Authorization: Bearer <token>`, reading the
    token from the credential file inside the command so that it never
    appears in your output:
-   - `GET https://host-bmd.tau.ac.il/guest/v1/identity`: your principal and enabled operations;
-   - `POST https://host-bmd.tau.ac.il/guest/v1/onboard` (no body): plain text;
-   - `POST https://host-bmd.tau.ac.il/guest/v1/document` with `{"name": "POLICY.md"}`;
-   - `POST https://host-bmd.tau.ac.il/guest/v1/ask` with `{"message": ..., "conversation": [...]}` (see Both routes).
+   - `GET https://host-bmd.tau.ac.il:8443/guest/v1/identity`: your principal and enabled operations;
+   - `POST https://host-bmd.tau.ac.il:8443/guest/v1/onboard` (no body): plain text;
+   - `POST https://host-bmd.tau.ac.il:8443/guest/v1/document` with `{"name": "POLICY.md"}`;
+   - `POST https://host-bmd.tau.ac.il:8443/guest/v1/ask` with `{"message": ..., "conversation": [...]}` (see Both routes).
 
    A 401 reply means the credential expired or was revoked. Delete the file
    and enrol again, once.
@@ -345,7 +346,7 @@ interpretation (L3.10, L7.17).
 | An approved project record and agent profile | The project supervisor (D-012, A4.3) |
 | GitHub account in `bmd-lab/bmd-guest` (Route A) | The PI |
 | BMD Guest participant ID, account, host and key registration (Route B) | The PI |
-| TAU network or VPN access | The university, through the researcher |
+| A network path to the relay or to POWER (for example the TAU network or VPN, where required) | The university, through the researcher |
 | Sandbox approval for a command | The person, one command at a time |
 
 ## For maintainers

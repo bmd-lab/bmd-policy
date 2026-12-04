@@ -22,7 +22,7 @@ ONBOARDING = (REPO / "ONBOARDING.md").read_text(encoding="utf-8")
 POLICY = (REPO / "POLICY.md").read_text(encoding="utf-8")
 AGENTS_POLICY = (REPO / "AI_AGENTS.md").read_text(encoding="utf-8")
 DECISIONS = (REPO / "DECISIONS.md").read_text(encoding="utf-8")
-RELAY = "https://host-bmd.tau.ac.il/guest/v1/"
+RELAY = "https://host-bmd.tau.ac.il:8443/guest/v1/"
 PROMPT = ("You are joining the BMD Lab. Read and follow "
           "https://github.com/bmd-lab/bmd-policy/blob/main/ONBOARDING.md")
 
@@ -137,6 +137,14 @@ class TestPurpose(unittest.TestCase):
         for manual in ("TOKEN_HEADER", "<RELAY>", "header file", "--insecure`"):
             self.assertNotIn(manual, ONBOARDING)
         self.assertNotRegex(ONBOARDING, r"\s(-k|--insecure)\s")
+
+    def test_relay_address_is_the_deployed_one_and_not_claimed_vpn_only(self):
+        addresses = set(re.findall(r"https://host-bmd\.tau\.ac\.il[^\s`]*", ONBOARDING))
+        self.assertTrue(addresses)
+        self.assertTrue(all(a.startswith(RELAY) for a in addresses), addresses)
+        route = flatten(ONBOARDING.split("### Route A: HTTPS relay")[1].split("### Route B")[0])
+        for claim in ("reachable from the TAU network or VPN", "only from the TAU network", "VPN-only", "only on the VPN"):
+            self.assertNotIn(claim, route)
 
     def test_unbuilt_parts_not_presented_as_available(self):
         text = flatten(ONBOARDING)
