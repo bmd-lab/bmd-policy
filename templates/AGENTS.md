@@ -1,5 +1,5 @@
 <!--
-BMD Lab AGENTS.md template from bmd-policy. Status: 0.2.2 (approved by the PI; in force from 2026-12-03)
+BMD Lab AGENTS.md template from bmd-policy. Status: 0.2.3 (approved by the PI; in force from 2026-12-04)
 Copy into the root of a project or repository as AGENTS.md and fill in every
 <…> field. Read directly by OpenAI Codex (the lab's supported assistant, used through the
 researcher's authorized TAU account) and by Claude Code through CLAUDE.md; any
@@ -119,7 +119,8 @@ override (I-2).
 - Never edit protected files: this file, `CLAUDE.md`, policy files, profiles,
   project records, authorization records, credential files, or your own
   sandbox or approval settings. You may draft a proposed change for a person
-  (A4.4).
+  (A4.4). The one exception is your own BMD Guest relay credential file
+  (D-028).
 - Never invent or fabricate scientific data (P7). Every value you report
   must come from a tool you ran, a file you read or a source you cite; say
   which. If a value is missing or a calculation failed, report the gap; never

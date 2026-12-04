@@ -1,5 +1,23 @@
 # Changelog
 
+## v0.2.3 — 2026-12-04
+
+- **D-028 (2026-12-04):** prompt-only enrolment for the BMD Guest relay. A
+  person whose GitHub account is in the PI-controlled team `bmd-lab/bmd-guest`
+  approves a GitHub device code once. The relay then issues a credential for
+  that person and agent (no other permission, expiry within 90 days), which
+  counts as issued by the PI. The PI can revoke a person's relay credentials
+  immediately; removing someone from the team only stops new enrolment. An
+  agent may keep its own relay credential in one private file outside any
+  repository: the only exception to A4.4 for credential files. Enrolment is
+  offered only through a relay with a publicly trusted certificate.
+- A4.4 quotes the credential-file exception; `templates/AGENTS.md` mentions
+  it.
+- `ONBOARDING.md` Step 4 Route A is the enrolment protocol at the published
+  relay address, with no manual token, certificate or file.
+- No other rule, label, approval process or AI permission changes; D-027 and
+  the research-data rules are unchanged.
+
 ## v0.2.2 — 2026-12-03
 
 - **D-027 (2026-12-03), Q-20 resolved:** researchers and their agents reach

@@ -22,6 +22,7 @@ ONBOARDING = (REPO / "ONBOARDING.md").read_text(encoding="utf-8")
 POLICY = (REPO / "POLICY.md").read_text(encoding="utf-8")
 AGENTS_POLICY = (REPO / "AI_AGENTS.md").read_text(encoding="utf-8")
 DECISIONS = (REPO / "DECISIONS.md").read_text(encoding="utf-8")
+RELAY = "https://host-bmd.tau.ac.il/guest/v1/"
 PROMPT = ("You are joining the BMD Lab. Read and follow "
           "https://github.com/bmd-lab/bmd-policy/blob/main/ONBOARDING.md")
 
@@ -122,16 +123,20 @@ class TestPurpose(unittest.TestCase):
         for route in ("### Route A: HTTPS relay", "### Route B: restricted SSH channel", "### Both routes"):
             self.assertIn(route, ONBOARDING)
 
-    def test_relay_commands_keep_the_token_out_of_commands_and_never_skip_tls(self):
-        lines = [l for l in ONBOARDING.splitlines() if l.startswith("curl ")]
-        self.assertEqual(len(lines), 4)
-        for line in lines:
-            self.assertIn("-H '@<TOKEN_HEADER_FILE>'", line)
-            self.assertIn("https://<RELAY>/guest/v1/", line)
-            self.assertNotIn("Bearer", line)
-            self.assertNotRegex(line, r"\s(-k|--insecure)\b")
-        self.assertIn("Never add `-k` or `--insecure`", ONBOARDING)
-        self.assertIn("D-027", ONBOARDING)
+    def test_route_a_is_prompt_only_enrolment(self):
+        route = flatten(ONBOARDING.split("### Route A: HTTPS relay")[1].split("### Route B")[0])
+        self.assertIn("Relay: `" + RELAY + "`", route)
+        for step in ("POST " + RELAY + "enrol` with", "POST " + RELAY + "enrol/poll`", "GET " + RELAY + "identity`",
+                     "POST " + RELAY + "onboard`", "POST " + RELAY + "document`", "POST " + RELAY + "ask`"):
+            self.assertIn(step, route)
+        for phrase in ("You need no token, certificate or file from anyone", "the person approves once on GitHub",
+                       "Keep `enrolment_secret` to yourself", "never inside a project or repository",
+                       "never print or log the token", "Never disable certificate checks",
+                       "bmd-lab/bmd-guest", "D-028"):
+            self.assertIn(phrase, route)
+        for manual in ("TOKEN_HEADER", "<RELAY>", "header file", "--insecure`"):
+            self.assertNotIn(manual, ONBOARDING)
+        self.assertNotRegex(ONBOARDING, r"\s(-k|--insecure)\s")
 
     def test_unbuilt_parts_not_presented_as_available(self):
         text = flatten(ONBOARDING)
@@ -168,7 +173,7 @@ class TestUniversalStart(unittest.TestCase):
 
 class TestPublicContent(unittest.TestCase):
     def test_no_deployment_configuration(self):
-        lowered = ONBOARDING.lower()
+        lowered = ONBOARDING.replace(RELAY, "").lower()      # the relay address is published (D-028 (4))
         for item in ("tau.ac.il", "bmdguest", "powerslurm", "authorized_keys", "/bmd/", "8000"):
             self.assertNotIn(item, lowered, item)
 
