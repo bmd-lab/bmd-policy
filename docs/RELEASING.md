@@ -116,7 +116,9 @@ configure one first rather than creating an unsigned tag.
 
 The PI approves and merges changes into `main`. Before merging a release, check
 that the `tests` workflow passed on the pull request and that section 4
-succeeded. Tag the merged commit with a signed tag (section 6).
+succeeded. Tag the merged commit with a signed tag (section 6) straight away:
+until the tag exists, `ONBOARDING.md` on `main` names a release that agents
+cannot fetch.
 
 ## After the release (optional, separate steps)
 

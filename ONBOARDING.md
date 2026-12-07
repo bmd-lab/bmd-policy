@@ -103,18 +103,26 @@ Find out and report:
 
 ## Step 2. Obtain and verify the released policy
 
-**Current release:** version `0.2.3`, signed Git tag `v0.2.3`. This file
+**Current release:** version `0.2.3`, signed Git tag `v0.2.3`. If that tag
+does not exist yet (the `git ls-remote` check in Step 1 printed nothing), the
+release is still being prepared: use the newest signed `v*` tag instead,
+everywhere `0.2.3` appears below, and tell the researcher. Never use an
+untagged copy such as `main`. This file
 cannot state its own release's manifest digest, because the digest covers
 this file. Take the expected version and digest from:
 
 1. the project's `AGENTS.md`, if it pins them. If the pin differs from the
    current release, verify against the pin and tell the researcher;
-2. otherwise, the message of the signed tag. Show it with
+2. otherwise, the message of the signed tag. A new project normally has no
+   `AGENTS.md`: that is expected and is not a verification failure. Show it with
    `git -C bmd-policy-0.2.3 cat-file -p v0.2.3` after the clone below, or read
    it on the GitHub release page. The person confirms on that page that
-   GitHub marks the tag Verified (signed by the PI). Tell the researcher that
-   a person should record the values in the project's `AGENTS.md` (made from
-   `templates/AGENTS.md`; agents may not edit it, A4.4).
+   GitHub marks the tag Verified (signed by the PI). To establish the
+   project's pin, draft an `AGENTS.md` for the researcher from
+   `templates/AGENTS.md`, with the verified version and digest filled in, and
+   show it to them. A person reviews it and saves it in the project: agents
+   may draft it but not create it (A4.4). Until then, continue with the group
+   defaults (Step 3).
 
 Clone exactly the tag into a folder the person agrees to, inside your
 workspace if your sandbox requires it, and keep it out of the project's commits
@@ -145,7 +153,9 @@ L9.2 item 2): who they are and their role; the project and its supervisor; the
 activity they intend; whether the project has an `AGENTS.md` and an approved
 agent profile. Without a verified approved profile you work with the group
 defaults in `AI_AGENTS.md` A4.3 (BMD standard methodology only, no exploratory
-calculations, no automatic sharing).
+calculations, no automatic sharing). This is the normal starting point for a
+new project: begin work under these defaults, and ask the project supervisor
+for an approved project record when the work needs more.
 
 ## Step 4. Connect to BMD Guest (only where access is already provisioned)
 
@@ -166,8 +176,11 @@ already in place; otherwise report what is missing and go to Step 5.
 
 ### Route A: HTTPS relay
 
-Relay: `https://host-bmd.tau.ac.il:8443/guest/v1/`. If you cannot reach it, report what
-happened; the person may need to be on the TAU network or VPN. You need no
+Relay: `https://host-bmd.tau.ac.il:8443/guest/v1/`. Route A is optional and may not be
+operational yet. If the relay cannot be reached, presents a certificate error
+or answers `enrolment_disabled`, report what happened (the person may need the
+TAU network or VPN) and go to Step 5: onboarding is complete without BMD Guest
+(A7.7). Where Route A is operational, you need no
 token, certificate or file from anyone: you enrol yourself once, and the
 person approves once on GitHub (D-028). Their GitHub account must be an
 active member of the GitHub organisation `bmd-lab`, which the PI controls.
