@@ -129,7 +129,7 @@ class TestPurpose(unittest.TestCase):
         for step in ("POST " + RELAY + "enrol` with", "POST " + RELAY + "enrol/poll`", "GET " + RELAY + "identity`",
                      "POST " + RELAY + "onboard`", "POST " + RELAY + "document`", "POST " + RELAY + "ask`"):
             self.assertIn(step, route)
-        for phrase in ("You need no token, certificate or file from anyone", "the person approves once on GitHub",
+        for phrase in ("Where Route A is operational, you need no token, certificate or file from anyone", "the person approves once on GitHub",
                        "Keep `enrolment_secret` to yourself", "never inside a project or repository",
                        "never print or log the token", "Never disable certificate checks",
                        "GitHub organisation `bmd-lab`", "D-028"):
@@ -152,6 +152,28 @@ class TestPurpose(unittest.TestCase):
         self.assertIn("Some of the design is not yet built", text)
         for ref in ("A7.4", "D-008", "L7.15"):
             self.assertIn(ref, text)
+
+
+class TestFreshProject(unittest.TestCase):
+    """A new project has no AGENTS.md; a missing release tag and an unavailable Guest do not block onboarding."""
+
+    def test_missing_agents_md_is_normal_and_the_pin_is_drafted_for_a_person(self):
+        text = flatten(ONBOARDING)
+        for phrase in ("A new project normally has no `AGENTS.md`: that is expected and is not a verification failure.",
+                       "draft an `AGENTS.md` for the researcher from `templates/AGENTS.md`",
+                       "agents may draft it but not create it (A4.4)",
+                       "This is the normal starting point for a new project: begin work under these defaults"):
+            self.assertIn(phrase, text)
+
+    def test_missing_release_tag_falls_back_to_the_newest_signed_tag(self):
+        text = flatten(ONBOARDING)
+        self.assertIn("use the newest signed `v*` tag instead", text)
+        self.assertIn("Never use an untagged copy such as `main`.", text)
+
+    def test_guest_is_optional_until_operational(self):
+        route = flatten(ONBOARDING.split("### Route A: HTTPS relay")[1].split("### Route B")[0])
+        self.assertIn("Route A is optional and may not be operational yet.", route)
+        self.assertIn("go to Step 5: onboarding is complete without BMD Guest (A7.7)", route)
 
 
 class TestUniversalStart(unittest.TestCase):

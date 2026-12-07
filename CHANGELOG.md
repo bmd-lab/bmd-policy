@@ -1,7 +1,17 @@
 # Changelog
 
-## v0.2.3 — 2026-12-04
+## v0.2.3 — 2026-12-07
 
+- `ONBOARDING.md`, from the first independent onboarding test:
+  - a new project without `AGENTS.md` is the normal case, not a verification
+    failure; the agent drafts `AGENTS.md` for the researcher to save, and
+    work begins under the group defaults;
+  - if the named release tag does not exist yet, use the newest signed tag,
+    never an untagged copy;
+  - Route A (BMD Guest relay) is optional and may not be operational yet; a
+    certificate error or `enrolment_disabled` leads to Step 5.
+- `docs/RELEASING.md`: tag straight after merging, so that `main` never names
+  an unpublished release.
 - **D-028 (2026-12-04):** prompt-only enrolment for the BMD Guest relay. A
   person whose GitHub account is an active member of the PI-controlled GitHub
   organisation `bmd-lab`
