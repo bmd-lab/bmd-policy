@@ -1,20 +1,20 @@
 {
   "digest_algorithm": "sha256-lf",
   "files": {
-    "AI_AGENTS.md": "sha256:7ac0b7a77d283a21ce2aeb12b3936b05f6163d26a48de794b29a94c48282a0c3",
-    "CHANGELOG.md": "sha256:2d8d8149c90442faa977cb9e0000a8319a5a951847ef382480ab735da83267c6",
-    "DECISIONS.md": "sha256:42396df6281290b3479796a025d3bf146a052c19dbe7d397bdc38e036d018ace",
+    "AI_AGENTS.md": "sha256:13d9859f51837d719faf82afab4bc4d1ec86c251fcb750b04ebeaa6150e29e4b",
+    "CHANGELOG.md": "sha256:e3a38c53b1abd47124ad40c94e2a7625f6df69016bf3734351848c12bc202258",
+    "DECISIONS.md": "sha256:4b3fe90bed4d96886f4541900ca6f9781af26d2e4a9c570ab956cbd5116df563",
     "LICENSE": "sha256:eaf164d76164e7702e282cdee7323a6c2f4492d1181f0154c9c960309d26a1a0",
     "ONBOARDING.md": "sha256:c4f5bd0f501048327b1ab88b84dc213582321f6278abf6a44945ef275cdaed71",
-    "POLICY.md": "sha256:835055cb5e218e466d8d196ca6fa3195877c67e8b2f52a91237c3af00f4e1808",
-    "PRACTICES.md": "sha256:c4897e07d18905e1db09689ccfd79bf237dc3c012cffd68f7806ffd62829057e",
-    "README.md": "sha256:6bb417c6e73758cf572a2ca0a063f5cc1f850a781227031c7c576218d9d2c30b",
+    "POLICY.md": "sha256:3f5c1ed8fdf97520bdf7fe58300e10d241bc923bc936c97fbdf024b23bb71944",
+    "PRACTICES.md": "sha256:de08bbfb76c902561fda8741cc491ff4b10a5fef42364cfc5ff734525fc0dd5b",
+    "README.md": "sha256:a3d7b31e53fb6b6ace0b9e5976f9310210d4ac48bdbdf76ce2de0acea3a29c33",
     "docs/RELEASING.md": "sha256:e557818f4dd4d018ab2f7c4bb7b2eb9761f60bb01ecdb835982213e21e75a6ac",
-    "templates/AGENTS.md": "sha256:02f86f6aa6578dce1ab0f6aed906caff26954fff8735ee8627a30cc5997bc740",
-    "templates/CLAUDE.md": "sha256:0ad1d786558de85e1ba93d664343a49608950e6a3159594adc6be72ea30a6a4e"
+    "templates/AGENTS.md": "sha256:b5e4ddc30343baa1b163ac1c4e9aafabbaad1f9250979af68b4e6893931be00a",
+    "templates/CLAUDE.md": "sha256:82b437d65ac9501b245a4acca2b722d3427eda0e789fcc3f54ce3a3e1dd28c20"
   },
-  "policy_version": "0.3.0-rc.1",
+  "policy_version": "0.3.0",
   "schema": "bmd_policy.manifest",
   "schema_version": 1,
-  "status": "candidate"
+  "status": "released"
 }

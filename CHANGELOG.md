@@ -1,6 +1,6 @@
 # Changelog
 
-## v0.3.0 — unreleased
+## v0.3.0 — 2026-12-08
 
 - **D-029 (2026-12-08):** following TAU's agreement with Anthropic, Claude
   (the Claude apps and Claude Code), used through each researcher's
