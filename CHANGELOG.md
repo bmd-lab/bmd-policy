@@ -1,5 +1,34 @@
 # Changelog
 
+## v0.3.1 — unreleased
+
+Onboarding clarity. No rule, decision, label, approval process or AI
+permission changes (PATCH, L8.2).
+
+- `ONBOARDING.md` restructured into six steps: how research works in the
+  lab; the execution environment; obtaining and verifying the policy; the
+  researcher, project and activity; BMD Guest (optional); the summary.
+- New Step 1 explains workflow autonomy and methodological authority, citing
+  P1, P2, P4 and A7.1: agents work independently within approved scope, and do
+  not invent or redefine methodology. Explanatory only.
+- Step 2 establishes capabilities (terminal, files, network, SSH, permissions)
+  instead of inferring them from the product name, and says how Codex reads
+  `AGENTS.md` and Claude Code reads `CLAUDE.md`.
+- Step 3 distinguishes integrity (manifest verification) from authenticity
+  (the PI-signed tag); the verification workflow is unchanged, and the summary
+  reports both.
+- Step 5 says how to tell whether BMD Guest is available (an unauthenticated
+  request to the relay answers 401) and that an unavailable Guest ends that
+  step, not onboarding.
+- **`docs/GUEST-CONNECTION.md` (new; no rules):** the detailed BMD Guest
+  instructions moved from `ONBOARDING.md` (HTTPS enrolment, SSH prerequisites,
+  JSON requests, troubleshooting, returning to Guest). Listed in
+  `manifest.json`; the relay address stays only in `ONBOARDING.md`
+  (D-028 (4)).
+- `README.md` lists the new file; `DECISIONS.md` cross-reference index for
+  D-028 points to its new location (decision text unchanged).
+- Tests cover the new structure, the relocated instructions and both files.
+
 ## v0.3.0 — 2026-12-08
 
 - **D-029 (2026-12-08):** following TAU's agreement with Anthropic, Claude

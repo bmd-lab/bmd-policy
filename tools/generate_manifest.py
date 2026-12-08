@@ -42,6 +42,7 @@ POLICY_FILES = (
     "LICENSE",
     "docs/RELEASING.md",
     "ONBOARDING.md",
+    "docs/GUEST-CONNECTION.md",
 )
 
 # Locations scanned for policy-like files that are missing from POLICY_FILES.

@@ -1,6 +1,6 @@
 # Part 4: PI Decisions
 
-BMD Lab policy. **Status: 0.3.0 (approved by the PI; in force from 2026-12-08)**
+BMD Lab policy. **Status: 0.3.1-rc.1 (release candidate for PI review; not in force)**
 
 This file records decisions the PI has made, interpretations the PI has
 confirmed, the history of resolved questions, and questions still open. A rule
@@ -119,7 +119,7 @@ above; L6.6, A4.6, R2.4 and the `AGENTS.md` template were changed to match.
 | D-025 | L7.14 | L7.15 item 4; L7.16 note; `templates/AGENTS.md` |
 | D-026 | (adoption decision) | L3.10, L7.17, L9.1–L9.4 adopted; Q-42 resolved |
 | D-027 | L7.16 | Q-20 resolved; L7.14 note; L7.15 item 4; L7.16 note; A7.9 note; `templates/AGENTS.md`; `ONBOARDING.md` |
-| D-028 | A4.4 | Relay enrolment; `ONBOARDING.md` Step 4 Route A; `templates/AGENTS.md` |
+| D-028 | A4.4 | Relay enrolment; `ONBOARDING.md` Step 5 (relay address); `docs/GUEST-CONNECTION.md` Route A; `templates/AGENTS.md` |
 | D-029 | L7.11, A1.3 | L7.13 note; A1.3; R6.6; C10 and Q-40 narrowed; Q-41; templates; README; `ONBOARDING.md` |
 
 ---

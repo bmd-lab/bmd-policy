@@ -43,6 +43,7 @@ REQUIRED_FILES = (
     "LICENSE",
     "docs/RELEASING.md",
     "ONBOARDING.md",
+    "docs/GUEST-CONNECTION.md",
 )
 SCANNED = (("", "*.md"), ("templates", "*"), ("docs", "*"))
 
