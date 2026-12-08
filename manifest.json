@@ -1,21 +1,21 @@
 {
   "digest_algorithm": "sha256-lf",
   "files": {
-    "AI_AGENTS.md": "sha256:6b661ee5bc2a0f61c14dc63d9b9b12cd7cc6495337efec13595d02f9e13da1fe",
+    "AI_AGENTS.md": "sha256:55388bfa4e8158a061c9ff3e69590541c84dd3c3049330d27b20ff219c22cbc2",
     "CHANGELOG.md": "sha256:a07679e9385868e9ca2953e51c58602f3893c671e35abcbfe198471954149b06",
-    "DECISIONS.md": "sha256:6240665d23fc0b31b339ff58856014da6e920c1d54c43308f5f8a5c25fed9826",
+    "DECISIONS.md": "sha256:93f0ada60ff97494c7b71652d7b3e305c3b71662af59f869e7e5e121bd008794",
     "LICENSE": "sha256:eaf164d76164e7702e282cdee7323a6c2f4492d1181f0154c9c960309d26a1a0",
     "ONBOARDING.md": "sha256:c6b5cbfa54fc35a65fc8343b14cac9452d2c8e793ef1af0ff18139c237df9ea7",
-    "POLICY.md": "sha256:d7e6ec54f8b7b8fed1b326ca5079f5d5acfb8b29875f166d5bf0b01329b75e65",
-    "PRACTICES.md": "sha256:9bf4779f47629eac86320675ae63622701c10a70fe899d528acc687042c49d9c",
-    "README.md": "sha256:4dcefe92884e94ce34c58c523defaec987e43b1cefa65a06b978d48eff84072c",
+    "POLICY.md": "sha256:3668357d842ecc89e22063b02fa1d54e40e99f944601052e6d18f6189692b3d8",
+    "PRACTICES.md": "sha256:383ab4e5d0af9331c9943d2c2fd1d1c78b7aa94ae45595266569e9840a5d526f",
+    "README.md": "sha256:2927fa433ee5331984460b918f21c034a975bac4893461e1d3c9575ff34da7bd",
     "docs/GUEST-CONNECTION.md": "sha256:c765c9ccb2eabc3dcbd41bea449ca960868299682270b7565070a5529491a762",
     "docs/RELEASING.md": "sha256:e557818f4dd4d018ab2f7c4bb7b2eb9761f60bb01ecdb835982213e21e75a6ac",
-    "templates/AGENTS.md": "sha256:1d0542308afc88ed96fda34f17063f3f3b4e8f30362f104c70f38ad27520f423",
-    "templates/CLAUDE.md": "sha256:74b9030504c930827abb95c71cca4db67f922b20485e256a710a737d13ec00dc"
+    "templates/AGENTS.md": "sha256:bc814902b6b3cadd4cbcb4f2d62eb2461568110127069ee19bc6ccacbfe652f7",
+    "templates/CLAUDE.md": "sha256:f6d45a626990ce5946d571ed00c6331c4c824650ab360c62697d6d99bb1f3382"
   },
-  "policy_version": "0.3.2-rc.1",
+  "policy_version": "0.3.2",
   "schema": "bmd_policy.manifest",
   "schema_version": 1,
-  "status": "candidate"
+  "status": "released"
 }

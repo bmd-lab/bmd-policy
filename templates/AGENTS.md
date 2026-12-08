@@ -1,5 +1,5 @@
 <!--
-BMD Lab AGENTS.md template from bmd-policy. Status: 0.3.2-rc.1 (release candidate for PI review; not in force)
+BMD Lab AGENTS.md template from bmd-policy. Status: 0.3.2 (approved by the PI; in force from 2026-12-08)
 Copy into the root of a project or repository as AGENTS.md and fill in every
 <…> field. Read directly by OpenAI Codex and by Claude Code through CLAUDE.md (the lab's
 supported assistants, each used through the researcher's authorized TAU
