@@ -1,5 +1,5 @@
 <!--
-BMD Lab AGENTS.md template from bmd-policy. Status: 0.3.1 (approved by the PI; in force from 2026-12-08)
+BMD Lab AGENTS.md template from bmd-policy. Status: 0.3.2 (approved by the PI; in force from 2026-12-08)
 Copy into the root of a project or repository as AGENTS.md and fill in every
 <…> field. Read directly by OpenAI Codex and by Claude Code through CLAUDE.md (the lab's
 supported assistants, each used through the researcher's authorized TAU
@@ -56,25 +56,26 @@ automatic sharing (`AI_AGENTS.md` A4.3).
 
 Copy of approved values, for convenience only (no authority):
 
-**Project record (approved by the project supervisor; `POLICY.md` L2.14)**
+**Project record (approved by the PI as project supervisor; `POLICY.md` L1.4, L2.14)**
 
 | Field | Value |
 | --- | --- |
 | Project | <name> |
 | Objectives | <one to three sentences> |
 | Researcher (accountable person) | <name> |
-| Supervisor | <name> |
+| Supervisor | Dr Lee Burton, PI (fixed by `POLICY.md` L1.4, D-030; not a project setting) |
+| Collaborators or mentors (optional) | <names; no supervisory authority> |
 | Methods | BMD standard; adopted methods: <none, or `methods/<name>.md`>; exploratory method families in scope: <list> |
 | Data access | <sources; sensitivity class: Public / Group / Project / Restricted; who may see what> |
 | Computational boundaries | <accounts, partitions, resources; reference to any approved override> |
 | Research plan (optional) | <link> |
-| Approved by, date | <supervisor>, <date> |
+| Approved by, date | Lee Burton (PI), <date> |
 
 **Agent profile**
 
 | Field | Value |
 | --- | --- |
-| Autonomous resource limits | Group defaults (D-007): 4 jobs queued or running per project; 2 nodes per job; 7 days per job; arrays up to 20 — <or: override approved by <supervisor / PI> on <date>: …> |
+| Autonomous resource limits | Group defaults (D-007): 4 jobs queued or running per project; 2 nodes per job; 7 days per job; arrays up to 20 — <or: override approved by the PI on <date>: …> |
 | Exploratory share of those resources | <x> |
 | Automatic retry | At most 1 per failed calculation, after a confirmed non-scientific infrastructure failure (D-007, I-1, A4.8). Walltime expiry is not automatically one (D-015) |
 | Checkpoint continuation | <none, or the approved workflow that explicitly supports it (A4.9)> |
@@ -85,7 +86,7 @@ Copy of approved values, for convenience only (no authority):
 
 - **The researcher**: ordinary delegated actions (for example posting an issue,
   sending a message, changing their own results) when asked in the session.
-- **The project supervisor**: the project record and scope, any override of
+- **The project supervisor, always the PI (`POLICY.md` L1.4)**: the project record and scope, any override of
   the resource limits above, and partitions or QOS within the group
   allocation.
 - **The PI**: group-wide policy, service permissions, exceptional resource

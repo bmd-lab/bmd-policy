@@ -1,5 +1,5 @@
 <!--
-BMD Lab CLAUDE.md template from bmd-policy. Status: 0.3.1 (approved by the PI; in force from 2026-12-08)
+BMD Lab CLAUDE.md template from bmd-policy. Status: 0.3.2 (approved by the PI; in force from 2026-12-08)
 This file is a protected file (AI_AGENTS.md A4.4): agents must not edit it.
 Claude Code may be used with laboratory data only through the researcher's
 authorized TAU account (D-029); never through a personal Claude subscription.

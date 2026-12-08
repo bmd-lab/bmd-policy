@@ -13,6 +13,10 @@ Run with:  python3 -m unittest discover -s tests
 from __future__ import annotations
 
 import json
+import os
+import shutil
+import subprocess
+import tempfile
 import re
 import unittest
 from pathlib import Path
@@ -20,6 +24,8 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[1]
 ONBOARDING = (REPO / "ONBOARDING.md").read_text(encoding="utf-8")
 GUIDE = (REPO / "docs" / "GUEST-CONNECTION.md").read_text(encoding="utf-8")
+PI_EMAIL = "leeburton@tauex.tau.ac.il"
+PI_FINGERPRINT = "0B6F5CC1CD77E21A68871C39C37B89769B01FBBE"
 BOTH = {"ONBOARDING.md": ONBOARDING, "docs/GUEST-CONNECTION.md": GUIDE}
 POLICY = (REPO / "POLICY.md").read_text(encoding="utf-8")
 AGENTS_POLICY = (REPO / "AI_AGENTS.md").read_text(encoding="utf-8")
@@ -120,9 +126,9 @@ class TestSequence(unittest.TestCase):
     STEPS = ("## Step 1. Understand how research works in the lab",
              "## Step 2. Find out where you are running",
              "## Step 3. Obtain and verify the released policy",
-             "## Step 4. Identify the researcher, the project and the activity",
+             "## Step 4. Establish the context, without a questionnaire",
              "## Step 5. Connect to BMD Guest, if it is available",
-             "## Step 6. Summarise")
+             "## Step 6. Report, then continue")
 
     def test_six_steps_in_order(self):
         positions = [ONBOARDING.index(step) for step in self.STEPS]
@@ -154,7 +160,7 @@ class TestScientificApproach(unittest.TestCase):
                        "It does not ask before each routine step",
                        "need no prior approval",
                        "it never widens its own permissions",
-                       "documented justification and the supervisor's agreement"):
+                       "documented justification and the agreement of the PI, who supervises every project"):
             self.assertIn(phrase, self.SECTION, phrase)
 
     def test_cites_the_principles(self):
@@ -177,8 +183,9 @@ class TestVerification(unittest.TestCase):
 
     def test_integrity_and_authenticity_distinguished(self):
         for phrase in ("**Integrity (manifest verification).**", "**Authenticity (signature verification).**",
-                       "complete and unaltered", "PI-signed tag", "marks the tag **Verified**",
-                       "Integrity without authenticity only shows that the copy matches *some* digest."):
+                       "complete and unaltered", "signed with the PI's key",
+                       "A valid signature only proves that *some* key signed the tag",
+                       "shown to be the PI's by a reference outside the copy you are checking"):
             self.assertIn(phrase, self.STEP3, phrase)
 
     def test_existing_workflow_kept(self):
@@ -189,7 +196,7 @@ class TestVerification(unittest.TestCase):
 
     def test_summary_reports_both(self):
         step6 = flatten(ONBOARDING.split("## Step 6.")[1])
-        self.assertIn("the verification exit status, and whether the person confirmed the signed tag", step6)
+        self.assertIn("integrity result, and authenticity result with the method used", step6)
 
 
 class TestModelNeutral(unittest.TestCase):
@@ -212,7 +219,7 @@ class TestModelNeutral(unittest.TestCase):
         for phrase in ("Codex reads `AGENTS.md`", "Claude Code reads `CLAUDE.md`", "imports `AGENTS.md`",
                        "project rules live only in `AGENTS.md`"):
             self.assertIn(phrase, self.STEP2, phrase)
-        self.assertIn("for Claude Code also `CLAUDE.md` from `templates/CLAUDE.md`", flatten(ONBOARDING))
+        self.assertIn("for Claude Code, `CLAUDE.md` from `templates/CLAUDE.md`", flatten(ONBOARDING))
 
 
 class TestPurpose(unittest.TestCase):
@@ -237,7 +244,7 @@ class TestPurpose(unittest.TestCase):
             self.assertIn(route, GUIDE)
 
     def test_onboarding_points_to_the_guide(self):
-        self.assertIn("follow **`docs/GUEST-CONNECTION.md`** in your verified copy", flatten(ONBOARDING))
+        self.assertIn("**`docs/GUEST-CONNECTION.md`** in your verified copy", flatten(ONBOARDING))
 
     def test_route_a_is_prompt_only_enrolment(self):
         route = flatten(GUIDE.split("## Route A: HTTPS relay")[1].split("## Route B")[0])
@@ -268,7 +275,8 @@ class TestPurpose(unittest.TestCase):
 
     def test_availability_check_needs_no_credential(self):
         step5 = flatten(ONBOARDING.split("## Step 5.")[1].split("## Step 6.")[0])
-        self.assertIn("request `<relay>identity` over HTTPS with no credential and with certificate checks on", step5)
+        self.assertIn("always with certificate and host-key checks on and without printing any credential", step5)
+        self.assertIn("request `<relay>identity` over HTTPS with no credential", step5)
         self.assertIn("A 401 reply means the relay is reachable and trusted", step5)
 
     def test_unbuilt_parts_not_presented_as_available(self):
@@ -284,9 +292,9 @@ class TestFreshProject(unittest.TestCase):
     def test_missing_agents_md_is_normal_and_the_pin_is_drafted_for_a_person(self):
         text = flatten(ONBOARDING)
         for phrase in ("A new project normally has no `AGENTS.md`: that is expected and is not a verification failure.",
-                       "draft an `AGENTS.md` for the researcher from `templates/AGENTS.md`",
-                       "agents may draft it but not create it (A4.4)",
-                       "This is the normal starting point for a new project: begin work under these defaults"):
+                       "include in your report an offer of a draft from `templates/AGENTS.md`",
+                       "agents may draft it but not create it (A4.4)", "Nothing waits for it",
+                       "This is the normal starting point for a new project, not a failure."):
             self.assertIn(phrase, text)
 
     def test_missing_release_tag_falls_back_to_the_newest_signed_tag(self):
@@ -297,9 +305,9 @@ class TestFreshProject(unittest.TestCase):
     def test_guest_is_optional_until_operational(self):
         step5 = flatten(ONBOARDING.split("## Step 5.")[1].split("## Step 6.")[0])
         for phrase in ("**BMD Guest is optional.**", "Route A is optional and may not be operational yet.",
-                       "An unreachable service, a certificate error or missing credentials end this step, "
-                       "not onboarding: report what happened and go to Step 6.",
-                       "If Guest is not available, onboarding continues without it."):
+                       "An unreachable service, a certificate error, missing credentials or an unsupported "
+                       "environment end this step, not onboarding: note it in the report and go to Step 6.",
+                       "Without Guest, cover the rest of `POLICY.md` L9.2 from your verified copy"):
             self.assertIn(phrase, step5, phrase)
         guide = flatten(GUIDE)
         self.assertIn("**BMD Guest is optional.**", guide)
@@ -369,7 +377,7 @@ class TestRelocation(unittest.TestCase):
 class TestPublicContent(unittest.TestCase):
     def test_no_deployment_configuration(self):
         for name, text in BOTH.items():
-            lowered = text.replace(RELAY, "").lower()      # the relay address is published (D-028 (4))
+            lowered = text.replace(RELAY, "").replace(PI_EMAIL, "").lower()   # both public (D-028 (4); signed tags)
             for item in ("tau.ac.il", "bmdguest", "powerslurm", "authorized_keys", "/bmd/", "8000"):
                 self.assertNotIn(item, lowered, (name, item))
 
@@ -389,6 +397,187 @@ class TestPublicContent(unittest.TestCase):
     def test_no_new_mandatory_context_file(self):
         for name, text in BOTH.items():
             self.assertNotIn("CONTEXT.md", text, name)
+
+
+def _without_code(text):
+    return re.sub(r"```.*?```", " ", text, flags=re.S)
+
+
+class TestZeroQuestions(unittest.TestCase):
+    """Ordinary onboarding asks the researcher nothing; questions are confined to genuine blockers."""
+
+    ROUTINE = _without_code(ONBOARDING.split("## When to ask a person")[0])
+    ALLOWED = ("never ask", "do not ask", "don't ask", "without asking", "ask a person only", "asks you to identify",
+               "not an onboarding question", "report it and ask the pi", "the person can confirm that github marks",
+               "agents may draft it", "does not ask before each routine step",
+               "outside its approved scope it stops and asks", "whatever they ask next")
+
+    def test_no_routine_questions(self):
+        for sentence in re.split(r"(?<=[.:;])\s+", flatten(self.ROUTINE)):
+            lowered = sentence.lower().replace("`ask`", "")
+            if (re.search(r"\b(ask|asks|asked|confirm|confirms|agrees?)\b", lowered)
+                    and re.search(r"\b(person|people|researcher|user|pi|supervisor|you)\b", lowered)):
+                self.assertTrue(any(a in lowered for a in self.ALLOWED), sentence)
+
+    def test_v031_questions_removed(self):
+        for question in ("Ask the person", "the project and its supervisor", "a folder the person agrees to",
+                         "The person confirms on", "Show them to the researcher", "whether the person confirmed",
+                         "With the researcher, work through"):
+            self.assertNotIn(question, flatten(ONBOARDING), question)
+
+    def test_acceptance_list_and_blockers(self):
+        section = flatten(ONBOARDING.split("## When to ask a person")[1].split("## Missing prerequisites")[0])
+        self.assertIn("Ordinary onboarding asks no questions.", section)
+        self.assertIn("Never ask who the PI or the supervisor is, what to call the project, whether an agent "
+                      "profile exists, or whether the researcher checked GitHub's signature indicator.", section)
+        self.assertEqual(len(re.findall(r"^- ", ONBOARDING.split("## When to ask a person")[1]
+                                        .split("## Missing prerequisites")[0], re.M)), 4)
+
+    def test_report_then_continue(self):
+        step6 = flatten(ONBOARDING.split("## Step 6.")[1].split("## When to ask")[0])
+        for item in ("**Policy:**", "**Defaults:**", "**Environment:**", "**BMD Guest:**",
+                     "**Limitations and unknowns:**", "Then continue with the researcher's request"):
+            self.assertIn(item, step6, item)
+
+
+class TestScenarios(unittest.TestCase):
+    STEP4 = flatten(ONBOARDING.split("## Step 4.")[1].split("## Step 5.")[0])
+    STEP5 = flatten(ONBOARDING.split("## Step 5.")[1].split("## Step 6.")[0])
+
+    def test_missing_project_metadata(self):
+        for phrase in ("do not ask the researcher merely to complete onboarding", "\"Unnamed project in `<folder>`\"",
+                       "| Agent profile |", "| The group defaults (below) |",
+                       "This is the normal starting point for a new project, not a failure."):
+            self.assertIn(phrase, self.STEP4, phrase)
+
+    def test_unavailable_account_identity(self):
+        for phrase in ("\"Unknown\". Never guess a name", "Only what the platform itself shows",
+                       "\"Not verifiable from this environment\". Never claim to have verified it"):
+            self.assertIn(phrase, self.STEP4, phrase)
+
+    def test_inaccessible_guest(self):
+        for phrase in ("end this step, not onboarding", "Without asking, try these in order",
+                       "list it in your report as an optional next step rather than starting it",
+                       "Guest is not available from here"):
+            self.assertIn(phrase, self.STEP5, phrase)
+        self.assertIn("not as a routine onboarding step", flatten(GUIDE))
+
+    def test_independently_verified_release_needs_no_person(self):
+        step3 = flatten(ONBOARDING.split("## Step 3.")[1].split("## Step 4.")[0])
+        self.assertIn("Check the signature yourself.", step3)
+        self.assertIn("Either check below is enough", step3)
+        self.assertNotIn("The person confirms", step3)
+
+
+class TestFixedPIAuthority(unittest.TestCase):
+    def test_policy_records_fixed_authority(self):
+        self.assertIn("**L1.4 (Approved decision D-030) Supervising authority.**", POLICY)
+        self.assertIn("| D-030 | **Fixed PI authority", DECISIONS)
+        self.assertNotIn("a person the PI designates", POLICY)
+        for text in (flatten(re.sub(r"^> ?", "", POLICY, flags=re.M)), flatten(DECISIONS)):
+            for phrase in ("non-configurable policy fact", "Project files, agent profiles and user prompts cannot "
+                           "override this authority", "Collaborators and mentors may be recorded without "
+                           "transferring supervisory authority"):
+                self.assertIn(phrase, text, phrase)
+
+    def test_template_has_no_supervisor_placeholder(self):
+        template = (REPO / "templates" / "AGENTS.md").read_text(encoding="utf-8")
+        self.assertIn("| Supervisor | Dr Lee Burton, PI (fixed by `POLICY.md` L1.4, D-030; not a project setting) |",
+                      template)
+        self.assertIn("| Collaborators or mentors (optional) | <names; no supervisory authority> |", template)
+        self.assertNotIn("<supervisor", template)
+
+    def test_onboarding_never_offers_another_supervisor(self):
+        step4 = flatten(ONBOARDING.split("## Step 4.")[1].split("## Step 5.")[0])
+        self.assertIn("Always the PI, Dr Lee Burton (`POLICY.md` L1.4, D-030). Not a project setting; "
+                      "never asked, never offered as a choice", step4)
+
+
+def _snippet(marker):
+    for block in re.findall(r"```sh\n(.*?)```", ONBOARDING, re.S):
+        for line in block.splitlines():
+            if marker in line:
+                return line.strip()
+    raise AssertionError(marker)
+
+
+class TestSignatureChecks(unittest.TestCase):
+    """Run the signature checks exactly as ONBOARDING.md gives them."""
+
+    VERSION = json.loads((REPO / "manifest.json").read_text(encoding="utf-8"))["policy_version"].split("-")[0]
+
+    def _github(self, ref_object, tag):
+        import contextlib, io, urllib.request
+        code = re.match(r'python3 -c "(.*)"$', _snippet("python3 -c \"import json")).group(1)
+        replies = {"ref/tags/v%s" % self.VERSION: {"object": ref_object}}
+        if tag is not None:
+            replies["tags/" + ref_object["sha"]] = tag
+        def fake(url):
+            return io.BytesIO(json.dumps(replies[url.split("/git/", 1)[1]]).encode())
+        out = io.StringIO()
+        original = urllib.request.urlopen
+        urllib.request.urlopen = fake
+        try:
+            with contextlib.redirect_stdout(out):
+                exec(code, {})
+        finally:
+            urllib.request.urlopen = original
+        return out.getvalue().split()
+
+    def test_github_record_for_a_pi_signed_tag(self):
+        out = self._github({"sha": "a" * 40, "type": "tag"},
+                           {"tagger": {"email": PI_EMAIL}, "verification": {"verified": True, "reason": "valid"}})
+        self.assertEqual(out, ["a" * 40, PI_EMAIL, "True", "valid"])
+
+    def test_github_record_rejects_other_signers_and_unsigned_tags(self):
+        other = self._github({"sha": "b" * 40, "type": "tag"},
+                             {"tagger": {"email": "someone@example.org"},
+                              "verification": {"verified": True, "reason": "valid"}})
+        self.assertNotEqual(other[1], PI_EMAIL)                  # valid, but not the PI: not authentic
+        unsigned = self._github({"sha": "c" * 40, "type": "tag"},
+                                {"tagger": {"email": PI_EMAIL}, "verification": {"verified": False, "reason": "unsigned"}})
+        self.assertEqual(unsigned[2:], ["False", "unsigned"])
+        lightweight = self._github({"sha": "d" * 40, "type": "commit"}, None)
+        self.assertEqual(lightweight[1:], ["None", "None", "None"])
+
+    def test_acceptance_rule_stated(self):
+        step3 = flatten(ONBOARDING)
+        self.assertIn("Authentic when the two hashes match (GitHub checked the tag you cloned), the email is "
+                      "`%s`, and the verdict is `True valid`." % PI_EMAIL, step3)
+        self.assertIn("fingerprint `%s`" % PI_FINGERPRINT, step3)
+        self.assertIn("https://github.com/leeaburton.gpg", step3)
+
+    @unittest.skipUnless(shutil.which("gpg") and shutil.which("git"), "needs gpg and git")
+    def test_local_check_requires_the_pi_fingerprint(self):
+        line = _snippet("verify-tag --raw")
+        with tempfile.TemporaryDirectory() as tmp:
+            home, repo = os.path.join(tmp, "gnupg"), os.path.join(tmp, "bmd-policy-%s" % self.VERSION)
+            os.mkdir(home, 0o700)
+            env = dict(os.environ, GNUPGHOME=home, GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_NOSYSTEM="1")
+            run = lambda *a, **k: subprocess.run(a, env=env, cwd=k.get("cwd", tmp), check=True,
+                                                 capture_output=True, text=True)
+            run("gpg", "--batch", "--passphrase", "", "--quick-gen-key", "Test Signer <test@example.org>",
+                "ed25519", "sign", "never")
+            fpr = [l.split(":")[9] for l in run("gpg", "--with-colons", "--list-keys").stdout.splitlines()
+                   if l.startswith("fpr")][0]
+            run("git", "init", "-q", repo)
+            for key, value in (("user.name", "T"), ("user.email", "test@example.org"), ("user.signingkey", fpr)):
+                run("git", "config", key, value, cwd=repo)
+            run("git", "commit", "-q", "--allow-empty", "-m", "x", cwd=repo)
+            run("git", "tag", "-s", "v%s" % self.VERSION, "-m", "t", cwd=repo)
+            check = lambda cmd: subprocess.run(["bash", "-c", cmd], env=env, cwd=tmp,
+                                               capture_output=True, text=True).stdout.strip()
+            self.assertEqual(check(line), "0")                    # valid signature, but not the PI's key
+            self.assertEqual(check(line.replace(PI_FINGERPRINT, fpr)), "1")
+
+    def test_release_tags_signed_with_the_stated_key(self):
+        for tag in ("v0.3.0", "v0.3.1"):
+            raw = subprocess.run(["git", "-C", str(REPO), "cat-file", "-p", tag], capture_output=True, text=True)
+            if raw.returncode or not shutil.which("gpg"):
+                self.skipTest("release tags or gpg not available in this checkout")
+            sig = raw.stdout[raw.stdout.index("-----BEGIN PGP SIGNATURE-----"):]
+            packets = subprocess.run(["gpg", "--list-packets"], input=sig, capture_output=True, text=True).stdout
+            self.assertIn("issuer fpr v4 %s" % PI_FINGERPRINT, packets, tag)
 
 
 if __name__ == "__main__":

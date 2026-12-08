@@ -1,6 +1,6 @@
 # Part 2: AI-Agent Operating Policy
 
-BMD Lab policy. **Status: 0.3.1 (approved by the PI; in force from 2026-12-08)**
+BMD Lab policy. **Status: 0.3.2 (approved by the PI; in force from 2026-12-08)**
 Labels: **Established**, **Approved principle** (P1–P9), **Approved decision**
 (D-007 onwards), **Confirmed interpretation** (I-1 to I-4), **Adopted, D-017**,
 **Proposed**. Extensions of
@@ -203,6 +203,9 @@ obtains explicit authorization before:
 Any change to BMD Compute or to this policy follows those repositories' own
 review rules and, for group-wide policy, the PI.
 
+*(Note)* Every "project supervisor" in this table is the PI (`POLICY.md` L1.4,
+D-030). Researchers still authorize ordinary delegated actions themselves.
+
 **A4.3 (Adopted, D-017) The agent profile.** The "predefined permissions and
 resource limits" of P2 and the "approved project scope and resources" of P4
 are defined in one **approved agent profile** per project (and optionally per
@@ -221,8 +224,8 @@ owner within a project), containing:
 - the project's sensitivity class, and the automatic-sharing categories it
   uses (all approved categories, a narrower set, or none).
 
-The project supervisor approves the project record and the profile's scope
-(D-012). Limits at or below the D-007 group defaults may be set in the
+The project supervisor, who is the PI (`POLICY.md` L1.4, D-030), approves the
+project record and the profile's scope (D-012). Limits at or below the D-007 group defaults may be set in the
 profile without an override. Any limit above them is a project-specific
 override approved by the project supervisor, or by the PI where it is an
 exceptional resource commitment (D-012).
