@@ -2,7 +2,7 @@
 
 The group policy of the Burton Materials Discovery Lab, Tel Aviv University.
 
-> **Status: 0.2.3 (approved by the PI; in force from 2026-12-07)**
+> **Status: 0.3.0 (approved by the PI; in force from 2026-12-08)**
 
 This repository is the authoritative laboratory policy repository of the BMD
 Lab (decision D-010). It is public and MIT licensed (D-011).
@@ -16,7 +16,7 @@ Lab (decision D-010). It is public and MIT licensed (D-011).
 | [PRACTICES.md](PRACTICES.md) | 3 | Recommended research and computational practices (not mandatory) |
 | [DECISIONS.md](DECISIONS.md) | 4 | PI decisions, confirmed interpretations, resolution history and open questions |
 | [CHANGELOG.md](CHANGELOG.md) | | Version history |
-| [templates/AGENTS.md](templates/AGENTS.md) | | Template for project and repository `AGENTS.md` (Codex and other agents) |
+| [templates/AGENTS.md](templates/AGENTS.md) | | Template for project and repository `AGENTS.md` (Codex, Claude Code and other agents) |
 | [templates/CLAUDE.md](templates/CLAUDE.md) | | Template for `CLAUDE.md` (Claude Code); imports `AGENTS.md` |
 | [docs/RELEASING.md](docs/RELEASING.md) | | Release checklist for maintainers |
 | [ONBOARDING.md](ONBOARDING.md) | | Starting procedure for new agents: verify this policy, find the execution environment, connect to BMD Guest where provisioned (no rules) |
@@ -97,7 +97,7 @@ All tools use only the Python standard library (Python 3.9 or newer).
 
 ```bash
 python3 tools/verify_policy.py --root /path/to/bmd-policy \
-    --expect-version 0.1.0 --expect-manifest-digest sha256:<digest from AGENTS.md>
+    --expect-version 0.3.0 --expect-manifest-digest sha256:<digest from AGENTS.md>
 ```
 
 Exit status 0 means every policy file matches the manifest and, when given, the
@@ -121,12 +121,14 @@ profiles live in a separate profile registry that agents cannot write
 
 ## Supported assistants
 
-OpenAI Codex is the lab's officially supported assistant. It must be used
-through each researcher's authorized TAU account and reads `AGENTS.md`
-directly. Personal AI subscriptions are not automatically approved for
-laboratory research. Claude Code (which reads `CLAUDE.md`, importing
-`AGENTS.md`) and other cloud services may not process unpublished lab research
-data until separately approved (P8, `POLICY.md` L7.11 and L7.13). Whatever the
+OpenAI Codex and Anthropic's Claude (the Claude apps and Claude Code) are the
+lab's supported assistants (D-029). Each researcher may use either, always
+through their authorized TAU account. Codex reads `AGENTS.md` directly;
+Claude Code reads `CLAUDE.md`, which imports `AGENTS.md`, so both follow the
+same instructions. Personal AI subscriptions, including personal ChatGPT and
+Claude accounts, are not approved for laboratory research, and other cloud
+services may not process unpublished lab research data until separately
+approved (P8, `POLICY.md` L7.11 and L7.13). Whatever the
 assistant, the governance is identical (`AI_AGENTS.md` A1.3).
 
 ## Using this policy from an AI assistant

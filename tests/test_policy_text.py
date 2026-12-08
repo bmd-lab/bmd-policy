@@ -155,9 +155,9 @@ class TestLabels(unittest.TestCase):
         for rule, block in ALL_BLOCKS.items():
             self.assertTrue(any(label in block for label in LABELS), f"{rule} has no status label")
 
-    def test_twenty_eight_decisions_recorded(self):
+    def test_twenty_nine_decisions_recorded(self):
         self.assertEqual(sorted(k for k in decisions() if k.startswith("D-")),
-                         [f"D-{i:03d}" for i in range(1, 29)])
+                         [f"D-{i:03d}" for i in range(1, 30)])
 
     def test_four_interpretations_recorded(self):
         self.assertEqual(sorted(interpretations()), ["I-1", "I-2", "I-3", "I-4"])
@@ -374,6 +374,13 @@ class TestP8P9(unittest.TestCase):
                 self.assertNotIn("under the university's IP and data-protection arrangements",
                                  flatten(TEXT[name]), name)
         self.assertIn("separate approval", d020)
+        d029 = flatten(decisions()["D-029"])
+        for phrase in ("used through each researcher's authorized TAU account",
+                       "on the same terms as Codex",
+                       "Personal AI subscriptions, including personal Claude accounts, remain not approved",
+                       "Other cloud assistants still require separate approval",
+                       "Restricted material must never be sent to external cloud AI services"):
+            self.assertIn(phrase, d029)
         self.assertIn("Personal AI subscriptions are not approved", d020)
         for name in FILES:
             self.assertNotIn("currently OpenAI Codex and Claude Code) may be used", flatten(TEXT[name]).replace(
@@ -406,7 +413,9 @@ class TestP8P9(unittest.TestCase):
         tpl = flatten(TEXT["templates/AGENTS.md"])
         self.assertIn("authorized TAU account", tpl)
         self.assertIn("(P9, L4.8, A6.5)", tpl)
-        self.assertIn("separate approval", flatten(TEXT["templates/CLAUDE.md"]))
+        claude_tpl = flatten(TEXT["templates/CLAUDE.md"])
+        self.assertIn("authorized TAU account (D-029)", claude_tpl)
+        self.assertIn("never through a personal Claude subscription", claude_tpl)
         self.assertIn("authorized TAU account", flatten(TEXT["README.md"]))
 
 

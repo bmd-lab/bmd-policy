@@ -1,6 +1,6 @@
 # Part 2: AI-Agent Operating Policy
 
-BMD Lab policy. **Status: 0.2.3 (approved by the PI; in force from 2026-12-07)**
+BMD Lab policy. **Status: 0.3.0 (approved by the PI; in force from 2026-12-08)**
 Labels: **Established**, **Approved principle** (P1–P9), **Approved decision**
 (D-007 onwards), **Confirmed interpretation** (I-1 to I-4), **Adopted, D-017**,
 **Proposed**. Extensions of
@@ -37,9 +37,9 @@ per-calculation approval nor unrestricted autonomy.
 
 **A1.3 (Adopted, D-017) Scope and model independence.** "Agent" means any AI system
 acting on behalf of a lab member or the lab: interactive coding and research
-assistants and lab services (BMD Guest, bmd-check). OpenAI Codex is the lab's
-officially supported assistant; Claude Code and any other agent follow exactly
-the same rules. No rule depends on a particular model or vendor.
+assistants and lab services (BMD Guest, bmd-check). OpenAI Codex and Anthropic's
+Claude are the lab's supported assistants (D-029); any other agent follows
+exactly the same rules. No rule depends on a particular model or vendor.
 
 *(Approved principle P8)* Which assistants may be used with laboratory data:
 > Codex must be used through each researcher's authorized TAU account,
@@ -47,6 +47,18 @@ the same rules. No rule depends on a particular model or vendor.
 > arrangements. Personal AI subscriptions are not automatically approved for
 > laboratory research. Claude Code and other cloud assistants require
 > separate approval for laboratory data.
+
+*(Approved decision D-029)* Claude is approved on the same terms as Codex:
+> Anthropic's Claude, used through each researcher's authorized TAU account,
+> is approved for laboratory research on the same terms as Codex, subject to
+> the university's applicable IP and data-protection arrangements. Codex and
+> Claude are both supported assistants; each researcher may use either.
+> Personal AI subscriptions, including personal Claude accounts, remain not
+> approved for laboratory research unless separately approved. Other cloud
+> assistants still require separate approval. Restricted material must never
+> be sent to external cloud AI services. This replaces only the
+> separate-approval requirement for Claude in P8, D-020 and D-023; nothing
+> else in them changes.
 
 **A1.4 (Approved principle P7) Scientific data integrity and provenance.**
 > AI agents may parse, analyse, coordinate and use authorized scientific

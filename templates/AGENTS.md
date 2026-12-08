@@ -1,10 +1,10 @@
 <!--
-BMD Lab AGENTS.md template from bmd-policy. Status: 0.2.3 (approved by the PI; in force from 2026-12-07)
+BMD Lab AGENTS.md template from bmd-policy. Status: 0.3.0 (approved by the PI; in force from 2026-12-08)
 Copy into the root of a project or repository as AGENTS.md and fill in every
-<…> field. Read directly by OpenAI Codex (the lab's supported assistant, used through the
-researcher's authorized TAU account) and by Claude Code through CLAUDE.md; any
-other agent follows the same file. Claude Code and other cloud assistants need
-separate approval before they are used with laboratory data (P8).
+<…> field. Read directly by OpenAI Codex and by Claude Code through CLAUDE.md (the lab's
+supported assistants, each used through the researcher's authorized TAU
+account; D-029); any other agent follows the same file. Other cloud
+assistants need separate approval before they are used with laboratory data (P8).
 This file is a protected file (AI_AGENTS.md A4.4): agents must not edit it.
 A person fills it in. Delete this comment block after filling in.
 -->
@@ -139,9 +139,9 @@ override (I-2).
 - Never print, log or commit secrets; never copy POTCAR contents (L4.1, A2.5,
   A5.5).
 - Use laboratory data only with university-approved AI access (P8, L7.11,
-  L7.13): Codex through the researcher's TAU-authorized account; Claude Code
-  or any other cloud service may not process unpublished lab research data
-  unless separately approved; never use a personal subscription unless
+  L7.13, D-029): Codex or Claude through the researcher's TAU-authorized
+  account; any other cloud service may not process unpublished lab research
+  data unless separately approved; never use a personal subscription unless
   separately approved; never send Restricted material to an external cloud AI
   service.
 - Record the provenance of every scientific operation you perform or
