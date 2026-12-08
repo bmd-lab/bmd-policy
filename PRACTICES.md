@@ -1,6 +1,6 @@
 # Part 3: Recommended Research and Computational Practices
 
-BMD Lab policy. **Status: 0.2.3 (approved by the PI; in force from 2026-12-07)**
+BMD Lab policy. **Status: 0.3.0-rc.1 (release candidate for PI review; not in force)**
 
 Everything in this part is a **recommendation**, not a mandatory rule. A
 project may adopt a different practice that meets the requirements of Parts 1
@@ -143,9 +143,10 @@ for scripts, records and small text files.
   results, `git clean`, `git reset --hard`, force-push) in shared project
   repositories; the November drafts made this a blanket prohibition, which is
   not adopted (see A4.2 item 3 and Q-10).
-- R6.6 Use Codex through your TAU-authorized account for laboratory work. Do
-  not use personal AI subscriptions, or cloud services that have not been
-  approved, with unpublished lab research data (P8, L7.11). Do not assume
+- R6.6 Use Codex or Claude through your TAU-authorized account for laboratory
+  work (D-029); either is fine. Do not use personal AI subscriptions
+  (including personal ChatGPT or Claude accounts), or cloud services that have
+  not been approved, with unpublished lab research data (P8, L7.11). Do not assume
   particular contractual IP or data-protection terms; ask the PI if a project
   depends on them (Q-41).
 - R6.7 To use BMD Guest with research content, connect to it as an

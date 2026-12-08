@@ -1,6 +1,6 @@
 # Part 1: Laboratory Research Policy
 
-BMD Lab policy. **Status: 0.2.3 (approved by the PI; in force from 2026-12-07)**
+BMD Lab policy. **Status: 0.3.0-rc.1 (release candidate for PI review; not in force)**
 Labels: **Established** (exists already in the cited source, with the scope
 stated there); **Approved principle** (P1–P9), **Approved decision** (D-007
 onwards) and **Confirmed interpretation** (I-1 to I-4), all recorded in
@@ -579,9 +579,24 @@ ownership are distinct and are not assumed to correspond from similar names.
 > TAU-authorized Codex accounts are required, without asserting unverified
 > contractual IP protections.
 
-*(Note)* D-020 was revised under P8 and D-023: personal AI subscriptions are
-not approved for Project data, Claude Code needs separate approval, and the
-policy makes no claim about the university's contractual terms (Q-41).
+*(Approved decision D-029)*
+> Anthropic's Claude, used through each researcher's authorized TAU account,
+> is approved for laboratory research on the same terms as Codex, subject to
+> the university's applicable IP and data-protection arrangements. Codex and
+> Claude are both supported assistants; each researcher may use either.
+> Personal AI subscriptions, including personal Claude accounts, remain not
+> approved for laboratory research unless separately approved. Other cloud
+> assistants still require separate approval. Restricted material must never
+> be sent to external cloud AI services. This replaces only the
+> separate-approval requirement for Claude in P8, D-020 and D-023; nothing
+> else in them changes.
+
+*(Note)* D-020 was revised under P8 and D-023, and amended by D-029. Codex
+and Claude (the Claude apps and Claude Code), each through the researcher's
+TAU-authorized account, may be used with Project data. Personal AI
+subscriptions, including personal ChatGPT and Claude accounts, are not
+approved for Project data; other cloud assistants need separate approval; and
+the policy makes no claim about the university's contractual terms (Q-41).
 
 **L7.12 (Approved decision D-008) Provisional findings.**
 > Agents may automatically share clearly labelled exploratory or provisional
@@ -600,6 +615,10 @@ policy makes no claim about the university's contractual terms (Q-41).
 > metadata exchange from transfer of raw research data. Enforce the locality
 > restriction technically, not through the system prompt alone. Do not
 > assume the current Guest deployment already satisfies these requirements.
+
+*(Note)* D-029 amends P8: Claude used through each researcher's authorized
+TAU account no longer needs separate approval and is approved on the same
+terms as Codex (L7.11). The rest of P8 is unchanged.
 
 **L7.14 (Approved decision D-025) Approved metadata versus raw research data.**
 > Approved metadata is limited to job identities and states, task

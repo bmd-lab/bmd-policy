@@ -1,20 +1,20 @@
 {
   "digest_algorithm": "sha256-lf",
   "files": {
-    "AI_AGENTS.md": "sha256:4c520c04f0150bf845c64fcf8d1ac16213b228f32f56ef26877b625986f3faa0",
-    "CHANGELOG.md": "sha256:5769ecbc3ef848a7cdd488604b03a8ebe2997b53e04cab6f861f19e51719a5ba",
-    "DECISIONS.md": "sha256:846158c5f65cb415455410ab5fe908691c53682b2955ca5d3bf23c7812d66c46",
+    "AI_AGENTS.md": "sha256:7ac0b7a77d283a21ce2aeb12b3936b05f6163d26a48de794b29a94c48282a0c3",
+    "CHANGELOG.md": "sha256:2d8d8149c90442faa977cb9e0000a8319a5a951847ef382480ab735da83267c6",
+    "DECISIONS.md": "sha256:42396df6281290b3479796a025d3bf146a052c19dbe7d397bdc38e036d018ace",
     "LICENSE": "sha256:eaf164d76164e7702e282cdee7323a6c2f4492d1181f0154c9c960309d26a1a0",
-    "ONBOARDING.md": "sha256:9485c80c323f24085c3587a0d53f5d14d46f3ace3162f50cd1dd67a5a527c2af",
-    "POLICY.md": "sha256:b8ee7861d33039c9dd8050a7154f9f1cd69b959ff3bd9bb60e12f9b94f3a9ffa",
-    "PRACTICES.md": "sha256:0853a42d7299bf27b8ff08f3f84421efd6f1763099c02233e04b171824355e19",
-    "README.md": "sha256:0bc89275afbd10ae95c2e51c01ec2c0590be9e23f6c364df562c5dec3e319727",
+    "ONBOARDING.md": "sha256:c4f5bd0f501048327b1ab88b84dc213582321f6278abf6a44945ef275cdaed71",
+    "POLICY.md": "sha256:835055cb5e218e466d8d196ca6fa3195877c67e8b2f52a91237c3af00f4e1808",
+    "PRACTICES.md": "sha256:c4897e07d18905e1db09689ccfd79bf237dc3c012cffd68f7806ffd62829057e",
+    "README.md": "sha256:6bb417c6e73758cf572a2ca0a063f5cc1f850a781227031c7c576218d9d2c30b",
     "docs/RELEASING.md": "sha256:e557818f4dd4d018ab2f7c4bb7b2eb9761f60bb01ecdb835982213e21e75a6ac",
-    "templates/AGENTS.md": "sha256:fc2154b645f17882356c72278ea6ad0e05fc6f9380795b3b8b39cc0705b263ce",
-    "templates/CLAUDE.md": "sha256:9c23023f1d64fa77bcbf4a4cf16caa17a82efe887022fb67ed8138e810f4f776"
+    "templates/AGENTS.md": "sha256:02f86f6aa6578dce1ab0f6aed906caff26954fff8735ee8627a30cc5997bc740",
+    "templates/CLAUDE.md": "sha256:0ad1d786558de85e1ba93d664343a49608950e6a3159594adc6be72ea30a6a4e"
   },
-  "policy_version": "0.2.3",
+  "policy_version": "0.3.0-rc.1",
   "schema": "bmd_policy.manifest",
   "schema_version": 1,
-  "status": "released"
+  "status": "candidate"
 }

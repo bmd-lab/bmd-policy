@@ -1,5 +1,27 @@
 # Changelog
 
+## v0.3.0 — unreleased
+
+- **D-029 (2026-12-08):** following TAU's agreement with Anthropic, Claude
+  (the Claude apps and Claude Code), used through each researcher's
+  authorized TAU account, is approved for laboratory research on the same
+  terms as Codex. Codex and Claude are both supported assistants; each
+  researcher may use either. Personal AI subscriptions, including personal
+  Claude accounts, remain not approved unless separately approved; other
+  cloud assistants still need separate approval. D-029 replaces only the
+  separate-approval requirement for Claude in P8, D-020 and D-023.
+- D-029 quoted in `POLICY.md` L7.11 and `AI_AGENTS.md` A1.3; note added to
+  L7.13 (P8 itself stays verbatim); A1.3 names both supported assistants;
+  R6.6 updated.
+- C10 resolved for Claude and Q-40 narrowed to other assistants; Q-41 now
+  covers Claude as well as Codex.
+- `README.md`, `templates/AGENTS.md`, `templates/CLAUDE.md` and
+  `ONBOARDING.md` treat Codex and Claude equally; `ONBOARDING.md` Step 1 says
+  where Claude Code runs, and that a Claude Code session on the web cannot
+  reach POWER.
+- `README.md`: the offline verification example names the current version.
+- No other rule, label, approval process or AI permission changes.
+
 ## v0.2.3 — 2026-12-07
 
 - `ONBOARDING.md`, from the first independent onboarding test:

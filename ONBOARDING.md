@@ -1,6 +1,6 @@
 # Joining the BMD Lab: start here
 
-For AI agents (the Codex app on Windows or macOS first, and any other agent)
+For AI agents (the Codex app or Claude Code, on Windows or macOS, and any other agent)
 and for the people who work with them. A new agent can be started with one
 line, from any operating system:
 
@@ -54,7 +54,7 @@ L3.10, L7.17).
   send unpublished research data, structures or results anywhere during
   onboarding, including to BMD Guest (`POLICY.md` L7.14, L7.16). Cloud AI
   assistants may handle lab data only through university-approved access:
-  Codex through the researcher's TAU-authorized account; Claude Code and other
+  Codex or Claude through the researcher's TAU-authorized account; other
   assistants only after separate approval (L7.11, L7.13). Any agent may follow
   this procedure, because the policy is public.
 - **Never invent anything.** The integrity rules (`POLICY.md` L3.7–L3.10,
@@ -77,7 +77,7 @@ Windows (PowerShell, the Codex app's default on Windows):
 ```powershell
 [Environment]::OSVersion.VersionString; $PSVersionTable.PSVersion.ToString()
 Get-Command py, python, python3, git, ssh -ErrorAction SilentlyContinue | Select-Object Name, Source
-git ls-remote https://github.com/bmd-lab/bmd-policy.git refs/tags/v0.2.3
+git ls-remote https://github.com/bmd-lab/bmd-policy.git refs/tags/v0.3.0
 ```
 
 macOS, Linux or WSL:
@@ -85,14 +85,16 @@ macOS, Linux or WSL:
 ```sh
 uname -sr; echo "$SHELL"
 command -v python3 git ssh
-git ls-remote https://github.com/bmd-lab/bmd-policy.git refs/tags/v0.2.3
+git ls-remote https://github.com/bmd-lab/bmd-policy.git refs/tags/v0.3.0
 ```
 
 Find out and report:
 
 1. **Where commands run.** In the Codex app, a Local or Worktree thread runs on
    the person's computer; a Cloud thread runs on remote servers and cannot
-   reach POWER. Other agents: say where your commands execute.
+   reach POWER. In Claude, Claude Code in a terminal or the desktop app runs on
+   the person's computer; a Claude Code session on the web runs on remote
+   servers and cannot reach POWER. Other agents: say where your commands execute.
 2. **Operating system and shell**, and the Python command that works (`py -3`
    or `python` on Windows, `python3` elsewhere; 3.9 or newer).
 3. **Git and an SSH client.** Windows 10 and later and macOS include `ssh`.
@@ -103,10 +105,10 @@ Find out and report:
 
 ## Step 2. Obtain and verify the released policy
 
-**Current release:** version `0.2.3`, signed Git tag `v0.2.3`. If that tag
+**Current release:** version `0.3.0`, signed Git tag `v0.3.0`. If that tag
 does not exist yet (the `git ls-remote` check in Step 1 printed nothing), the
 release is still being prepared: use the newest signed `v*` tag instead,
-everywhere `0.2.3` appears below, and tell the researcher. Never use an
+everywhere `0.3.0` appears below, and tell the researcher. Never use an
 untagged copy such as `main`. This file
 cannot state its own release's manifest digest, because the digest covers
 this file. Take the expected version and digest from:
@@ -115,7 +117,7 @@ this file. Take the expected version and digest from:
    current release, verify against the pin and tell the researcher;
 2. otherwise, the message of the signed tag. A new project normally has no
    `AGENTS.md`: that is expected and is not a verification failure. Show it with
-   `git -C bmd-policy-0.2.3 cat-file -p v0.2.3` after the clone below, or read
+   `git -C bmd-policy-0.3.0 cat-file -p v0.3.0` after the clone below, or read
    it on the GitHub release page. The person confirms on that page that
    GitHub marks the tag Verified (signed by the PI). To establish the
    project's pin, draft an `AGENTS.md` for the researcher from
@@ -130,13 +132,13 @@ workspace if your sandbox requires it, and keep it out of the project's commits
 `<DIGEST>` with the expected digest:
 
 ```sh
-git clone --branch v0.2.3 --depth 1 https://github.com/bmd-lab/bmd-policy.git bmd-policy-0.2.3
-python3 bmd-policy-0.2.3/tools/verify_policy.py --root bmd-policy-0.2.3 --expect-version 0.2.3 --expect-manifest-digest <DIGEST> --require-released
+git clone --branch v0.3.0 --depth 1 https://github.com/bmd-lab/bmd-policy.git bmd-policy-0.3.0
+python3 bmd-policy-0.3.0/tools/verify_policy.py --root bmd-policy-0.3.0 --expect-version 0.3.0 --expect-manifest-digest <DIGEST> --require-released
 ```
 
 On Windows, use the same commands with `py -3` (or `python`) in place of
 `python3`. Without Git or network access, the person downloads
-**Source code (zip)** for release v0.2.3 from the repository's Releases page
+**Source code (zip)** for release v0.3.0 from the repository's Releases page
 and extracts it; verify the extracted folder in the same way.
 
 - Exit status **0**: the copy is verified. Read `README.md`, `POLICY.md`,
@@ -170,7 +172,8 @@ only where the PI has set up access for this agent:
 - **Route B, the restricted SSH channel to POWER**: a key the PI has
   registered for this agent, on a computer that can reach POWER.
 
-Neither works from a Codex Cloud thread. Nothing depends on Guest being
+Neither works from a Codex Cloud thread. Nor does either work from a Claude
+Code session on the web. Nothing depends on Guest being
 available (A7.7). Use a route only if **every** prerequisite for it is
 already in place; otherwise report what is missing and go to Step 5.
 
@@ -235,7 +238,7 @@ commit it.
 | A personal SSH key on this computer whose public key the PI has registered for Guest | The researcher creates the key; the PI registers it | The key file named in `AGENTS.md` exists. Never read, copy or print the private key |
 | POWER's host key recorded on this computer | The person, at a first interactive connection, after comparing the fingerprint with the one the PI gives | The command below does not fail with a host-key error |
 | A network path to POWER (TAU network or VPN) | The person and the university | The command below connects |
-| Codex used through the researcher's TAU-authorized account (L7.11, L7.13) | The researcher | The person confirms it |
+| Codex or Claude used through the researcher's TAU-authorized account (L7.11, L7.13) | The researcher | The person confirms it |
 | Permission for this command in your sandbox | The person approves the command | The command runs |
 
 Connect with the full command. It works from PowerShell and from macOS,
@@ -342,7 +345,7 @@ interpretation (L3.10, L7.17).
   Start with `[]` to begin a new conversation.
 - **Each agent connects under its own identity**: Codex, Claude or a future
   agent, each with its own participant ID and key (A2.2). Assistants other
-  than Codex through a TAU-authorized account must not bring unpublished lab
+  than Codex or Claude through a TAU-authorized account must not bring unpublished lab
   data into the conversation until separately approved (L7.11).
 - **Describe the question, not the data.** Until the protections of L7.15
   have been tested, give Guest no research data, structures or results
@@ -355,7 +358,7 @@ interpretation (L3.10, L7.17).
 
 | Missing | Who provides it |
 | --- | --- |
-| Codex through a TAU-authorized account, or approval for another assistant | The researcher; separate approval for other assistants (L7.11) |
+| Codex or Claude through a TAU-authorized account, or approval for another assistant | The researcher; separate approval for other assistants (L7.11) |
 | Network access to GitHub, Git or Python | The person (or they download the release zip, Step 2) |
 | A project `AGENTS.md` with the policy pin and profile reference | A person, from `templates/AGENTS.md` (A4.4) |
 | An approved project record and agent profile | The project supervisor (D-012, A4.3) |

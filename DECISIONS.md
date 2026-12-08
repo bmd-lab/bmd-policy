@@ -1,6 +1,6 @@
 # Part 4: PI Decisions
 
-BMD Lab policy. **Status: 0.2.3 (approved by the PI; in force from 2026-12-07)**
+BMD Lab policy. **Status: 0.3.0-rc.1 (release candidate for PI review; not in force)**
 
 This file records decisions the PI has made, interpretations the PI has
 confirmed, the history of resolved questions, and questions still open. A rule
@@ -42,6 +42,7 @@ the Proposed rules that implement it.
 | D-026 | **Adoption of L3.10, L7.17 and L9 (v0.2.0).** I now authorise formal adoption of the previously agreed L3.10, L7.17 and L9 provisions. | Approved by the PI | 2026-12-02 |
 | D-027 | **Transport relay to BMD Guest (Q-20).** (1) Authenticated researchers and their agents may reach BMD Guest on POWER through the restricted SSH channel or through a transport relay on the BMD VM, each agent with its own credential issued by the PI. (2) A transport relay carries one authenticated principal's conversation with BMD Guest, and Guest's reply only back to that principal. It is not the off-cluster coordinator only while it cannot retain, interpret or redistribute the contents: it stores, queues, caches and logs no content; it reads no content beyond authentication and size limits; it delivers nothing to any other principal and shares no state with any coordinator; it is encrypted on every network leg; and it offers nothing beyond BMD Guest's session operations, with no POWER shell, scientific credential or model endpoint. Tests and a deployment check must show these properties before a relay is used. A component that does not satisfy these conditions is not an authorised transport-only relay under D-027 and must not operate under this authorisation. (3) The off-cluster coordinator still exchanges approved metadata only (D-023 (5), D-025), and this decision does not authorise relaying items between agents. (4) Relay conversations remain Private. Until the protections of L7.15 have been tested on POWER, they carry policy, onboarding and non-sensitive scientific discussion only, with no unpublished research data, structures, numerical results, underlying files or private project prompts. (5) References to Gemma in P8 and D-023 apply to whichever model BMD Guest uses. | Approved by the PI | 2026-12-03 |
 | D-028 | **Prompt-only enrolment for the BMD Guest relay (D-027).** (1) A transport relay under D-027 may issue a relay credential automatically to a person who proves, through GitHub's device authorisation, that their GitHub account is an active member of the PI-controlled GitHub organisation bmd-lab. Such a credential counts as issued by the PI (D-027 (1), A4.2 item 6). Each credential belongs to one person and one agent, carries no other permission and expires within 90 days. (2) The PI can revoke all relay credentials of a person immediately. Removing a person from the organisation stops new enrolment but does not by itself revoke credentials already issued. (3) An agent may keep its own relay credential in a single file in the user's home directory, outside any repository and readable only by the user, and must never print, log, share or commit it. This is the only exception to A4.4 for credential files. (4) ONBOARDING.md may state the relay's address. (5) Enrolment is offered only through a relay whose certificate is publicly trusted. | Approved by the PI | 2026-12-04 |
+| D-029 | **Claude through TAU-authorized accounts (amends P8, D-020, D-023).** Anthropic's Claude, used through each researcher's authorized TAU account, is approved for laboratory research on the same terms as Codex, subject to the university's applicable IP and data-protection arrangements. Codex and Claude are both supported assistants; each researcher may use either. Personal AI subscriptions, including personal Claude accounts, remain not approved for laboratory research unless separately approved. Other cloud assistants still require separate approval. Restricted material must never be sent to external cloud AI services. This replaces only the separate-approval requirement for Claude in P8, D-020 and D-023; nothing else in them changes. | Approved by the PI | 2026-12-08 |
 
 Wording: D-019 and D-020 were drafted from the Q-37 review findings, whose
 resolutions the PI approved. D-020 was first recorded as the interim F6 rule
@@ -119,6 +120,7 @@ above; L6.6, A4.6, R2.4 and the `AGENTS.md` template were changed to match.
 | D-026 | (adoption decision) | L3.10, L7.17, L9.1–L9.4 adopted; Q-42 resolved |
 | D-027 | L7.16 | Q-20 resolved; L7.14 note; L7.15 item 4; L7.16 note; A7.9 note; `templates/AGENTS.md`; `ONBOARDING.md` |
 | D-028 | A4.4 | Relay enrolment; `ONBOARDING.md` Step 4 Route A; `templates/AGENTS.md` |
+| D-029 | L7.11, A1.3 | L7.13 note; A1.3; R6.6; C10 and Q-40 narrowed; Q-41; templates; README; `ONBOARDING.md` |
 
 ---
 
@@ -203,7 +205,7 @@ approved. Handling:
 | C7 | Most operational rules were labelled Proposed and would not have been in force after publication. | Resolved by D-017 (selective adoption). |
 | C8 | The PI's own wording of the cloud-AI data rule was not available; D-020 recorded the F6 interim rule. | Resolved: D-020 revised to follow P8 (D-021). |
 | C9 | P8 requires Guest's inference to stay on POWER and send no research content off-cluster, but the governance assessment proposed running the Guest coordinator on the BMD VM. | Resolved by D-023 (5): the VM coordinator exchanges approved metadata only; raw research data and Gemma inference stay on POWER. |
-| C10 | No process yet exists for approving Claude Code or other cloud assistants for laboratory data. | Open (Q-40), not release-blocking: until approval, they may not process unpublished lab research data (D-023 (6)). |
+| C10 | No process yet exists for approving cloud assistants other than Codex and Claude for laboratory data. | Resolved for Claude by D-029 (TAU-authorized accounts). Open for other assistants (Q-40), not release-blocking: until approval, they may not process unpublished lab research data (D-023 (6)). |
 | C11 | P8's wording ("must not send research content to … off-cluster destinations") could be read to forbid returning answers to a researcher working off-cluster. | Resolved by D-024: authorized responses to authenticated researchers, including those connecting from outside POWER, are permitted; autonomous export, telemetry containing research data and unauthorized destinations are not. P8 itself is unchanged. |
 
 ---
@@ -289,10 +291,11 @@ IDs are stable across revisions. None of these blocks publication; C8
   locality is enforced technically (L7.15): which egress controls are possible
   on POWER GPU nodes, and whether TAU IT must provide them. (The metadata
   definition, L7.14, was adopted by D-025.)
-- **Q-40** *(New, from P8.)* Process and criteria for approving Claude Code or
-  other cloud assistants for laboratory data, and who grants approval (C10).
-- **Q-41** *(New, from P8.)* What "authorized TAU account" means for Codex in
-  practice (university licence or workspace), and how a researcher shows they
+- **Q-40** *(New, from P8; narrowed by D-029.)* Process and criteria for
+  approving cloud assistants other than Codex and Claude for laboratory data,
+  and who grants approval (C10).
+- **Q-41** *(New, from P8.)* What "authorized TAU account" means for Codex and,
+  since D-029, Claude in practice (university licence or workspace), and how a researcher shows they
   are using it.
 
 ### Coordination, confidentiality and data
