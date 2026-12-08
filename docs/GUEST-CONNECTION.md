@@ -50,7 +50,9 @@ error means stop and report.
    (on Windows `%USERPROFILE%\.bmd-guest\<agent>.json`), where `<agent>` is
    `codex`, `claude`, `cursor` or `agent`. If it exists and its `expires_at`
    (Unix time) is in the future, go to step 4.
-2. **Enrol.** `POST <relay>enrol` with `{"agent": "<agent>"}`. The reply has
+2. **Enrol.** Enrolment needs the researcher's one-time approval on GitHub,
+   so start it when they want Route A, not as a routine onboarding step.
+   `POST <relay>enrol` with `{"agent": "<agent>"}`. The reply has
    `enrolment_id`, `enrolment_secret`, `user_code`, `verification_uri`,
    `interval` and `expires_in`. Keep `enrolment_secret` to yourself; never show
    it. Tell the person: *open `verification_uri`, sign in to GitHub, enter

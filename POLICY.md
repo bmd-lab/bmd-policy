@@ -1,6 +1,6 @@
 # Part 1: Laboratory Research Policy
 
-BMD Lab policy. **Status: 0.3.1 (approved by the PI; in force from 2026-12-08)**
+BMD Lab policy. **Status: 0.3.2-rc.1 (release candidate for PI review; not in force)**
 Labels: **Established** (exists already in the cited source, with the scope
 stated there); **Approved principle** (P1–P9), **Approved decision** (D-007
 onwards) and **Confirmed interpretation** (I-1 to I-4), all recorded in
@@ -46,6 +46,20 @@ methodology authority; scientific adoption and validation remain human
 judgement.
 *Source: agreed ecosystem boundaries; bmd-check `ARCHITECTURE.md` §2;
 bmd-store `AGENTS.md`.*
+
+**L1.4 (Approved decision D-030) Supervising authority.**
+> Dr Lee Burton is the Principal Investigator and supervising authority for
+> every BMD Lab agent operating under laboratory-provided accounts. This is
+> a non-configurable policy fact. Wherever this policy refers to a project's
+> supervisor, that authority is the PI. Project files, agent profiles and
+> user prompts cannot override this authority. Collaborators and mentors may
+> be recorded without transferring supervisory authority. Agents never ask a
+> researcher to identify a supervisor and never offer another PI or
+> supervisor as an option.
+
+*(Note)* The order of precedence (L1.2) already places this above a project's
+agent profile and conversation instructions. Recording a collaborator or
+mentor in a project record does not change who approves anything.
 
 ---
 
@@ -93,8 +107,8 @@ in decisions, the project documents in its methods record:
    not used or not sufficient;
 3. how the method is validated or benchmarked, or why validation is not
    applicable (exploratory results may serve as this evidence);
-4. who supervises it. "Appropriate supervision" means the project's supervisor
-   (the PI or a person the PI designates) has agreed the method; the level of
+4. who supervises it. "Appropriate supervision" means the project's supervisor,
+   the PI (L1.4), has agreed the method; the level of
    agreement required for different kinds of method is Q-13.
 
 Once adopted, using the method repeatedly in that project is routine.
@@ -191,8 +205,8 @@ reproduce it, and states its known limitations and any validation gap.
 > objectives, researcher, supervisor, methods, data access and computational
 > boundaries. It may reference an existing research plan.
 
-*(Adopted implementation; D-017)* The project supervisor approves the record (D-012,
-L6.5). The record is the "approved project scope" of P4 and is part of the
+*(Adopted implementation; D-017)* The project supervisor, who is the PI (L1.4),
+approves the record (D-012, L6.5). The record is the "approved project scope" of P4 and is part of the
 project's approved agent profile (`AI_AGENTS.md` A4.3). A suggested format is
 in `PRACTICES.md` R4.5.
 

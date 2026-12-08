@@ -1,5 +1,32 @@
 # Changelog
 
+## v0.3.2 — unreleased
+
+Frictionless onboarding, and fixed PI authority.
+
+- **D-030 (new PI decision; `POLICY.md` L1.4):** Dr Lee Burton is the
+  Principal Investigator and supervising authority for every BMD Lab agent;
+  this is not configurable, cannot be overridden by project files, profiles or
+  prompts, and collaborators or mentors hold no supervisory authority. L2.5
+  item 4 no longer allows a PI-designated supervisor; L2.14 and A4.3 name the
+  PI as the project supervisor; A4.2 gains a note; R4.5 and
+  `templates/AGENTS.md` fix the supervisor field.
+- **`ONBOARDING.md`:** no questionnaire. Step 4 establishes the researcher,
+  project, activity and profile from what is available, reporting unknowns
+  instead of asking; the supervisor is always the PI. Step 3 has the agent
+  check the tag signature itself, through GitHub's verification record or a
+  local `gpg` check against the PI's published key and fingerprint, instead
+  of asking the person to confirm GitHub's Verified mark. Step 5 tries
+  available BMD Guest routes automatically and lists enrolment as an optional
+  next step. Step 6 is a short report, after which the agent continues with
+  the research. A new section lists the only situations that justify a
+  question.
+- `docs/GUEST-CONNECTION.md`: enrolment is started when the researcher wants
+  Route A, not as a routine onboarding step.
+- Tests: zero routine questions; missing project metadata, unknown account
+  identity and inaccessible Guest; fixed PI authority; the signature checks
+  run as written against a mocked GitHub record and a throwaway GPG key.
+
 ## v0.3.1 — 2026-12-08
 
 Onboarding clarity. No rule, decision, label, approval process or AI

@@ -2,7 +2,7 @@
 
 The group policy of the Burton Materials Discovery Lab, Tel Aviv University.
 
-> **Status: 0.3.1 (approved by the PI; in force from 2026-12-08)**
+> **Status: 0.3.2-rc.1 (release candidate for PI review; not in force)**
 
 This repository is the authoritative laboratory policy repository of the BMD
 Lab (decision D-010). It is public and MIT licensed (D-011).
@@ -100,7 +100,7 @@ All tools use only the Python standard library (Python 3.9 or newer).
 
 ```bash
 python3 tools/verify_policy.py --root /path/to/bmd-policy \
-    --expect-version 0.3.1 --expect-manifest-digest sha256:<digest from AGENTS.md>
+    --expect-version 0.3.2 --expect-manifest-digest sha256:<digest from AGENTS.md>
 ```
 
 Exit status 0 means every policy file matches the manifest and, when given, the

@@ -1,6 +1,6 @@
 # Part 3: Recommended Research and Computational Practices
 
-BMD Lab policy. **Status: 0.3.1 (approved by the PI; in force from 2026-12-08)**
+BMD Lab policy. **Status: 0.3.2-rc.1 (release candidate for PI review; not in force)**
 
 Everything in this part is a **recommendation**, not a mandatory rule. A
 project may adopt a different practice that meets the requirements of Parts 1
@@ -114,11 +114,12 @@ for scripts, records and small text files.
 - R4.4 When a release comparison is needed (L2.11), record the comparability
   assessment next to the comparison it supports.
 - R4.5 Project record (L2.14). One short file, for example `PROJECT.md`, with:
-  project name; objectives; researcher; supervisor; methods (BMD standard,
+  project name; objectives; researcher; supervisor (always the PI, `POLICY.md`
+  L1.4; collaborators or mentors may be listed separately); methods (BMD standard,
   adopted methods, families of exploratory methods in scope); data access
   (sources, sensitivity class, who may see what); computational boundaries
   (resources, accounts, any approved overrides); optional link to an existing
-  research plan; supervisor approval and date. Keep it under a page.
+  research plan; the PI's approval and date. Keep it under a page.
 
 ## R5. Failures and convergence
 

@@ -1,21 +1,21 @@
 {
   "digest_algorithm": "sha256-lf",
   "files": {
-    "AI_AGENTS.md": "sha256:616ac69a248ecbf9ebc53c06fb9ed1a311cc827cc286be6859766465ddd403c1",
-    "CHANGELOG.md": "sha256:f219de36bbfce91f370d7d496de22820e9993245e0cc00a925fd822e88d4d270",
-    "DECISIONS.md": "sha256:32a0364a9d84b21fa1a4cbae1566032f40e4edfbfcafc4a9e018efc289e8ff25",
+    "AI_AGENTS.md": "sha256:6b661ee5bc2a0f61c14dc63d9b9b12cd7cc6495337efec13595d02f9e13da1fe",
+    "CHANGELOG.md": "sha256:a07679e9385868e9ca2953e51c58602f3893c671e35abcbfe198471954149b06",
+    "DECISIONS.md": "sha256:6240665d23fc0b31b339ff58856014da6e920c1d54c43308f5f8a5c25fed9826",
     "LICENSE": "sha256:eaf164d76164e7702e282cdee7323a6c2f4492d1181f0154c9c960309d26a1a0",
-    "ONBOARDING.md": "sha256:2d69cc7926ca88b81e08b20f783c0bf3bc971fb8f6350c2a48e64b69c554e5c6",
-    "POLICY.md": "sha256:3eeae18a50574ee43a4be44222e83486381f6dea6e569e370fd5e2ede9d518e0",
-    "PRACTICES.md": "sha256:058a038f01cfc953d3172376e26ea41e55cf1625f22b0b967ae0db70dc24b8ee",
-    "README.md": "sha256:80029e663ae2bfc33df7b44b077c0b471a383599796d7af303e9140b8ff316bd",
-    "docs/GUEST-CONNECTION.md": "sha256:dc8364afe54bc7f67ff2085846e134d9d034bf2739afc50ad7bac4402793c1fa",
+    "ONBOARDING.md": "sha256:c6b5cbfa54fc35a65fc8343b14cac9452d2c8e793ef1af0ff18139c237df9ea7",
+    "POLICY.md": "sha256:d7e6ec54f8b7b8fed1b326ca5079f5d5acfb8b29875f166d5bf0b01329b75e65",
+    "PRACTICES.md": "sha256:9bf4779f47629eac86320675ae63622701c10a70fe899d528acc687042c49d9c",
+    "README.md": "sha256:4dcefe92884e94ce34c58c523defaec987e43b1cefa65a06b978d48eff84072c",
+    "docs/GUEST-CONNECTION.md": "sha256:c765c9ccb2eabc3dcbd41bea449ca960868299682270b7565070a5529491a762",
     "docs/RELEASING.md": "sha256:e557818f4dd4d018ab2f7c4bb7b2eb9761f60bb01ecdb835982213e21e75a6ac",
-    "templates/AGENTS.md": "sha256:863121786ab53aff4eb5aabbcccc7ad527df57264fd482c4b5a3ea637fcdaa55",
-    "templates/CLAUDE.md": "sha256:7c055fb42cb70a75cf845cfdc0d87e752057c99bbdbc30a0a2c6e476aff79c51"
+    "templates/AGENTS.md": "sha256:1d0542308afc88ed96fda34f17063f3f3b4e8f30362f104c70f38ad27520f423",
+    "templates/CLAUDE.md": "sha256:74b9030504c930827abb95c71cca4db67f922b20485e256a710a737d13ec00dc"
   },
-  "policy_version": "0.3.1",
+  "policy_version": "0.3.2-rc.1",
   "schema": "bmd_policy.manifest",
   "schema_version": 1,
-  "status": "released"
+  "status": "candidate"
 }
