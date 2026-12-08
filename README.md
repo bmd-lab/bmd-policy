@@ -2,7 +2,7 @@
 
 The group policy of the Burton Materials Discovery Lab, Tel Aviv University.
 
-> **Status: 0.3.0 (approved by the PI; in force from 2026-12-08)**
+> **Status: 0.3.1 (approved by the PI; in force from 2026-12-08)**
 
 This repository is the authoritative laboratory policy repository of the BMD
 Lab (decision D-010). It is public and MIT licensed (D-011).
@@ -19,7 +19,8 @@ Lab (decision D-010). It is public and MIT licensed (D-011).
 | [templates/AGENTS.md](templates/AGENTS.md) | | Template for project and repository `AGENTS.md` (Codex, Claude Code and other agents) |
 | [templates/CLAUDE.md](templates/CLAUDE.md) | | Template for `CLAUDE.md` (Claude Code); imports `AGENTS.md` |
 | [docs/RELEASING.md](docs/RELEASING.md) | | Release checklist for maintainers |
-| [ONBOARDING.md](ONBOARDING.md) | | Starting procedure for new agents: verify this policy, find the execution environment, connect to BMD Guest where provisioned (no rules) |
+| [ONBOARDING.md](ONBOARDING.md) | | Starting procedure for new agents: how research works in the lab, the execution environment, verifying this policy, connecting to BMD Guest where available (no rules) |
+| [docs/GUEST-CONNECTION.md](docs/GUEST-CONNECTION.md) | | Detailed BMD Guest connection instructions and troubleshooting (no rules) |
 | [LICENSE](LICENSE) | | MIT licence |
 
 ## Status labels
@@ -78,6 +79,7 @@ bmd-policy/
 │   ├── AGENTS.md             project/repository template (Codex reads it directly)
 │   └── CLAUDE.md             imports AGENTS.md (Claude Code)
 ├── docs/
+│   ├── GUEST-CONNECTION.md   connecting to BMD Guest (no rules)
 │   └── RELEASING.md          release checklist
 ├── tools/
 │   ├── generate_manifest.py  writes manifest.json (maintainers, at release)
@@ -85,7 +87,8 @@ bmd-policy/
 │   └── verify_policy.py      offline check of a local copy against manifest.json
 ├── tests/
 │   ├── test_tools.py         generator, status tool and verifier behaviour
-│   └── test_policy_text.py   cross-references, labels, verbatim decisions
+│   ├── test_policy_text.py   cross-references, labels, verbatim decisions
+│   └── test_onboarding.py    ONBOARDING.md and docs/GUEST-CONNECTION.md
 ├── .github/workflows/tests.yml  runs the tests on pull requests
 ├── .gitattributes            LF line endings
 └── .gitignore
@@ -97,7 +100,7 @@ All tools use only the Python standard library (Python 3.9 or newer).
 
 ```bash
 python3 tools/verify_policy.py --root /path/to/bmd-policy \
-    --expect-version 0.3.0 --expect-manifest-digest sha256:<digest from AGENTS.md>
+    --expect-version 0.3.1 --expect-manifest-digest sha256:<digest from AGENTS.md>
 ```
 
 Exit status 0 means every policy file matches the manifest and, when given, the
