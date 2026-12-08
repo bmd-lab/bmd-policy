@@ -1,6 +1,6 @@
 # Changelog
 
-## v0.3.1 — unreleased
+## v0.3.1 — 2026-12-08
 
 Onboarding clarity. No rule, decision, label, approval process or AI
 permission changes (PATCH, L8.2).
