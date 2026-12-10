@@ -1,6 +1,6 @@
 # Releasing bmd-policy
 
-Maintainer checklist. A release needs only this repository, Python 3.9 or
+Maintainer checklist. A release needs only this repository, Python 3.10 or
 newer, Git and (for publishing) the GitHub CLI `gh`. It does not need BMD
 Guest, a profile registry, POWER access or any installation on lab systems.
 

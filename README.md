@@ -2,7 +2,7 @@
 
 The group policy of the Burton Materials Discovery Lab, Tel Aviv University.
 
-> **Status: 0.3.3-rc.1 (release candidate for PI review; not in force)**
+> **Status: 0.3.3 (approved by the PI; in force from 2026-12-10)**
 
 This repository is the authoritative laboratory policy repository of the BMD
 Lab (decision D-010). It is public and MIT licensed (D-011).
@@ -94,7 +94,7 @@ bmd-policy/
 └── .gitignore
 ```
 
-All tools use only the Python standard library (Python 3.9 or newer).
+All tools use only the Python standard library (Python 3.10 or newer).
 
 ### Checking a local copy (offline)
 

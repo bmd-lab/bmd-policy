@@ -1,6 +1,6 @@
 # Changelog
 
-## v0.3.3 — unreleased
+## v0.3.3 — 2026-12-10
 
 PI approval through the supervising agent.
 
@@ -15,7 +15,7 @@ PI approval through the supervising agent.
   explicit mention and PI approval. The assurance is stated: verifiable in
   normal operation, not cryptographically tamper-proof.
 
-## v0.3.2 — unreleased
+## v0.3.2 — 2026-12-08
 
 Frictionless onboarding, and fixed PI authority.
 
