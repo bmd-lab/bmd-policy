@@ -105,7 +105,7 @@ Windows (PowerShell):
 ```powershell
 [Environment]::OSVersion.VersionString; $PSVersionTable.PSVersion.ToString()
 Get-Command py, python, python3, git, ssh -ErrorAction SilentlyContinue | Select-Object Name, Source
-git ls-remote https://github.com/bmd-lab/bmd-policy.git refs/tags/v0.3.2
+git ls-remote https://github.com/bmd-lab/bmd-policy.git refs/tags/v0.3.3
 ```
 
 macOS, Linux or WSL:
@@ -113,7 +113,7 @@ macOS, Linux or WSL:
 ```sh
 uname -sr; echo "$SHELL"
 command -v python3 git ssh gpg
-git ls-remote https://github.com/bmd-lab/bmd-policy.git refs/tags/v0.3.2
+git ls-remote https://github.com/bmd-lab/bmd-policy.git refs/tags/v0.3.3
 ```
 
 Product names are only hints. A Codex Local or Worktree thread, and Claude Code
@@ -131,10 +131,10 @@ live only in `AGENTS.md`. Other agents read `AGENTS.md` as the person directs.
 
 ## Step 3. Obtain and verify the released policy
 
-**Current release:** version `0.3.2`, signed Git tag `v0.3.2`. If that tag
+**Current release:** version `0.3.3`, signed Git tag `v0.3.3`. If that tag
 does not exist yet (the `git ls-remote` check in Step 2 printed nothing), the
 release is still being prepared: use the newest signed `v*` tag instead,
-everywhere `0.3.2` appears below, and say so in your report. Never use an
+everywhere `0.3.3` appears below, and say so in your report. Never use an
 untagged copy such as `main`.
 
 Verification has two parts, both done by you, and the report states both:
@@ -157,7 +157,7 @@ covers this file. Take the expected version and digest from:
    report;
 2. otherwise, the message of the signed tag. A new project normally has no
    `AGENTS.md`: that is expected and is not a verification failure. Show the
-   tag message with `git -C bmd-policy-0.3.2 cat-file -p v0.3.2` after the clone
+   tag message with `git -C bmd-policy-0.3.3 cat-file -p v0.3.3` after the clone
    below.
 
 Clone exactly the tag into your workspace (or a cache folder outside it, if
@@ -166,13 +166,13 @@ workspace is a Git repository, list the folder in `.git/info/exclude`. Then
 verify it, replacing `<DIGEST>` with the expected digest:
 
 ```sh
-git clone --branch v0.3.2 --depth 1 https://github.com/bmd-lab/bmd-policy.git bmd-policy-0.3.2
-python3 bmd-policy-0.3.2/tools/verify_policy.py --root bmd-policy-0.3.2 --expect-version 0.3.2 --expect-manifest-digest <DIGEST> --require-released
+git clone --branch v0.3.3 --depth 1 https://github.com/bmd-lab/bmd-policy.git bmd-policy-0.3.3
+python3 bmd-policy-0.3.3/tools/verify_policy.py --root bmd-policy-0.3.3 --expect-version 0.3.3 --expect-manifest-digest <DIGEST> --require-released
 ```
 
 On Windows, use `py -3` (or `python`) in place of `python3`. Without Git or
 network access, the person can download **Source code (zip)** for release
-v0.3.2 from the repository's Releases page; verify the extracted folder in the
+v0.3.3 from the repository's Releases page; verify the extracted folder in the
 same way.
 
 **Check the signature yourself.** The PI is Lee Burton, GitHub account
@@ -184,8 +184,8 @@ enough; use whichever your environment supports, and record which one you used.
   This prints the tag object, the tagger's email, and GitHub's verdict:
 
   ```sh
-  python3 -c "import json,urllib.request as u; g=lambda p: json.load(u.urlopen('https://api.github.com/repos/bmd-lab/bmd-policy/git/'+p)); o=g('ref/tags/v0.3.2')['object']; t=g('tags/'+o['sha']) if o['type']=='tag' else {}; v=t.get('verification') or {}; print(o['sha'], (t.get('tagger') or {}).get('email'), v.get('verified'), v.get('reason'))"
-  git -C bmd-policy-0.3.2 rev-parse v0.3.2
+  python3 -c "import json,urllib.request as u; g=lambda p: json.load(u.urlopen('https://api.github.com/repos/bmd-lab/bmd-policy/git/'+p)); o=g('ref/tags/v0.3.3')['object']; t=g('tags/'+o['sha']) if o['type']=='tag' else {}; v=t.get('verification') or {}; print(o['sha'], (t.get('tagger') or {}).get('email'), v.get('verified'), v.get('reason'))"
+  git -C bmd-policy-0.3.3 rev-parse v0.3.3
   ```
 
   Authentic when the two hashes match (GitHub checked the tag you cloned),
@@ -200,7 +200,7 @@ enough; use whichever your environment supports, and record which one you used.
   ```sh
   export GNUPGHOME="$(mktemp -d)"
   curl -fsSL https://github.com/leeaburton.gpg | gpg --batch --import
-  git -C bmd-policy-0.3.2 verify-tag --raw v0.3.2 2>&1 | grep -c "VALIDSIG.*0B6F5CC1CD77E21A68871C39C37B89769B01FBBE"
+  git -C bmd-policy-0.3.3 verify-tag --raw v0.3.3 2>&1 | grep -c "VALIDSIG.*0B6F5CC1CD77E21A68871C39C37B89769B01FBBE"
   ```
 
 Results:
