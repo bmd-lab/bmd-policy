@@ -1,6 +1,6 @@
 # Part 2: AI-Agent Operating Policy
 
-BMD Lab policy. **Status: 0.3.2 (approved by the PI; in force from 2026-12-08)**
+BMD Lab policy. **Status: 0.3.3 (approved by the PI; in force from 2026-12-10)**
 Labels: **Established**, **Approved principle** (P1–P9), **Approved decision**
 (D-007 onwards), **Confirmed interpretation** (I-1 to I-4), **Adopted, D-017**,
 **Proposed**. Extensions of
@@ -297,6 +297,40 @@ and no automatic sharing.
    > with verifiable supervisor approval (for example a file merged to a
    > protected branch with the supervisor's review), counts as verified until
    > the profile registry exists.
+   *(Approved decision D-031)*
+   > (a) A project record and agent profile also count as verified when the
+   > supervisor approves them in an authenticated session of the agent
+   > platform with the agent that coordinates the project's agents (the
+   > supervising agent). The approval is a deliberate choice by the
+   > supervisor, typed or selected, recorded in that session immediately
+   > after a request that identifies the record by its SHA-256 digest and
+   > states its scope and validity period, or the supervisor's own message
+   > stating the same. A later approval or revocation by the supervisor
+   > citing that digest replaces or ends it. (b) The supervising agent keeps
+   > an approval index: for each approval, the record's location and digest,
+   > scope summary, validity period, the session and message where the
+   > request and the supervisor's choice are recorded, and any revocation.
+   > The index helps agents find approvals; it is not itself authority. (c)
+   > Any agent delegated by the supervising agent for the same owner and
+   > project, including agents started later, may act under the record after
+   > itself retrieving the request and the supervisor's choice from the
+   > platform's session record and confirming that the choice is recorded as
+   > the supervisor's, that the record's digest matches, that the period has
+   > not ended and that no later approval or revocation citing the digest
+   > supersedes it. The supervising agent's report, the index or any copy is
+   > not enough on its own (A4.6). (d) Such a record authorizes only what it
+   > states, within its project and the approver's authority (D-012).
+   > Laboratory-wide matters (group-wide policy, shared services or
+   > identities, credentials, other accounts) are covered only where the
+   > record names them explicitly and the approver is the PI. Work beyond the
+   > record needs a new approval; effective permission remains the most
+   > restrictive of this policy, the record and the agent's credentials (A4.5
+   > item 4). (e) This verification relies on the platform's session record.
+   > It allows independent retrieval, scope verification, digest matching and
+   > revocation checks during normal operation. It is not cryptographically
+   > tamper-proof: where agents can write that record, it does not by itself
+   > stop a faulty or manipulated agent (A4.5 item 5). Separate agent
+   > credentials (D-019 F4) may strengthen it later.
 
 **A4.6 (Adopted, D-017) Valid authorization.** Authorization is given by the
 authorizing person in the agent's session, or recorded in the approved

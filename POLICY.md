@@ -1,6 +1,6 @@
 # Part 1: Laboratory Research Policy
 
-BMD Lab policy. **Status: 0.3.2 (approved by the PI; in force from 2026-12-08)**
+BMD Lab policy. **Status: 0.3.3 (approved by the PI; in force from 2026-12-10)**
 Labels: **Established** (exists already in the cited source, with the scope
 stated there); **Approved principle** (P1–P9), **Approved decision** (D-007
 onwards) and **Confirmed interpretation** (I-1 to I-4), all recorded in
