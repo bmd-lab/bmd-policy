@@ -18,7 +18,7 @@ The steps:
 
 1. Understand how research works in the lab.
 2. Find out where you are running and what you can do there.
-3. Obtain and verify the signed policy.
+3. Obtain and verify the released policy.
 4. Establish the researcher, the project and the intended activity from what
    is available. No questionnaire.
 5. Connect to BMD Guest, if it is available. It is optional.
@@ -96,7 +96,6 @@ alias, existing keys or access to POWER.
 | Local files you can read and write | The folder you are working in | The policy copy (Step 3) |
 | Python 3.9 or newer, Git, SSH client | The commands below (Windows 10 and later and macOS include `ssh`) | Verification (Python, Git); Guest Route B (SSH) |
 | Network access to GitHub and its API | `git ls-remote` below succeeds | Step 3, unless the person downloads the release |
-| GnuPG (`gpg`), optional | `command -v gpg`; Git for Windows includes one | The local signature check (Step 3) |
 | Permission to run these commands | Whether your sandbox allowed them | Everything else: if blocked, request approval for that command through the platform |
 | The project | The folder you are in, and whether it has `AGENTS.md` and `CLAUDE.md` | Step 3 (the pin) and Step 4 |
 
@@ -112,7 +111,7 @@ macOS, Linux or WSL:
 
 ```sh
 uname -sr; echo "$SHELL"
-command -v python3 git ssh gpg
+command -v python3 git ssh
 git ls-remote https://github.com/bmd-lab/bmd-policy.git refs/tags/v0.3.3
 ```
 
@@ -131,11 +130,11 @@ live only in `AGENTS.md`. Other agents read `AGENTS.md` as the person directs.
 
 ## Step 3. Obtain and verify the released policy
 
-**Current release:** version `0.3.3`, signed Git tag `v0.3.3`. If that tag
-does not exist yet (the `git ls-remote` check in Step 2 printed nothing), the
-release is still being prepared: use the newest signed `v*` tag instead,
-everywhere `0.3.3` appears below, and say so in your report. Never use an
-untagged copy such as `main`.
+**Current release:** version `0.3.3`, Git tag `v0.3.3`, published as a GitHub
+release. If that tag does not exist yet (the `git ls-remote` check in Step 2
+printed nothing), the release is still being prepared: use the newest
+published `v*` release instead, everywhere `0.3.3` appears below, and say so in
+your report. Never use an untagged copy such as `main`.
 
 Verification has two parts, both done by you, and the report states both:
 
@@ -143,11 +142,14 @@ Verification has two parts, both done by you, and the report states both:
   every policy file against `manifest.json`, and the manifest against the
   expected digest. Exit status 0 means your copy is complete and unaltered
   with respect to that digest.
-- **Authenticity (signature verification).** The expected digest is trusted
-  because the PI published it, in the message of a tag signed with the PI's
-  key. A valid signature only proves that *some* key signed the tag; it is
-  authentic when that key is shown to be the PI's by a reference outside the
-  copy you are checking (below).
+- **Authenticity (release record).** The expected digest is trusted because
+  the PI published it in the notes of the GitHub release for the tag (D-032).
+  The release record shows that the release was published in
+  `bmd-lab/bmd-policy` through the PI's GitHub account. It does not by itself
+  prove that the PI acted personally; the release is attributed to the PI
+  because only the PI may publish a policy release, and agents never do
+  (A4.4). Signing the tag is optional: a signature is additional evidence,
+  and an unsigned tag is not a failure.
 
 This file cannot state its own release's manifest digest, because the digest
 covers this file. Take the expected version and digest from:
@@ -155,10 +157,9 @@ covers this file. Take the expected version and digest from:
 1. the project's `AGENTS.md`, if it pins them. If the pin differs from the
    current release, verify against the pin and note the difference in your
    report;
-2. otherwise, the message of the signed tag. A new project normally has no
-   `AGENTS.md`: that is expected and is not a verification failure. Show the
-   tag message with `git -C bmd-policy-0.3.3 cat-file -p v0.3.3` after the clone
-   below.
+2. otherwise, the notes of the GitHub release, which the check below
+   prints. A new project normally has no `AGENTS.md`: that is expected and is
+   not a verification failure.
 
 Clone exactly the tag into your workspace (or a cache folder outside it, if
 your sandbox allows) and keep it out of the project's commits: if the
@@ -175,49 +176,35 @@ network access, the person can download **Source code (zip)** for release
 v0.3.3 from the repository's Releases page; verify the extracted folder in the
 same way.
 
-**Check the signature yourself.** The PI is Lee Burton, GitHub account
-`leeaburton`, tagger email `leeburton@tauex.tau.ac.il`, signing-key
-fingerprint `0B6F5CC1CD77E21A68871C39C37B89769B01FBBE`. Either check below is
-enough; use whichever your environment supports, and record which one you used.
+**Check the release record yourself.** The PI is Lee Burton, GitHub account
+`leeaburton`. This needs only Python and network access. It prints the commit
+the release tag points to, the account that published the release, whether
+the release is a draft, and the digest stated in its notes:
 
-- **GitHub's verification record** (needs only Python and network access).
-  This prints the tag object, the tagger's email, and GitHub's verdict:
+```sh
+python3 -c "import json,re,urllib.request as u; g=lambda p: json.load(u.urlopen('https://api.github.com/repos/bmd-lab/bmd-policy/'+p)); r=g('releases/tags/v0.3.3'); o=g('git/ref/tags/v0.3.3')['object']; c=g('git/tags/'+o['sha'])['object']['sha'] if o['type']=='tag' else o['sha']; print(c, r['author']['login'], r['draft'], ' '.join(sorted(set(re.findall(r'sha256:[0-9a-f]{64}', r['body'] or '')))) or None)"
+git -C bmd-policy-0.3.3 rev-parse "v0.3.3^{commit}"
+```
 
-  ```sh
-  python3 -c "import json,urllib.request as u; g=lambda p: json.load(u.urlopen('https://api.github.com/repos/bmd-lab/bmd-policy/git/'+p)); o=g('ref/tags/v0.3.3')['object']; t=g('tags/'+o['sha']) if o['type']=='tag' else {}; v=t.get('verification') or {}; print(o['sha'], (t.get('tagger') or {}).get('email'), v.get('verified'), v.get('reason'))"
-  git -C bmd-policy-0.3.3 rev-parse v0.3.3
-  ```
-
-  Authentic when the two hashes match (GitHub checked the tag you cloned),
-  the email is `leeburton@tauex.tau.ac.il`, and the verdict is `True valid`.
-  GitHub reports `valid` only for a signature made with a key registered to
-  the GitHub account that has verified that email: the PI's account.
-- **Local cryptographic check** (needs `gpg`; macOS, Linux, WSL or Git Bash).
-  Import the keys published on the PI's GitHub account into a temporary
-  keyring, verify the tag, and require the PI's fingerprint. It prints `1`
-  when authentic:
-
-  ```sh
-  export GNUPGHOME="$(mktemp -d)"
-  curl -fsSL https://github.com/leeaburton.gpg | gpg --batch --import
-  git -C bmd-policy-0.3.3 verify-tag --raw v0.3.3 2>&1 | grep -c "VALIDSIG.*0B6F5CC1CD77E21A68871C39C37B89769B01FBBE"
-  ```
+Authentic when the two hashes match (the release is for the commit you
+cloned), the account is `leeaburton`, the draft flag is `False`, and the
+digest is the one you verified.
 
 Results:
 
-- Exit status **0** and an authentic signature: the copy is verified. Read
-  `README.md`, `POLICY.md`, `AI_AGENTS.md` and `PRACTICES.md` from it, and
-  continue from its own `ONBOARDING.md`.
-- Exit status 0, but neither signature check can run here (no network to
-  GitHub's API and no `gpg`): integrity is established, authenticity is not.
-  Continue, and say so in the report; before consequential work, the person
-  can confirm that GitHub marks the release tag **Verified**.
-- A signature that is **valid but not the PI's** (another email, another
-  fingerprint, or a fingerprint that the PI's account does not publish), a
-  verdict other than `True valid`, or exit status **1 or 2**: the copy is
-  **not** verified. Do not rely on it, and do not substitute BMD Guest or any
-  other service for it (L8.4, A7.7). This is a genuine trust problem: report
-  it and ask the PI.
+- Exit status **0** and an authentic release record: the copy is verified.
+  Read `README.md`, `POLICY.md`, `AI_AGENTS.md` and `PRACTICES.md` from it,
+  and continue from its own `ONBOARDING.md`.
+- Exit status 0, but the release record cannot be checked here (no network
+  to GitHub's API): integrity is established, authenticity is not. Continue,
+  and say so in the report; before consequential work, the person can
+  confirm on the repository's Releases page that `leeaburton` published the
+  release with that digest.
+- A release record that does not match (another account, a draft, another
+  commit, or a missing or different digest), or exit status **1 or 2**: the
+  copy is **not** verified. Do not rely on it, and do not substitute BMD
+  Guest or any other service for it (L8.4, A7.7). This is a genuine trust
+  problem: report it and ask the PI.
 
 **Pinning the project.** If the project has no `AGENTS.md`, include in your
 report an offer of a draft from `templates/AGENTS.md`, with the verified
@@ -307,12 +294,11 @@ Onboarding is complete when you have enough context for the intended activity
 lines rather than a page:
 
 - **Policy:** version, manifest digest, integrity result, and authenticity
-  result with the method used (GitHub record or local check), or what could
-  not be checked;
+  result (the GitHub release record), or what could not be checked;
 - **Defaults:** the group defaults or the project's verified profile, with the
   PI as supervising authority;
 - **Environment:** the capabilities that matter (terminal, files, network,
-  SSH, `gpg`);
+  SSH);
 - **BMD Guest:** reached by which route, available for enrolment, or not
   available and why;
 - **Limitations and unknowns:** each non-blocking limitation, anything
@@ -326,18 +312,19 @@ the report into `AGENTS.md`, `CLAUDE.md` or any other protected file (A4.4).
 Ordinary onboarding asks no questions. Ask only when the answer is essential
 and nothing in the policy already settles it:
 
-- the release cannot be verified (Step 3: a failed check, or a signature
-  that is valid but not the PI's). Report it and ask the PI;
+- the release cannot be verified (Step 3: a failed check, or a release
+  record that does not match). Report it and ask the PI;
 - authenticity could not be checked here and the next action is
-  consequential: the person can confirm GitHub's **Verified** mark;
+  consequential: the person can confirm the release on the repository's
+  Releases page;
 - your platform blocks a command: request approval for that one command
   through its approval prompt;
 - an action needs authorization you do not have (`AI_AGENTS.md` A4). That is
   part of the work, not of onboarding.
 
 Never ask who the PI or the supervisor is, what to call the project, whether
-an agent profile exists, or whether the researcher checked GitHub's signature
-indicator.
+an agent profile exists, or whether the researcher checked GitHub's release
+record.
 
 ## Missing prerequisites and who provides them
 
@@ -356,6 +343,5 @@ indicator.
 
 This file and `docs/GUEST-CONNECTION.md` are release files without rules. This
 file names the current version (update Step 3 with each release) but never its
-own digest, which goes in the signed tag message (`docs/RELEASING.md` step 6).
-The relay address appears only here (D-028 (4)). If the PI's signing key
-changes, update the fingerprint in Step 3 in the same release.
+own digest, which goes in the release notes (`docs/RELEASING.md` step 6).
+The relay address appears only here (D-028 (4)).

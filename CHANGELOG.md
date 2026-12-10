@@ -2,6 +2,17 @@
 
 ## v0.3.3 — 2026-12-10
 
+Release approval without mandatory signing (D-032).
+
+- **D-032 (new PI decision; L8.1):** the PI approves and publishes a release through the PI's
+  authenticated GitHub account, from any device, with the manifest digest in the
+  release notes. Signed tags are optional, and no key fingerprint is required.
+  `ONBOARDING.md` Step 3 now checks the GitHub release record (publishing
+  account, commit and digest) instead of a GPG signature, and states that this
+  shows publication through the PI's account, not that the PI acted personally;
+  agents may never merge, tag or publish a release (A4.4).
+  `docs/RELEASING.md` sections 4, 6 and 7 follow.
+
 PI approval through the supervising agent.
 
 - **D-031 (new PI decision; `AI_AGENTS.md` A4.5 item 6):** a project record
