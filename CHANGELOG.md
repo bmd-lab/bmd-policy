@@ -1,5 +1,20 @@
 # Changelog
 
+## v0.3.3 — unreleased
+
+PI approval through the supervising agent.
+
+- **D-031 (new PI decision; `AI_AGENTS.md` A4.5 item 6):** a project record
+  and agent profile may also be verified by one deliberate supervisor
+  approval (typed or selected) in an authenticated agent-platform session
+  with the supervising agent, against a request naming the record's SHA-256
+  digest, scope and validity period. Delegated agents, including later ones,
+  rely on it after verifying the recorded request and choice, digest,
+  validity and revocations themselves; the supervising agent keeps an
+  approval index, which is not authority. Laboratory-wide matters need
+  explicit mention and PI approval. The assurance is stated: verifiable in
+  normal operation, not cryptographically tamper-proof.
+
 ## v0.3.2 — unreleased
 
 Frictionless onboarding, and fixed PI authority.
