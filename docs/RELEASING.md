@@ -66,8 +66,8 @@ python3 tools/verify_policy.py --expect-version "${POLICY_VERSION}" --require-re
 ```
 
 Record the manifest digest printed by the last command. Projects pin it in
-their `AGENTS.md`, and it goes in the signed tag message and the release notes
-(`ONBOARDING.md` cannot contain it):
+their `AGENTS.md`, and it goes in the release notes (`ONBOARDING.md` cannot
+contain it):
 
 ```bash
 export MANIFEST_DIGEST=sha256:<digest printed above>
@@ -93,9 +93,21 @@ git commit -m "BMD Lab policy v${POLICY_VERSION}"
 
 ## 6. Publish (only after explicit PI approval)
 
+The PI publishes the release (D-032) through the PI's own GitHub account, from
+any device, straight after merging (section 7). On the repository's Releases
+page choose **Draft a new release**, create the tag `v${POLICY_VERSION}` on
+`main`, use the title and notes below, and publish. Or, from a terminal signed
+in to the PI's account:
+
 ```bash
-gh repo create bmd-lab/bmd-policy --public --description "Group policy of the Burton Materials Discovery Lab" --source . --remote origin --push
+gh release create "v${POLICY_VERSION}" --target main --title "BMD Lab policy v${POLICY_VERSION}" --notes "See CHANGELOG.md. Manifest digest: ${MANIFEST_DIGEST}. Verify a local copy with: python3 tools/verify_policy.py --expect-version ${POLICY_VERSION} --expect-manifest-digest ${MANIFEST_DIGEST} --require-released"
 ```
+
+An AI agent may prepare these steps but never publishes, tags or merges a
+release, even with the PI's credentials (A4.4).
+
+Signing is optional. To add a signature, create and push a signed tag before
+publishing; the release then uses that tag:
 
 ```bash
 git tag -s "v${POLICY_VERSION}" -m "BMD Lab policy v${POLICY_VERSION}" -m "Manifest digest: ${MANIFEST_DIGEST}"
@@ -105,19 +117,18 @@ git tag -s "v${POLICY_VERSION}" -m "BMD Lab policy v${POLICY_VERSION}" -m "Manif
 git push origin "v${POLICY_VERSION}"
 ```
 
-```bash
-gh release create "v${POLICY_VERSION}" --title "BMD Lab policy v${POLICY_VERSION}" --notes "See CHANGELOG.md. Manifest digest: ${MANIFEST_DIGEST}. Verify a local copy with: python3 tools/verify_policy.py --expect-version ${POLICY_VERSION} --expect-manifest-digest ${MANIFEST_DIGEST} --require-released"
-```
+For the first release only, the repository was created with:
 
-`git tag -s` needs a configured GPG or SSH signing key. If none is set up,
-configure one first rather than creating an unsigned tag.
+```bash
+gh repo create bmd-lab/bmd-policy --public --description "Group policy of the Burton Materials Discovery Lab" --source . --remote origin --push
+```
 
 ## 7. Merging
 
 The PI approves and merges changes into `main`. Before merging a release, check
 that the `tests` workflow passed on the pull request and that section 4
-succeeded. Tag the merged commit with a signed tag (section 6) straight away:
-until the tag exists, `ONBOARDING.md` on `main` names a release that agents
+succeeded. Publish the release for the merged commit (section 6) straight
+away: until the tag exists, `ONBOARDING.md` on `main` names a release that agents
 cannot fetch.
 
 ## After the release (optional, separate steps)

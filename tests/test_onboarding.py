@@ -25,7 +25,6 @@ REPO = Path(__file__).resolve().parents[1]
 ONBOARDING = (REPO / "ONBOARDING.md").read_text(encoding="utf-8")
 GUIDE = (REPO / "docs" / "GUEST-CONNECTION.md").read_text(encoding="utf-8")
 PI_EMAIL = "leeburton@tauex.tau.ac.il"
-PI_FINGERPRINT = "0B6F5CC1CD77E21A68871C39C37B89769B01FBBE"
 BOTH = {"ONBOARDING.md": ONBOARDING, "docs/GUEST-CONNECTION.md": GUIDE}
 POLICY = (REPO / "POLICY.md").read_text(encoding="utf-8")
 AGENTS_POLICY = (REPO / "AI_AGENTS.md").read_text(encoding="utf-8")
@@ -84,8 +83,8 @@ class TestCurrentRelease(unittest.TestCase):
     def test_version_matches_the_manifest(self):
         manifest = json.loads((REPO / "manifest.json").read_text(encoding="utf-8"))
         version = manifest["policy_version"].split("-")[0]   # a candidate names its release
-        step3 = ONBOARDING.split("## Step 3.")[1].split("## Step 4.")[0]
-        self.assertIn("version `%s`, signed Git tag `v%s`" % (version, version), step3)
+        step3 = flatten(ONBOARDING.split("## Step 3.")[1].split("## Step 4.")[0])
+        self.assertIn("version `%s`, Git tag `v%s`, published as a GitHub release" % (version, version), step3)
         self.assertIn("--branch v%s " % version, step3)
         self.assertIn("--expect-version %s --expect-manifest-digest <DIGEST> --require-released"
                       % version, step3)
@@ -98,11 +97,13 @@ class TestCurrentRelease(unittest.TestCase):
             self.assertIsNone(re.search(r"sha256:[0-9a-f]{8}", text), name)
         self.assertIn("cannot state its own release's manifest digest", flatten(ONBOARDING))
 
-    def test_release_checklist_puts_the_digest_in_the_signed_tag(self):
+    def test_release_checklist_puts_the_digest_in_the_release_notes(self):
         releasing = (REPO / "docs" / "RELEASING.md").read_text(encoding="utf-8")
-        tag = [l for l in releasing.splitlines() if l.startswith("git tag -s")]
-        self.assertEqual(len(tag), 1)
-        self.assertIn("${MANIFEST_DIGEST}", tag[0])
+        release = [l for l in releasing.splitlines() if l.startswith("gh release create")]
+        self.assertEqual(len(release), 1)
+        self.assertIn("Manifest digest: ${MANIFEST_DIGEST}", release[0])
+        self.assertIn("Signing is optional.", releasing)
+        self.assertIn("never publishes, tags or merges a release", flatten(releasing))
 
 
 class TestReleasingChecklist(unittest.TestCase):
@@ -182,21 +183,21 @@ class TestVerification(unittest.TestCase):
     STEP3 = flatten(ONBOARDING.split("## Step 3.")[1].split("## Step 4.")[0])
 
     def test_integrity_and_authenticity_distinguished(self):
-        for phrase in ("**Integrity (manifest verification).**", "**Authenticity (signature verification).**",
-                       "complete and unaltered", "signed with the PI's key",
-                       "A valid signature only proves that *some* key signed the tag",
-                       "shown to be the PI's by a reference outside the copy you are checking"):
+        for phrase in ("**Integrity (manifest verification).**", "**Authenticity (release record).**",
+                       "complete and unaltered", "in the notes of the GitHub release for the tag (D-032)",
+                       "It does not by itself prove that the PI acted personally",
+                       "Signing the tag is optional", "an unsigned tag is not a failure"):
             self.assertIn(phrase, self.STEP3, phrase)
 
     def test_existing_workflow_kept(self):
         for phrase in ("git clone --branch", "--depth 1", "tools/verify_policy.py", "--require-released",
                        "Source code (zip)", "do not substitute BMD Guest or any other service for it",
-                       "cat-file -p"):
+                       "releases/tags/v"):
             self.assertIn(phrase, self.STEP3, phrase)
 
     def test_summary_reports_both(self):
         step6 = flatten(ONBOARDING.split("## Step 6.")[1])
-        self.assertIn("integrity result, and authenticity result with the method used", step6)
+        self.assertIn("integrity result, and authenticity result (the GitHub release record)", step6)
 
 
 class TestModelNeutral(unittest.TestCase):
@@ -297,9 +298,9 @@ class TestFreshProject(unittest.TestCase):
                        "This is the normal starting point for a new project, not a failure."):
             self.assertIn(phrase, text)
 
-    def test_missing_release_tag_falls_back_to_the_newest_signed_tag(self):
+    def test_missing_release_tag_falls_back_to_the_newest_release(self):
         text = flatten(ONBOARDING)
-        self.assertIn("use the newest signed `v*` tag instead", text)
+        self.assertIn("use the newest published `v*` release instead", text)
         self.assertIn("Never use an untagged copy such as `main`.", text)
 
     def test_guest_is_optional_until_operational(self):
@@ -408,7 +409,7 @@ class TestZeroQuestions(unittest.TestCase):
 
     ROUTINE = _without_code(ONBOARDING.split("## When to ask a person")[0])
     ALLOWED = ("never ask", "do not ask", "don't ask", "without asking", "ask a person only", "asks you to identify",
-               "not an onboarding question", "report it and ask the pi", "the person can confirm that github marks",
+               "not an onboarding question", "report it and ask the pi", "the person can confirm on the repository's releases page",
                "agents may draft it", "does not ask before each routine step",
                "outside its approved scope it stops and asks", "whatever they ask next")
 
@@ -429,7 +430,7 @@ class TestZeroQuestions(unittest.TestCase):
         section = flatten(ONBOARDING.split("## When to ask a person")[1].split("## Missing prerequisites")[0])
         self.assertIn("Ordinary onboarding asks no questions.", section)
         self.assertIn("Never ask who the PI or the supervisor is, what to call the project, whether an agent "
-                      "profile exists, or whether the researcher checked GitHub's signature indicator.", section)
+                      "profile exists, or whether the researcher checked GitHub's release record.", section)
         self.assertEqual(len(re.findall(r"^- ", ONBOARDING.split("## When to ask a person")[1]
                                         .split("## Missing prerequisites")[0], re.M)), 4)
 
@@ -464,8 +465,8 @@ class TestScenarios(unittest.TestCase):
 
     def test_independently_verified_release_needs_no_person(self):
         step3 = flatten(ONBOARDING.split("## Step 3.")[1].split("## Step 4.")[0])
-        self.assertIn("Check the signature yourself.", step3)
-        self.assertIn("Either check below is enough", step3)
+        self.assertIn("Check the release record yourself.", step3)
+        self.assertIn("This needs only Python and network access.", step3)
         self.assertNotIn("The person confirms", step3)
 
 
@@ -501,19 +502,22 @@ def _snippet(marker):
     raise AssertionError(marker)
 
 
-class TestSignatureChecks(unittest.TestCase):
-    """Run the signature checks exactly as ONBOARDING.md gives them."""
+class TestReleaseRecordCheck(unittest.TestCase):
+    """Run the release record check exactly as ONBOARDING.md gives it (D-032)."""
 
     VERSION = json.loads((REPO / "manifest.json").read_text(encoding="utf-8"))["policy_version"].split("-")[0]
+    DIGEST = "sha256:" + "e" * 64
 
-    def _github(self, ref_object, tag):
+    def _check(self, ref_object, tag=None, author="leeaburton", draft=False, body=None):
         import contextlib, io, urllib.request
         code = re.match(r'python3 -c "(.*)"$', _snippet("python3 -c \"import json")).group(1)
-        replies = {"ref/tags/v%s" % self.VERSION: {"object": ref_object}}
+        replies = {"releases/tags/v%s" % self.VERSION: {"author": {"login": author}, "draft": draft,
+                                                         "body": "Manifest digest: %s." % self.DIGEST if body is None else body},
+                   "git/ref/tags/v%s" % self.VERSION: {"object": ref_object}}
         if tag is not None:
-            replies["tags/" + ref_object["sha"]] = tag
+            replies["git/tags/" + ref_object["sha"]] = tag
         def fake(url):
-            return io.BytesIO(json.dumps(replies[url.split("/git/", 1)[1]]).encode())
+            return io.BytesIO(json.dumps(replies[url.split("/bmd-policy/", 1)[1]]).encode())
         out = io.StringIO()
         original = urllib.request.urlopen
         urllib.request.urlopen = fake
@@ -524,60 +528,27 @@ class TestSignatureChecks(unittest.TestCase):
             urllib.request.urlopen = original
         return out.getvalue().split()
 
-    def test_github_record_for_a_pi_signed_tag(self):
-        out = self._github({"sha": "a" * 40, "type": "tag"},
-                           {"tagger": {"email": PI_EMAIL}, "verification": {"verified": True, "reason": "valid"}})
-        self.assertEqual(out, ["a" * 40, PI_EMAIL, "True", "valid"])
+    def test_lightweight_tag_published_by_the_pi(self):
+        self.assertEqual(self._check({"sha": "a" * 40, "type": "commit"}), ["a" * 40, "leeaburton", "False", self.DIGEST])
 
-    def test_github_record_rejects_other_signers_and_unsigned_tags(self):
-        other = self._github({"sha": "b" * 40, "type": "tag"},
-                             {"tagger": {"email": "someone@example.org"},
-                              "verification": {"verified": True, "reason": "valid"}})
-        self.assertNotEqual(other[1], PI_EMAIL)                  # valid, but not the PI: not authentic
-        unsigned = self._github({"sha": "c" * 40, "type": "tag"},
-                                {"tagger": {"email": PI_EMAIL}, "verification": {"verified": False, "reason": "unsigned"}})
-        self.assertEqual(unsigned[2:], ["False", "unsigned"])
-        lightweight = self._github({"sha": "d" * 40, "type": "commit"}, None)
-        self.assertEqual(lightweight[1:], ["None", "None", "None"])
+    def test_annotated_tag_resolves_to_its_commit(self):
+        out = self._check({"sha": "b" * 40, "type": "tag"}, {"object": {"sha": "c" * 40, "type": "commit"}})
+        self.assertEqual(out[0], "c" * 40)
 
-    def test_acceptance_rule_stated(self):
-        step3 = flatten(ONBOARDING)
-        self.assertIn("Authentic when the two hashes match (GitHub checked the tag you cloned), the email is "
-                      "`%s`, and the verdict is `True valid`." % PI_EMAIL, step3)
-        self.assertIn("fingerprint `%s`" % PI_FINGERPRINT, step3)
-        self.assertIn("https://github.com/leeaburton.gpg", step3)
+    def test_mismatches_are_visible(self):
+        self.assertEqual(self._check({"sha": "a" * 40, "type": "commit"}, author="someone")[1], "someone")
+        self.assertEqual(self._check({"sha": "a" * 40, "type": "commit"}, draft=True)[2], "True")
+        self.assertEqual(self._check({"sha": "a" * 40, "type": "commit"}, body="no digest")[3], "None")
+        two = self._check({"sha": "a" * 40, "type": "commit"}, body="sha256:%s sha256:%s" % ("1" * 64, "2" * 64))
+        self.assertEqual(len(two), 5)                         # two different digests: not authentic
 
-    @unittest.skipUnless(shutil.which("gpg") and shutil.which("git"), "needs gpg and git")
-    def test_local_check_requires_the_pi_fingerprint(self):
-        line = _snippet("verify-tag --raw")
-        with tempfile.TemporaryDirectory() as tmp:
-            home, repo = os.path.join(tmp, "gnupg"), os.path.join(tmp, "bmd-policy-%s" % self.VERSION)
-            os.mkdir(home, 0o700)
-            env = dict(os.environ, GNUPGHOME=home, GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_NOSYSTEM="1")
-            run = lambda *a, **k: subprocess.run(a, env=env, cwd=k.get("cwd", tmp), check=True,
-                                                 capture_output=True, text=True)
-            run("gpg", "--batch", "--passphrase", "", "--quick-gen-key", "Test Signer <test@example.org>",
-                "ed25519", "sign", "never")
-            fpr = [l.split(":")[9] for l in run("gpg", "--with-colons", "--list-keys").stdout.splitlines()
-                   if l.startswith("fpr")][0]
-            run("git", "init", "-q", repo)
-            for key, value in (("user.name", "T"), ("user.email", "test@example.org"), ("user.signingkey", fpr)):
-                run("git", "config", key, value, cwd=repo)
-            run("git", "commit", "-q", "--allow-empty", "-m", "x", cwd=repo)
-            run("git", "tag", "-s", "v%s" % self.VERSION, "-m", "t", cwd=repo)
-            check = lambda cmd: subprocess.run(["bash", "-c", cmd], env=env, cwd=tmp,
-                                               capture_output=True, text=True).stdout.strip()
-            self.assertEqual(check(line), "0")                    # valid signature, but not the PI's key
-            self.assertEqual(check(line.replace(PI_FINGERPRINT, fpr)), "1")
-
-    def test_release_tags_signed_with_the_stated_key(self):
-        for tag in ("v0.3.0", "v0.3.1"):
-            raw = subprocess.run(["git", "-C", str(REPO), "cat-file", "-p", tag], capture_output=True, text=True)
-            if raw.returncode or not shutil.which("gpg"):
-                self.skipTest("release tags or gpg not available in this checkout")
-            sig = raw.stdout[raw.stdout.index("-----BEGIN PGP SIGNATURE-----"):]
-            packets = subprocess.run(["gpg", "--list-packets"], input=sig, capture_output=True, text=True).stdout
-            self.assertIn("issuer fpr v4 %s" % PI_FINGERPRINT, packets, tag)
+    def test_acceptance_rule_and_no_mandatory_signature(self):
+        step3 = flatten(ONBOARDING.split("## Step 3.")[1].split("## Step 4.")[0])
+        self.assertIn("Authentic when the two hashes match (the release is for the commit you cloned), the account "
+                      "is `leeaburton`, the draft flag is `False`, and the digest is the one you verified.", step3)
+        self.assertIn('rev-parse "v%s^{commit}"' % self.VERSION, step3)
+        for gone in ("fingerprint", "gpg", "verify-tag", "signed Git tag"):
+            self.assertNotIn(gone, ONBOARDING, gone)
 
 
 if __name__ == "__main__":
