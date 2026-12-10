@@ -297,7 +297,7 @@ and no automatic sharing.
    > with verifiable supervisor approval (for example a file merged to a
    > protected branch with the supervisor's review), counts as verified until
    > the profile registry exists.
-   *(Proposed; not in force until the PI adopts it as a decision)*
+   *(Approved decision D-031)*
    > (a) A project record and agent profile also count as verified when the
    > supervisor approves them in an authenticated session of the agent
    > platform with the agent that coordinates the project's agents (the
