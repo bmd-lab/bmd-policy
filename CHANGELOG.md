@@ -2,9 +2,10 @@
 
 ## v0.3.3 — unreleased
 
-PI approval through the supervising agent.
+PI approval through the supervising agent (Proposed; not in force until the
+PI adopts it as a decision).
 
-- **D-031 (new PI decision; `AI_AGENTS.md` A4.5 item 6):** a project record
+- **Proposed (`AI_AGENTS.md` A4.5 item 6, second route):** a project record
   and agent profile may also be verified by one deliberate supervisor
   approval (typed or selected) in an authenticated agent-platform session
   with the supervising agent, against a request naming the record's SHA-256
@@ -13,7 +14,8 @@ PI approval through the supervising agent.
   validity and revocations themselves; the supervising agent keeps an
   approval index, which is not authority. Laboratory-wide matters need
   explicit mention and PI approval. The assurance is stated: verifiable in
-  normal operation, not cryptographically tamper-proof.
+  normal operation, not cryptographically tamper-proof. On adoption it is
+  recorded as a PI decision and relabelled.
 
 ## v0.3.2 — unreleased
 
