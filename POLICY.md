@@ -1,6 +1,6 @@
 # Part 1: Laboratory Research Policy
 
-BMD Lab policy. **Status: 0.3.3 (approved by the PI; in force from 2026-12-10)**
+BMD Lab policy. **Status: 0.3.4-rc.1 (release candidate for PI review; not in force)**
 Labels: **Established** (exists already in the cited source, with the scope
 stated there); **Approved principle** (P1–P9), **Approved decision** (D-007
 onwards) and **Confirmed interpretation** (I-1 to I-4), all recorded in
@@ -441,6 +441,8 @@ Exploratory calculations count against the project's resources (L2.6).
 Compute uses for its PowerSLURM operations) are used only by the services they
 are provisioned for, and not for individual project work. Whether BMD Guest
 and its coordinator should keep running under `bmdguest` is Q-05.
+*Exception (D-033):* the bmd-lean project's proof-checking jobs may run under
+`bmdguest` within the scope and conditions stated in D-033.
 
 **L6.5 (Approved decision D-007) Autonomous-agent resource defaults.**
 > For autonomous AI-agent work, the group defaults are: maximum 4 queued or
