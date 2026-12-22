@@ -1,6 +1,6 @@
 # Changelog
 
-## v0.3.4-rc.1 (candidate)
+## v0.3.4 — 2026-12-22
 
 - **D-033 (new PI decision; exception to L6.4):** the bmd-lean project may run its
   Lean proof- and certificate-checking jobs on PowerSLURM under `bmdguest`, kept
