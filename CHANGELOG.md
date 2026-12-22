@@ -1,10 +1,10 @@
 # Changelog
 
-## v0.3.4-rc.1 (candidate)
+## v0.3.4 — 2026-12-22
 
 - **D-033 (new PI decision; exception to L6.4):** the bmd-lean project may run its
   Lean proof- and certificate-checking jobs on PowerSLURM under `bmdguest`, kept
-  under `~/bmd-lean/`, on public data only, within the D-007 limits, with each
+  under `/bmd/bmdguest/bmd-lean/`, on public data only, within the D-007 limits, with each
   submission approved by the PI and no interference with BMD Compute. It ends when
   the project gets its own account (Q-05) or the PI revokes it. L6.4 gains a note.
 
