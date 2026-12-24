@@ -1,21 +1,21 @@
 {
   "digest_algorithm": "sha256-lf",
   "files": {
-    "AI_AGENTS.md": "sha256:95079c3791556dd5666f30a690649f309bcc8df14227c9b497fb9f9b92669403",
-    "CHANGELOG.md": "sha256:ff4d60fb1be28b146fb6e8c8fb21e8111bcde6b9c9987cf4fd43c0fd13e861e1",
-    "DECISIONS.md": "sha256:943ad890cd49edd2e92e62d1f7fa1dfc92cd771cfdfb4d9ac8bcd68a65aee2a4",
+    "AI_AGENTS.md": "sha256:14aa6a13a531674e59b8528aec04eef2155a20635709fa85cd96fb64f38f89b2",
+    "CHANGELOG.md": "sha256:6ebcd8673765c2e0c931598b2124b9ebf888056cc1e31a1ead94844c4b932d03",
+    "DECISIONS.md": "sha256:c03abe2cb0daabe4d1837007ba5bdf10e45faca4b06723656532183b51cf6032",
     "LICENSE": "sha256:eaf164d76164e7702e282cdee7323a6c2f4492d1181f0154c9c960309d26a1a0",
     "ONBOARDING.md": "sha256:77da2a2022b90ed4dab869a0c43f824d17e84fce1a6ee25ab7a5be12dba4bb9d",
-    "POLICY.md": "sha256:f74a434cc8599ca398e6ef271886b7ac887e895a2f4f2b8974e62bf2f846d3ea",
-    "PRACTICES.md": "sha256:36ac66881d0897cba6cd1ff20ad72b6b746be8379f5d07651526770a27d65ed7",
-    "README.md": "sha256:e5c215743d08d5d7f7cfa063c1cd671eaf2a364b7a3e83d4c9d0ce20652a3b14",
+    "POLICY.md": "sha256:78286863029b4b826e9911519f7f04d8f50de77a01abece0c13be0d9a6ff8d90",
+    "PRACTICES.md": "sha256:b2c73c92829a1b0a44e847f11b1fef41bcd6302a1bec6a65f186c4af920e6f66",
+    "README.md": "sha256:9970d20bd57d34a63ca9ffff9971dcedda97e1dea929ec588c1dd1dd329e517a",
     "docs/GUEST-CONNECTION.md": "sha256:c765c9ccb2eabc3dcbd41bea449ca960868299682270b7565070a5529491a762",
     "docs/RELEASING.md": "sha256:a725b2a43e2c88b957ee70f6ce0222da3ab4c715d1198f43e20c77620e010936",
-    "templates/AGENTS.md": "sha256:560ac41ec9382b6b1bdea78c2bfa3f2775b7d1a9ba3127d7b8b0ae17f0b5137f",
-    "templates/CLAUDE.md": "sha256:3f6fc6b450f408b594930c0aa46590663a4ae4652298ba6b17d02d0f072ee181"
+    "templates/AGENTS.md": "sha256:7dced24c31505b0abaf651d9bdce70683cbe5511b805cb5b9c8a0ea24687a423",
+    "templates/CLAUDE.md": "sha256:4082149243b03cdcf573b71460065573dda0496bea14f6acf739c758ca360dd1"
   },
-  "policy_version": "0.3.5-rc.1",
+  "policy_version": "0.3.5",
   "schema": "bmd_policy.manifest",
   "schema_version": 1,
-  "status": "candidate"
+  "status": "released"
 }
