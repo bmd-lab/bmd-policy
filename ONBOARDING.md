@@ -104,7 +104,7 @@ Windows (PowerShell):
 ```powershell
 [Environment]::OSVersion.VersionString; $PSVersionTable.PSVersion.ToString()
 Get-Command py, python, python3, git, ssh -ErrorAction SilentlyContinue | Select-Object Name, Source
-git ls-remote https://github.com/bmd-lab/bmd-policy.git refs/tags/v0.3.4
+git ls-remote https://github.com/bmd-lab/bmd-policy.git refs/tags/v0.3.5
 ```
 
 macOS, Linux or WSL:
@@ -112,7 +112,7 @@ macOS, Linux or WSL:
 ```sh
 uname -sr; echo "$SHELL"
 command -v python3 git ssh
-git ls-remote https://github.com/bmd-lab/bmd-policy.git refs/tags/v0.3.4
+git ls-remote https://github.com/bmd-lab/bmd-policy.git refs/tags/v0.3.5
 ```
 
 Product names are only hints. A Codex Local or Worktree thread, and Claude Code
@@ -130,10 +130,10 @@ live only in `AGENTS.md`. Other agents read `AGENTS.md` as the person directs.
 
 ## Step 3. Obtain and verify the released policy
 
-**Current release:** version `0.3.4`, Git tag `v0.3.4`, published as a GitHub
+**Current release:** version `0.3.5`, Git tag `v0.3.5`, published as a GitHub
 release. If that tag does not exist yet (the `git ls-remote` check in Step 2
 printed nothing), the release is still being prepared: use the newest
-published `v*` release instead, everywhere `0.3.4` appears below, and say so in
+published `v*` release instead, everywhere `0.3.5` appears below, and say so in
 your report. Never use an untagged copy such as `main`.
 
 Verification has two parts, both done by you, and the report states both:
@@ -167,13 +167,13 @@ workspace is a Git repository, list the folder in `.git/info/exclude`. Then
 verify it, replacing `<DIGEST>` with the expected digest:
 
 ```sh
-git clone --branch v0.3.4 --depth 1 https://github.com/bmd-lab/bmd-policy.git bmd-policy-0.3.4
-python3 bmd-policy-0.3.4/tools/verify_policy.py --root bmd-policy-0.3.4 --expect-version 0.3.4 --expect-manifest-digest <DIGEST> --require-released
+git clone --branch v0.3.5 --depth 1 https://github.com/bmd-lab/bmd-policy.git bmd-policy-0.3.5
+python3 bmd-policy-0.3.5/tools/verify_policy.py --root bmd-policy-0.3.5 --expect-version 0.3.5 --expect-manifest-digest <DIGEST> --require-released
 ```
 
 On Windows, use `py -3` (or `python`) in place of `python3`. Without Git or
 network access, the person can download **Source code (zip)** for release
-v0.3.4 from the repository's Releases page; verify the extracted folder in the
+v0.3.5 from the repository's Releases page; verify the extracted folder in the
 same way.
 
 **Check the release record yourself.** The PI is Lee Burton, GitHub account
@@ -182,8 +182,8 @@ the release tag points to, the account that published the release, whether
 the release is a draft, and the digest stated in its notes:
 
 ```sh
-python3 -c "import json,re,urllib.request as u; g=lambda p: json.load(u.urlopen('https://api.github.com/repos/bmd-lab/bmd-policy/'+p)); r=g('releases/tags/v0.3.4'); o=g('git/ref/tags/v0.3.4')['object']; c=g('git/tags/'+o['sha'])['object']['sha'] if o['type']=='tag' else o['sha']; print(c, r['author']['login'], r['draft'], ' '.join(sorted(set(re.findall(r'sha256:[0-9a-f]{64}', r['body'] or '')))) or None)"
-git -C bmd-policy-0.3.4 rev-parse "v0.3.4^{commit}"
+python3 -c "import json,re,urllib.request as u; g=lambda p: json.load(u.urlopen('https://api.github.com/repos/bmd-lab/bmd-policy/'+p)); r=g('releases/tags/v0.3.5'); o=g('git/ref/tags/v0.3.5')['object']; c=g('git/tags/'+o['sha'])['object']['sha'] if o['type']=='tag' else o['sha']; print(c, r['author']['login'], r['draft'], ' '.join(sorted(set(re.findall(r'sha256:[0-9a-f]{64}', r['body'] or '')))) or None)"
+git -C bmd-policy-0.3.5 rev-parse "v0.3.5^{commit}"
 ```
 
 Authentic when the two hashes match (the release is for the commit you

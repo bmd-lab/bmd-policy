@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.3.5-rc.1 (candidate)
+
+- **D-034 (new PI decision; applies L6.6, amends L6.2 for structure searches):**
+  calculations students submit through the BMD Compute website are their own
+  submissions, so the D-007 autonomous-agent limits do not apply to them; L6.3
+  does. The website refuses a USPEX structure search longer than 10 days
+  (240:00:00) and sets no cap of its own on concurrent searches or nodes. Agent
+  submissions stay within D-007. L6.2 and L6.6 gain notes.
+
 ## v0.3.4 — 2026-12-22
 
 - **D-033 (new PI decision; exception to L6.4):** the bmd-lean project may run its
