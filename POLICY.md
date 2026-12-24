@@ -1,6 +1,6 @@
 # Part 1: Laboratory Research Policy
 
-BMD Lab policy. **Status: 0.3.4 (approved by the PI; in force from 2026-12-22)**
+BMD Lab policy. **Status: 0.3.5-rc.1 (release candidate for PI review; not in force)**
 Labels: **Established** (exists already in the cited source, with the scope
 stated there); **Approved principle** (P1–P9), **Approved decision** (D-007
 onwards) and **Confirmed interpretation** (I-1 to I-4), all recorded in
@@ -430,6 +430,12 @@ allocation; using another account needs the PI.
 **L6.2 (Established)** BMD Compute's machine API does not add its own CPU,
 memory, job-count or rate ceilings; POWER and SLURM remain responsible for
 allocation, scheduling and fair share.
+*(Approved decision D-034)*
+> (2) For a USPEX structure search submitted through the website, the service
+> refuses a walltime above 10 days (240:00:00) per search.
+> (3) The website sets no cap of its own on how many structure searches may be
+> queued or running at once, or on the nodes a search requests; POWER and SLURM
+> remain responsible for allocation, scheduling and fair share (L6.2).
 *Source: bmd-compute `docs/machine_api.md`.*
 
 **L6.3 (Adopted, D-017)** Shared resources are used considerately: request realistic
@@ -475,6 +481,15 @@ researcher asked for, stays within the agent's limits unless an exception has
 been explicitly approved: by the project supervisor for a project
 resource-limit override, or by the PI for an exceptional resource commitment
 (D-012).
+
+*(Approved decision D-034)*
+> (1) A calculation a student submits through the BMD Compute website, by
+> reviewing its plan and confirming it, is the student's own submission under
+> L6.6, not autonomous agent work, so the D-007 autonomous-agent limits do not
+> apply to it. L6.3 (realistic resources, using BMD Compute's automatic
+> recommendation) applies.
+> (4) Structure searches and other calculations an agent submits stay within
+> the D-007 limits unless an exception is approved (L6.6, D-012).
 
 **L6.7 (Adopted, D-017)** Long-running reservations of shared resources (for example
 a GPU held continuously for a service) are exceptional resource commitments
