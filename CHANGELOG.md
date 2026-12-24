@@ -1,6 +1,6 @@
 # Changelog
 
-## v0.3.5-rc.1 (candidate)
+## v0.3.5 — 2026-12-24
 
 - **D-034 (new PI decision; applies L6.6, amends L6.2 for structure searches):**
   calculations students submit through the BMD Compute website are their own
