@@ -11,8 +11,8 @@
     "README.md": "sha256:8d0dc139b7b37b7159b2c99df2ab9325fd4849feb793f6658c2caefc2606752f",
     "docs/GUEST-CONNECTION.md": "sha256:c765c9ccb2eabc3dcbd41bea449ca960868299682270b7565070a5529491a762",
     "docs/RELEASING.md": "sha256:a725b2a43e2c88b957ee70f6ce0222da3ab4c715d1198f43e20c77620e010936",
-    "templates/AGENTS.md": "sha256:7dced24c31505b0abaf651d9bdce70683cbe5511b805cb5b9c8a0ea24687a423",
-    "templates/CLAUDE.md": "sha256:4082149243b03cdcf573b71460065573dda0496bea14f6acf739c758ca360dd1"
+    "templates/AGENTS.md": "sha256:f73622d79ef4154188b3bc3aa5ac7a315a03b084aad17f6fc0e59c31891912a8",
+    "templates/CLAUDE.md": "sha256:26d9d939064f5f30b09e1a6d0f6dbdaa5b415b219c173ec3869a34cb53a8acc9"
   },
   "policy_version": "0.4.0-rc.1",
   "schema": "bmd_policy.manifest",
