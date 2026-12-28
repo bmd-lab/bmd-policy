@@ -1,5 +1,18 @@
 # Changelog
 
+## v0.3.6-rc.1 (candidate)
+
+- **D-035 (new PI decision; adds L3.11):** BMD Compute provides consistent
+  settings to VASP and returns the results; only VASP decides. BMD Compute
+  never refuses, fails, aborts, cancels, times out, withholds, hides, truncates
+  or filters a result or search candidate on a criterion of its own, and
+  attaches no threshold-based verdict or label. Allowed: plain parsed values,
+  VASP's own verdict, refusing malformed submissions, job-integrity checks,
+  recoverable operational time limits, and criteria the PI has signed with a
+  decision ID. A new result criterion needs the PI's sign-off with a decision
+  ID (sign-off parity with bmd-lean). BMD Compute keeps a register of the
+  allowed criteria. L3.4 and A4.2 gain notes.
+
 ## v0.3.5 — 2026-12-24
 
 - **D-034 (new PI decision; applies L6.6, amends L6.2 for structure searches):**

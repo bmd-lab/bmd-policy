@@ -1,6 +1,6 @@
 # Part 1: Laboratory Research Policy
 
-BMD Lab policy. **Status: 0.3.5 (approved by the PI; in force from 2026-12-24)**
+BMD Lab policy. **Status: 0.3.6-rc.1 (release candidate for PI review; not in force)**
 Labels: **Established** (exists already in the cited source, with the scope
 stated there); **Approved principle** (P1–P9), **Approved decision** (D-007
 onwards) and **Confirmed interpretation** (I-1 to I-4), all recorded in
@@ -240,6 +240,9 @@ evidence of convergence.
 are scientific information. Those relevant to a reported result, dataset or
 decision are retained or recorded, with their cause or purpose where known.
 *Consistent with bmd-check `ARCHITECTURE.md` §8 ("failures are first-class").*
+*(Note)* For BMD Compute, L3.11 (D-035) applies this rule: a calculation or
+search that ends in any state returns what VASP and USPEX produced, marked with
+that state.
 
 **L3.5 (Adopted, D-017)** A result that has been reported, shared, used in a decision
 or entered into a dataset must not be altered, overwritten or deleted without
@@ -296,6 +299,51 @@ Neither confidence nor agreement between researchers or AI systems
 establishes scientific correctness. Scientific conclusions must remain open
 to critical examination and correction.
 *Origin: draft "BMD Scientific Research Policy" v0.1 (2026-12-01).*
+
+**L3.11 (Approved decision D-035) BMD Compute returns VASP's results; only VASP decides.**
+> (1) BMD Compute provides consistent settings to VASP and returns the
+> results. VASP decides whether a calculation aborts or succeeds; BMD Compute
+> adds no verdict of its own.
+> (2) BMD Compute never refuses, fails, aborts, cancels, times out, withholds,
+> hides, truncates or filters a calculation result or a structure-search
+> candidate on a criterion of its own. It never attaches a threshold-based
+> verdict or label (for example "review", "significant" or "collapsed") to a
+> result.
+> (3) Only these are allowed: (a) plain values parsed from VASP or USPEX
+> output, reported without a verdict; (b) VASP's own verdict, reported as VASP
+> gives it: its exit status, electronic convergence before NELM and ionic
+> convergence before NSW; (c) refusing a malformed or unsupported submission
+> before it runs; (d) integrity checks that stop another job's data, or data
+> that cannot be attributed to the job, from being shown as the job's; (e)
+> operational time limits on the service's own steps (for example a connection
+> or a remote read) that a retry recovers from, which never discard a result;
+> (f) a criterion the PI has signed with a decision ID, applied as that
+> decision states it.
+> (4) Sign-off parity. A new or changed result criterion (any rule by which
+> BMD Compute would refuse, fail, abort, cancel, time out, withhold, hide,
+> truncate, filter or label a result or a candidate, including a changed
+> threshold of an existing one) needs the PI's explicit sign-off, recorded in
+> this file with a decision ID, exactly as new trusted definitions do in
+> bmd-lean. Approval by an AI agent, a reviewer or a pull-request review is
+> not enough. A pull request that adds or changes a result criterion without
+> citing such a decision ID must not be listed or proposed for merge. Removing
+> a criterion that no decision covers needs no decision; changing or removing
+> one that a decision covers needs the PI.
+> (5) BMD Compute keeps a machine-readable register of the result criteria
+> allowed under (3) (c) to (f), each with its decision ID, marks the code that
+> applies each one, and its tests fail when the code and the register
+> disagree.
+> (6) The criteria found in the audit of 28 Dec 2026 that no decision covers
+> are removed in BMD Compute v2.0.0, by the geometry-convergence removal pull
+> request and the "BMD returns results" pull request. Until they are removed,
+> a result refused, withheld or labelled by one of them carries no scientific
+> verdict on that result.
+*Origin: the PI, 2026-12-28, verbatim: "it was designed to provide consistent
+settings to vasp and return the results"; "vasp is the software that decides
+to abort or not ... we are not adding more"; "i dont mind compute parsing info
+out of raw vasp output for the user but its too far to be refusing to return
+results for criteria i never asked for"; "this must be stamped out somehow, a
+policy document or something".*
 
 ---
 
