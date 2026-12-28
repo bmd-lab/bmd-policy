@@ -22,8 +22,10 @@ MAJOR under L8.2: D-035 adds obligations.
   (16 Dec), Custodian's limit in a search (27 Dec), phase-diagram
   compatibility (r2SCAN specification), the 28 Dec decisions, and, signed on
   28 Dec, no gap from ICHARG = 11 runs, the 300 s launcher heartbeat, the
-  pre-VASP input guards and the staging and unpacking time limits.
-  StructureMatcher grouping and keptBest ranking stay open.
+  pre-VASP input guards, the staging and unpacking time limits, and the
+  StructureMatcher grouping of finalists (pymatgen's default tolerances, every
+  member listed with its own energy). Ranking only the lowest member of a
+  keptBest lineage is not signed and is removed.
 
 ## v0.3.5 — 2026-12-24
 

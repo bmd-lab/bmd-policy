@@ -387,10 +387,12 @@ vasp couldnt converge it, therefore no result is provided but thats it".*
 > ISPIN, MAGMOM or KSPACING already set, POSCAR species or counts that differ
 > from the plan, or unreadable inputs; (d) a structure search is not submitted
 > when staging on POWER takes more than 300 s, and fails before any VASP run
-> when unpacking USPEX takes more than 1800 s.
-> (4) Still open with the PI, not signed: the grouping of finalists by
-> StructureMatcher, and ranking only the lowest member of each keptBest
-> lineage. BMD Compute's register lists them as pending a decision.
+> when unpacking USPEX takes more than 1800 s; (e) finalists that pymatgen's
+> StructureMatcher, with pymatgen's own default tolerances, finds to be the
+> same structure are grouped, and one final static is run for each group,
+> while every member is listed with its own search energy.
+> (4) Not signed, and so removed: ranking only the lowest member of each
+> keptBest lineage. Every member of a lineage is ranked with its own energy.
 
 ---
 
