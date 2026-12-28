@@ -207,7 +207,7 @@ review rules and, for group-wide policy, the PI.
 D-030). Researchers still authorize ordinary delegated actions themselves.
 
 *(Note)* Adding or changing a result criterion of BMD Compute (`POLICY.md`
-L3.11, D-035 (4)) needs the PI's sign-off recorded with a decision ID. An
+L3.11, D-035 (5)) needs the PI's sign-off recorded with a decision ID. An
 agent does not treat its own approval, another agent's or a reviewer's as
 that sign-off, and does not list such a pull request for merge without the
 decision ID.

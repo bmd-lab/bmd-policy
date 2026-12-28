@@ -6,7 +6,9 @@
   settings to VASP and returns the results; only VASP decides. BMD Compute
   never refuses, fails, aborts, cancels, times out, withholds, hides, truncates
   or filters a result or search candidate on a criterion of its own, and
-  attaches no threshold-based verdict or label. Allowed: plain parsed values,
+  attaches no threshold-based verdict or label. The single allowed form of
+  withholding: a stage VASP itself did not converge is stated plainly and
+  gives no result. Allowed: plain parsed values,
   VASP's own verdict, refusing malformed submissions, job-integrity checks,
   recoverable operational time limits, and criteria the PI has signed with a
   decision ID. A new result criterion needs the PI's sign-off with a decision
