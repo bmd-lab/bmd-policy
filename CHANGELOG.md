@@ -1,6 +1,6 @@
 # Changelog
 
-## v0.4.0-rc.1 (candidate)
+## v0.4.0 — 2026-12-28
 
 MAJOR under L8.2: D-035 adds obligations.
 
