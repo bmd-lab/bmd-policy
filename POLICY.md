@@ -1,6 +1,6 @@
 # Part 1: Laboratory Research Policy
 
-BMD Lab policy. **Status: 0.3.5 (approved by the PI; in force from 2026-12-24)**
+BMD Lab policy. **Status: 0.4.0-rc.1 (release candidate for PI review; not in force)**
 Labels: **Established** (exists already in the cited source, with the scope
 stated there); **Approved principle** (P1–P9), **Approved decision** (D-007
 onwards) and **Confirmed interpretation** (I-1 to I-4), all recorded in
@@ -240,6 +240,9 @@ evidence of convergence.
 are scientific information. Those relevant to a reported result, dataset or
 decision are retained or recorded, with their cause or purpose where known.
 *Consistent with bmd-check `ARCHITECTURE.md` §8 ("failures are first-class").*
+*(Note)* For BMD Compute, L3.11 (D-035) applies this rule: a calculation or
+search that ends in any state returns what VASP and USPEX produced, marked with
+that state; a stage VASP did not converge is stated plainly, with no result.
 
 **L3.5 (Adopted, D-017)** A result that has been reported, shared, used in a decision
 or entered into a dataset must not be altered, overwritten or deleted without
@@ -296,6 +299,106 @@ Neither confidence nor agreement between researchers or AI systems
 establishes scientific correctness. Scientific conclusions must remain open
 to critical examination and correction.
 *Origin: draft "BMD Scientific Research Policy" v0.1 (2026-12-01).*
+
+**L3.11 (Approved decision D-035) BMD Compute returns VASP's results; only VASP decides.**
+> (1) BMD Compute provides consistent settings to VASP and returns the
+> results. VASP decides whether a calculation aborts or succeeds; BMD Compute
+> adds no verdict of its own.
+> (2) BMD Compute never refuses, fails, aborts, cancels, times out, withholds,
+> hides, truncates or filters a calculation result or a structure-search
+> candidate on a criterion of its own. It never attaches a threshold-based
+> verdict or label (for example "review", "significant" or "collapsed") to a
+> result.
+> (3) The single allowed form of withholding: when VASP itself did not
+> converge a stage (its electronic loop reached NELM, or its ionic loop
+> reached NSW where the stage requires ionic convergence), BMD Compute says so
+> plainly and provides no result for that stage. No other reason of BMD
+> Compute's own for withholding a result exists unless the PI signs it with a
+> decision ID.
+> (4) Only these are allowed: (a) plain values parsed from VASP or USPEX
+> output, reported without a verdict; (b) VASP's own verdict, reported as VASP
+> gives it: its exit status, electronic convergence before NELM and ionic
+> convergence before NSW; (c) refusing a malformed or unsupported submission
+> before it runs; (d) integrity checks that stop another job's data, or data
+> that cannot be attributed to the job, from being shown as the job's; (e)
+> operational time limits on the service's own steps (for example a connection
+> or a remote read) that a retry recovers from, which never discard a result;
+> (f) a criterion the PI has signed with a decision ID, applied as that
+> decision states it. BMD Compute's automatic walltime and memory estimates
+> are resource requests (L6.3), not result criteria.
+> (5) Sign-off parity. A new or changed result criterion (any rule by which
+> BMD Compute would refuse, fail, abort, cancel, time out, withhold, hide,
+> truncate, filter or label a result or a candidate, including a changed
+> threshold of an existing one) needs the PI's explicit sign-off, recorded in
+> this file with a decision ID, exactly as new trusted definitions do in
+> bmd-lean. Approval by an AI agent, a reviewer or a pull-request review is
+> not enough. A pull request that adds or changes a result criterion without
+> citing such a decision ID must not be listed or proposed for merge. Removing
+> a criterion that no decision covers needs no decision; changing or removing
+> one that a decision covers needs the PI.
+> (6) BMD Compute keeps a machine-readable register of the result criteria
+> allowed under (4) (c) to (f), each with its decision ID, marks the code that
+> applies each one, and its tests fail when the code and the register
+> disagree.
+> (7) The criteria found in the audit of 28 Dec 2026 that no decision covers
+> are removed in BMD Compute v2.0.0, by the geometry-convergence removal pull
+> request and the "BMD returns results" pull request. Until they are removed,
+> a result refused, withheld or labelled by one of them carries no scientific
+> verdict on that result.
+*Origin: the PI, 2026-12-28, verbatim: "it was designed to provide consistent
+settings to vasp and return the results"; "vasp is the software that decides
+to abort or not ... we are not adding more"; "i dont mind compute parsing info
+out of raw vasp output for the user but its too far to be refusing to return
+results for criteria i never asked for"; "this must be stamped out somehow, a
+policy document or something"; "i completely approve bmd-compute saying sorry
+vasp couldnt converge it, therefore no result is provided but thats it".*
+
+*(Approved decision D-036) Result criteria signed under D-035.*
+> (1) Under D-035 (4)(f), the PI signs the result criteria of BMD Compute
+> listed here. Each is applied only as stated, and BMD Compute's register of
+> result criteria cites D-036 for it.
+> (2) Confirmed from earlier decisions of the PI: (a) Validity of a search
+> step (2026-11-06): "Steps 1-3: electronic convergence required, reaching NSW
+> allowed. Step 4: electronic and ionic convergence required. Step 5:
+> electronic convergence and a valid ranking energy required." A step that
+> does not meet this rule is not passed to USPEX, and the reason is recorded.
+> (b) Finalist margin (2026-12-16, lab decision D2): every distinct structure
+> within 5 meV/atom of the lowest search energy per atom is a finalist and
+> gets a final static; every evaluated candidate is still returned with its
+> energy. (c) Custodian in a search (2026-12-27, Q-D2 and Q-D4): the launcher
+> reproduces Custodian's tet, KspacingMetalHandler and dentet corrections as
+> Custodian does; when Custodian's own limit is reached (its maximum number of
+> corrections, or a handler with no action), the step ends with status 125 and
+> its outputs are not passed to USPEX, as Custodian would fail the job. (d)
+> Phase-diagram compatibility (r2SCAN standard specification, section 5,
+> decided 2026-12-26 and amended 2026-12-27): a static that is not the r2SCAN
+> standard's recipe (functional, DFT+U, POTCAR per element as in the MP24
+> table, k-point rule, spin), or that VASP did not converge, is excluded from
+> the hull and listed with its reason. (e) Decisions of 2026-12-28: later
+> stages of a workflow do not run after a stage VASP failed, and the finished
+> stages are returned; the hull plot omits phases more than 0.2 eV/atom above
+> the hull, as its caption states, while the table lists every phase.
+> (3) Signed on 2026-12-28: (a) no band gap, metal flag or direct gap is
+> reported from a non-self-consistent band-structure run (ICHARG = 11), whose
+> occupations sample the path only; the gap is reported from the
+> self-consistent stage; (b) the search bridge answers a step with status 121
+> when the launcher's heartbeat is older than 300 s; (c) a search step is
+> refused before VASP runs (status 126) when its inputs are not the plan's:
+> ISPIN, MAGMOM or KSPACING already set, POSCAR species or counts that differ
+> from the plan, or unreadable inputs; (d) a structure search is not submitted
+> when staging on POWER takes more than 300 s, and fails before any VASP run
+> when unpacking USPEX takes more than 1800 s; (e) every candidate USPEX
+> returns within 5 meV/atom of the lowest search energy per atom gets its own
+> final static; the only deduplication is USPEX's own fingerprint handling
+> (toleranceFing, USPEX 25.0 manual, section 4.9), whose effects are reported
+> as part of the USPEX result; BMD Compute adds no structure grouping. In
+> (2)(b), a distinct structure is a candidate as USPEX returns it.
+> (4) Not signed, and so removed: (a) grouping finalists with pymatgen's
+> StructureMatcher, which the PI removed on 28 Dec 2026, verbatim: "yes remove
+> the bmd grouping. its also implicit when you report that uspex found a
+> structure that its internal mechanisms were being used, warts and all"; (b)
+> ranking only the lowest member of each keptBest lineage. Every member of a
+> lineage is ranked with its own energy.
 
 ---
 

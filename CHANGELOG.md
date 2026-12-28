@@ -1,5 +1,35 @@
 # Changelog
 
+## v0.4.0-rc.1 (candidate)
+
+MAJOR under L8.2: D-035 adds obligations.
+
+- **D-035 (new PI decision; adds L3.11):** BMD Compute provides consistent
+  settings to VASP and returns the results; only VASP decides. BMD Compute
+  never refuses, fails, aborts, cancels, times out, withholds, hides, truncates
+  or filters a result or search candidate on a criterion of its own, and
+  attaches no threshold-based verdict or label. The single allowed form of
+  withholding: a stage VASP itself did not converge is stated plainly and
+  gives no result. Allowed: plain parsed values,
+  VASP's own verdict, refusing malformed submissions, job-integrity checks,
+  recoverable operational time limits, and criteria the PI has signed with a
+  decision ID. A new result criterion needs the PI's sign-off with a decision
+  ID (sign-off parity with bmd-lean). BMD Compute keeps a register of the
+  allowed criteria. Automatic walltime and memory estimates are resource
+  requests, not result criteria. L3.4 and A4.2 gain notes.
+- **D-036 (new PI decision; under D-035):** signs BMD Compute's existing result
+  criteria: search-step validity (6 Nov), the 5 meV/atom finalist margin
+  (16 Dec), Custodian's limit in a search (27 Dec), phase-diagram
+  compatibility (r2SCAN specification), the 28 Dec decisions, and, signed on
+  28 Dec, no gap from ICHARG = 11 runs, the 300 s launcher heartbeat, the
+  pre-VASP input guards, and the staging and unpacking time limits. Every
+  candidate USPEX returns within 5 meV/atom of the lowest gets its own final
+  static; USPEX's own fingerprint handling (toleranceFing) is the only
+  deduplication, and BMD Compute adds no structure grouping. Grouping
+  finalists with pymatgen's StructureMatcher (removed by the PI on 28 Dec)
+  and ranking only the lowest member of a keptBest lineage are not signed
+  and are removed.
+
 ## v0.3.5 — 2026-12-24
 
 - **D-034 (new PI decision; applies L6.6, amends L6.2 for structure searches):**

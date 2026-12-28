@@ -155,9 +155,9 @@ class TestLabels(unittest.TestCase):
         for rule, block in ALL_BLOCKS.items():
             self.assertTrue(any(label in block for label in LABELS), f"{rule} has no status label")
 
-    def test_thirty_four_decisions_recorded(self):
+    def test_thirty_six_decisions_recorded(self):
         self.assertEqual(sorted(k for k in decisions() if k.startswith("D-")),
-                         [f"D-{i:03d}" for i in range(1, 35)])
+                         [f"D-{i:03d}" for i in range(1, 37)])
 
     def test_four_interpretations_recorded(self):
         self.assertEqual(sorted(interpretations()), ["I-1", "I-2", "I-3", "I-4"])
@@ -552,6 +552,37 @@ class TestRelayEnrolment(unittest.TestCase):
     def test_d027_and_data_rules_unchanged(self):
         self.assertIn("does not authorise relaying items between agents", flatten(decisions()["D-027"]))
         self.assertIn("given no research data through any new channel", flatten(ALL_BLOCKS["L7.16"]))
+
+
+class TestResultCriteria(unittest.TestCase):
+    """D-035 and D-036: only VASP decides; BMD Compute adds no structure grouping."""
+
+    def test_d036_finalists_are_uspex_candidates_without_bmd_grouping(self):
+        text = flatten(decisions()["D-036"])
+        for phrase in ("every candidate USPEX returns within 5 meV/atom of the lowest search energy per atom "
+                       "gets its own final static",
+                       "the only deduplication is USPEX's own fingerprint handling "
+                       "(toleranceFing, USPEX 25.0 manual, section 4.9)",
+                       "whose effects are reported as part of the USPEX result",
+                       "BMD Compute adds no structure grouping",
+                       "In (2)(b), a distinct structure is a candidate as USPEX returns it."):
+            self.assertIn(phrase, text)
+
+    def test_d036_structurematcher_grouping_is_removed_not_signed(self):
+        text = flatten(decisions()["D-036"])
+        signed, removed = text.split("(4) Not signed, and so removed:")
+        self.assertNotIn("StructureMatcher", signed)
+        self.assertIn("grouping finalists with pymatgen's StructureMatcher, which the PI removed on 28 Dec 2026",
+                      removed)
+        self.assertIn('"yes remove the bmd grouping. its also implicit when you report that uspex found a structure '
+                      'that its internal mechanisms were being used, warts and all"', removed)
+        self.assertIn("ranking only the lowest member of each keptBest lineage", removed)
+
+    def test_l311_quotes_d035_and_d036(self):
+        block = ALL_BLOCKS["L3.11"]
+        for label in ("(Approved decision D-035)", "(Approved decision D-036)"):
+            self.assertIn(label, block)
+        self.assertIn("BMD Compute adds no structure grouping", flatten(block.replace("> ", "")))
 
 
 if __name__ == "__main__":

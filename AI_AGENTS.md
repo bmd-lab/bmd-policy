@@ -1,6 +1,6 @@
 # Part 2: AI-Agent Operating Policy
 
-BMD Lab policy. **Status: 0.3.5 (approved by the PI; in force from 2026-12-24)**
+BMD Lab policy. **Status: 0.4.0-rc.1 (release candidate for PI review; not in force)**
 Labels: **Established**, **Approved principle** (P1–P9), **Approved decision**
 (D-007 onwards), **Confirmed interpretation** (I-1 to I-4), **Adopted, D-017**,
 **Proposed**. Extensions of
@@ -205,6 +205,12 @@ review rules and, for group-wide policy, the PI.
 
 *(Note)* Every "project supervisor" in this table is the PI (`POLICY.md` L1.4,
 D-030). Researchers still authorize ordinary delegated actions themselves.
+
+*(Note)* Adding or changing a result criterion of BMD Compute (`POLICY.md`
+L3.11, D-035 (5)) needs the PI's sign-off recorded with a decision ID. An
+agent does not treat its own approval, another agent's or a reviewer's as
+that sign-off, and does not list such a pull request for merge without the
+decision ID.
 
 **A4.3 (Adopted, D-017) The agent profile.** The "predefined permissions and
 resource limits" of P2 and the "approved project scope and resources" of P4
