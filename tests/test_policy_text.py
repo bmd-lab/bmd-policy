@@ -584,6 +584,21 @@ class TestResultCriteria(unittest.TestCase):
             self.assertIn(label, block)
         self.assertIn("BMD Compute adds no structure grouping", flatten(block.replace("> ", "")))
 
+    def test_d036_phase_diagram_uses_materials_project_identity(self):
+        text = flatten(decisions()["D-036"])
+        signed = text.split("(4) Not signed, and so removed:")[0]
+        for phrase in ("when BMD Compute picks Materials Project phases for a phase diagram, "
+                       "phase identity is Materials Project's own",
+                       "Materials Project material IDs are taken exactly as Materials Project returns them",
+                       "BMD Compute does no structure matching of its own",
+                       "the target compound is identified by its Materials Project ID or, failing that, "
+                       "by Materials Project's own structure search",
+                       '"but its using materials project information and tools so why wouldnt it be the '
+                       'materials project structure matcher doing the checking?"',
+                       '"yes go ahead with the MP matching"'):
+            self.assertIn(phrase, signed)
+        self.assertIn("phase identity is Materials Project's own", flatten(ALL_BLOCKS["L3.11"].replace("> ", "")))
+
 
 if __name__ == "__main__":
     unittest.main()

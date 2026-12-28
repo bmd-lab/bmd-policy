@@ -392,7 +392,16 @@ vasp couldnt converge it, therefore no result is provided but thats it".*
 > final static; the only deduplication is USPEX's own fingerprint handling
 > (toleranceFing, USPEX 25.0 manual, section 4.9), whose effects are reported
 > as part of the USPEX result; BMD Compute adds no structure grouping. In
-> (2)(b), a distinct structure is a candidate as USPEX returns it.
+> (2)(b), a distinct structure is a candidate as USPEX returns it. (f) when
+> BMD Compute picks Materials Project phases for a phase diagram, phase
+> identity is Materials Project's own: Materials Project material IDs are
+> taken exactly as Materials Project returns them, and BMD Compute does no
+> structure matching of its own; the target compound is identified by its
+> Materials Project ID or, failing that, by Materials Project's own structure
+> search. The PI decided this on 28 Dec 2026, verbatim: "but its using
+> materials project information and tools so why wouldnt it be the materials
+> project structure matcher doing the checking?" and "yes go ahead with the MP
+> matching".
 > (4) Not signed, and so removed: (a) grouping finalists with pymatgen's
 > StructureMatcher, which the PI removed on 28 Dec 2026, verbatim: "yes remove
 > the bmd grouping. its also implicit when you report that uspex found a
