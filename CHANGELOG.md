@@ -25,10 +25,13 @@ MAJOR under L8.2: D-035 adds obligations.
   pre-VASP input guards, and the staging and unpacking time limits. Every
   candidate USPEX returns within 5 meV/atom of the lowest gets its own final
   static; USPEX's own fingerprint handling (toleranceFing) is the only
-  deduplication, and BMD Compute adds no structure grouping. Grouping
-  finalists with pymatgen's StructureMatcher (removed by the PI on 28 Dec)
-  and ranking only the lowest member of a keptBest lineage are not signed
-  and are removed.
+  deduplication, and BMD Compute adds no structure grouping. For a phase
+  diagram, phase identity is Materials Project's own: its material IDs as
+  it returns them, the target found by its ID or by Materials Project's
+  structure search, and no structure matching by BMD Compute (28 Dec).
+  Grouping finalists with pymatgen's StructureMatcher (removed by the PI on
+  28 Dec) and ranking only the lowest member of a keptBest lineage are not
+  signed and are removed.
 
 ## v0.3.5 — 2026-12-24
 
