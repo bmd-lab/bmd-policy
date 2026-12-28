@@ -1,6 +1,6 @@
 # Part 1: Laboratory Research Policy
 
-BMD Lab policy. **Status: 0.3.6-rc.1 (release candidate for PI review; not in force)**
+BMD Lab policy. **Status: 0.4.0-rc.1 (release candidate for PI review; not in force)**
 Labels: **Established** (exists already in the cited source, with the scope
 stated there); **Approved principle** (P1–P9), **Approved decision** (D-007
 onwards) and **Confirmed interpretation** (I-1 to I-4), all recorded in
@@ -324,7 +324,8 @@ to critical examination and correction.
 > operational time limits on the service's own steps (for example a connection
 > or a remote read) that a retry recovers from, which never discard a result;
 > (f) a criterion the PI has signed with a decision ID, applied as that
-> decision states it.
+> decision states it. BMD Compute's automatic walltime and memory estimates
+> are resource requests (L6.3), not result criteria.
 > (5) Sign-off parity. A new or changed result criterion (any rule by which
 > BMD Compute would refuse, fail, abort, cancel, time out, withhold, hide,
 > truncate, filter or label a result or a candidate, including a changed
@@ -351,6 +352,45 @@ out of raw vasp output for the user but its too far to be refusing to return
 results for criteria i never asked for"; "this must be stamped out somehow, a
 policy document or something"; "i completely approve bmd-compute saying sorry
 vasp couldnt converge it, therefore no result is provided but thats it".*
+
+*(Approved decision D-036) Result criteria signed under D-035.*
+> (1) Under D-035 (4)(f), the PI signs the result criteria of BMD Compute
+> listed here. Each is applied only as stated, and BMD Compute's register of
+> result criteria cites D-036 for it.
+> (2) Confirmed from earlier decisions of the PI: (a) Validity of a search
+> step (2026-11-06): "Steps 1-3: electronic convergence required, reaching NSW
+> allowed. Step 4: electronic and ionic convergence required. Step 5:
+> electronic convergence and a valid ranking energy required." A step that
+> does not meet this rule is not passed to USPEX, and the reason is recorded.
+> (b) Finalist margin (2026-12-16, lab decision D2): every distinct structure
+> within 5 meV/atom of the lowest search energy per atom is a finalist and
+> gets a final static; every evaluated candidate is still returned with its
+> energy. (c) Custodian in a search (2026-12-27, Q-D2 and Q-D4): the launcher
+> reproduces Custodian's tet, KspacingMetalHandler and dentet corrections as
+> Custodian does; when Custodian's own limit is reached (its maximum number of
+> corrections, or a handler with no action), the step ends with status 125 and
+> its outputs are not passed to USPEX, as Custodian would fail the job. (d)
+> Phase-diagram compatibility (r2SCAN standard specification, section 5,
+> decided 2026-12-26 and amended 2026-12-27): a static that is not the r2SCAN
+> standard's recipe (functional, DFT+U, POTCAR per element as in the MP24
+> table, k-point rule, spin), or that VASP did not converge, is excluded from
+> the hull and listed with its reason. (e) Decisions of 2026-12-28: later
+> stages of a workflow do not run after a stage VASP failed, and the finished
+> stages are returned; the hull plot omits phases more than 0.2 eV/atom above
+> the hull, as its caption states, while the table lists every phase.
+> (3) Signed on 2026-12-28: (a) no band gap, metal flag or direct gap is
+> reported from a non-self-consistent band-structure run (ICHARG = 11), whose
+> occupations sample the path only; the gap is reported from the
+> self-consistent stage; (b) the search bridge answers a step with status 121
+> when the launcher's heartbeat is older than 300 s; (c) a search step is
+> refused before VASP runs (status 126) when its inputs are not the plan's:
+> ISPIN, MAGMOM or KSPACING already set, POSCAR species or counts that differ
+> from the plan, or unreadable inputs; (d) a structure search is not submitted
+> when staging on POWER takes more than 300 s, and fails before any VASP run
+> when unpacking USPEX takes more than 1800 s.
+> (4) Still open with the PI, not signed: the grouping of finalists by
+> StructureMatcher, and ranking only the lowest member of each keptBest
+> lineage. BMD Compute's register lists them as pending a decision.
 
 ---
 

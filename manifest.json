@@ -1,20 +1,20 @@
 {
   "digest_algorithm": "sha256-lf",
   "files": {
-    "AI_AGENTS.md": "sha256:2f3f97d3375fae5f3b567f01d452f4e53a93f0b98da631d3dc7de51574ecda81",
-    "CHANGELOG.md": "sha256:cc126dcdbebc9deaafbf4cad83b90356fe63b3aea00aed488270089ff22093fa",
-    "DECISIONS.md": "sha256:bfb47270f6972619d27bf334394f3e4b7e0a8128913f19ae8b30241e098a691f",
+    "AI_AGENTS.md": "sha256:82d8ba3d2bce5a11773bea3e83b67821497f996c9fb2ecf4777c3d15a7f55441",
+    "CHANGELOG.md": "sha256:5685e6523331f34ff4973606bc2b7e54ffd119c8a04b1ba6129eb46d3daa2754",
+    "DECISIONS.md": "sha256:8f93a29e6555ebe97dab0e7dbff8fc3a81443de17e6fd6962503882afcdc8bcb",
     "LICENSE": "sha256:eaf164d76164e7702e282cdee7323a6c2f4492d1181f0154c9c960309d26a1a0",
-    "ONBOARDING.md": "sha256:ddf31b2ac431943400bcf749629f9dc797a84c409fedfa449f0f2170e513ae83",
-    "POLICY.md": "sha256:1d9d785ea53eaf0818f75fbabedf21716513ad640144a0603c0213981ee1e9ce",
-    "PRACTICES.md": "sha256:ea8247a3f624afbf1b38ea169859ad4ddc4594527d35a4b14bb6ebad343201e6",
-    "README.md": "sha256:c685acbd67c1b5299b776c4577a8d0a32435464a5c5ba53441aafac1fcb2d237",
+    "ONBOARDING.md": "sha256:0f010e75f082405c8d9f4b86dbd328dc1aa11b5779498345d240597ed7ede2dd",
+    "POLICY.md": "sha256:57f99808c7932b4a9ab907c662a3b1c802007c880dad3ccb80890fa5c1170690",
+    "PRACTICES.md": "sha256:8051e1deb6ec370d70317a531d7b40e9b375efdeab3221c2080724cf7cde52f5",
+    "README.md": "sha256:8d0dc139b7b37b7159b2c99df2ab9325fd4849feb793f6658c2caefc2606752f",
     "docs/GUEST-CONNECTION.md": "sha256:c765c9ccb2eabc3dcbd41bea449ca960868299682270b7565070a5529491a762",
     "docs/RELEASING.md": "sha256:a725b2a43e2c88b957ee70f6ce0222da3ab4c715d1198f43e20c77620e010936",
     "templates/AGENTS.md": "sha256:7dced24c31505b0abaf651d9bdce70683cbe5511b805cb5b9c8a0ea24687a423",
     "templates/CLAUDE.md": "sha256:4082149243b03cdcf573b71460065573dda0496bea14f6acf739c758ca360dd1"
   },
-  "policy_version": "0.3.6-rc.1",
+  "policy_version": "0.4.0-rc.1",
   "schema": "bmd_policy.manifest",
   "schema_version": 1,
   "status": "candidate"

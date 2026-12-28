@@ -2,7 +2,7 @@
 
 The group policy of the Burton Materials Discovery Lab, Tel Aviv University.
 
-> **Status: 0.3.6-rc.1 (release candidate for PI review; not in force)**
+> **Status: 0.4.0-rc.1 (release candidate for PI review; not in force)**
 
 This repository is the authoritative laboratory policy repository of the BMD
 Lab (decision D-010). It is public and MIT licensed (D-011).
