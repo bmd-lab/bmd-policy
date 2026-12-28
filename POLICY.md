@@ -387,12 +387,18 @@ vasp couldnt converge it, therefore no result is provided but thats it".*
 > ISPIN, MAGMOM or KSPACING already set, POSCAR species or counts that differ
 > from the plan, or unreadable inputs; (d) a structure search is not submitted
 > when staging on POWER takes more than 300 s, and fails before any VASP run
-> when unpacking USPEX takes more than 1800 s; (e) finalists that pymatgen's
-> StructureMatcher, with pymatgen's own default tolerances, finds to be the
-> same structure are grouped, and one final static is run for each group,
-> while every member is listed with its own search energy.
-> (4) Not signed, and so removed: ranking only the lowest member of each
-> keptBest lineage. Every member of a lineage is ranked with its own energy.
+> when unpacking USPEX takes more than 1800 s; (e) every candidate USPEX
+> returns within 5 meV/atom of the lowest search energy per atom gets its own
+> final static; the only deduplication is USPEX's own fingerprint handling
+> (toleranceFing, USPEX 25.0 manual, section 4.9), whose effects are reported
+> as part of the USPEX result; BMD Compute adds no structure grouping. In
+> (2)(b), a distinct structure is a candidate as USPEX returns it.
+> (4) Not signed, and so removed: (a) grouping finalists with pymatgen's
+> StructureMatcher, which the PI removed on 28 Dec 2026, verbatim: "yes remove
+> the bmd grouping. its also implicit when you report that uspex found a
+> structure that its internal mechanisms were being used, warts and all"; (b)
+> ranking only the lowest member of each keptBest lineage. Every member of a
+> lineage is ranked with its own energy.
 
 ---
 
